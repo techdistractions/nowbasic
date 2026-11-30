@@ -126,6 +126,10 @@ NowBasic makes no claim to being entirely hand-written or free from defects. It 
 
 ## Ports & Further Experiments
 
+### NowBasic Micro (NBMICRO)
+
+[NowBasic Micro](https://github.com/techdistractions/NBMICRO) is an independently maintained, compact implementation of a subset of the NowBasic language for Windows 1.01, 2.03 and 3.0 real mode. Its integrated IDE and native 8086 compiler fit in approximately 53 KiB, allowing users to design, edit, compile and run Windows applications on original XT-class hardware. The initial public WIP release has been tested on physical hardware and is available from [NBMicro Releases](https://github.com/techdistractions/NBMICRO/releases).
+
 The project is currently focussed on Win16 but has a few branches in the works (not in priority order):
 
 1. TARGET WIN32S - an extended language set that can utilise Win32S API and conveniences.
