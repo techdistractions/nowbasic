@@ -1,0 +1,184 @@
+NOWBASIC LANGREF CONSOLIDATION - 2026-12-04
+Owner approved all 59 decision rows in chat; additional instruction: recognise TARGET names only, keep target.langref documents separate.
+Original uploaded SHA-256: 655B59220C53044F24031A95207A8FF4C85E6CC166E4074DE97E4EB7938DBA0A
+Revised SHA-256: 5ECEE1C592B9D8EC39BFC1094F48CB8584494BA7244C4A6955EA4FF454A4FC7F
+Proposed pre-release NOWVER: 0.01.02 (102). The uploaded original did not match the README prior baseline hash.
+This is a specification review package, not proof of compiler implementation or qualification. No target-specific reference documents are included.
+Exact syntax for choices not previously pinned down is proposed in this reviewed diff, not asserted to match historical compiler syntax.
+
+01. FONT — stock selection [MODIFY] - ADDRESSED
+    Stock tokens retained; readback string; per-object overrides.
+
+02. FONT — FontName [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+03. FONT — FontSize [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+04. FONT — FontBold [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+05. FONT — FontItalic [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+06. FONT — FontUnderline [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+07. FONT — FontStrikeout [ADD] - ADDRESSED
+    FontStrikeout spelling chosen; exact earlier source unverified.
+
+08. FONT — scope & inheritance [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+09. FONT — unsupported settings [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+10. FONT — enumeration [ADD] - ADDRESSED
+    Optional facility, not mandatory for conformance.
+
+11. NET — supported backend mask [ADD] - ADDRESSED
+    Backends = mask is new proposed declaration spelling; Supported is read-only.
+
+12. NET — backend identifiers [ADD] - ADDRESSED
+    IDs and bits from approved proposal; qualification not implied.
+
+13. NET — runtime backend selection [MODIFY] - ADDRESSED
+    Initialise(id%) and lazy single-backend legacy compatibility chosen; exact historic API unavailable.
+
+14. NET — connection capacity [MODIFY] - ADDRESSED
+    Sessions 1..4; defaults 1 RS2WiFi / 2 Ethernet; multi-backend 2.
+
+15. NET — uniform connection API [MODIFY] - ADDRESSED
+    Reuse existing Session methods; handle 0 primary, positive secondary. New method names not invented.
+
+16. NET — events / disconnects [MODIFY] - ADDRESSED
+    Per-connection polling, existing events unchanged; no new event signature assumed.
+
+17. NET — runtime configuration [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+18. NET — RS2WiFi pacing/buffers [ADD] - ADDRESSED
+    No new portable pacing property; COMPORT BufferSize and Baud retained; LL-specific tuning belongs to implementation docs.
+
+19. NET — TCP port type [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+20. NET — timeout & transfer contract [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+21. NET — protocol boundaries [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+22. NET — obsolete NE2000 summary [REMOVE] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+23. COMPORT — state and errors [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+24. COMPORT — rate and handshake [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+25. GUI — TabOrder [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+26. GUI — TabStop [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+27. GUI — geometry [MODIFY] - ADDRESSED
+    Preserve existing form-relative flat FRAME/PANEL layout; explicitly nested controls parent-relative.
+
+28. GUI — Parent [ADD] - ADDRESSED
+    Parent is read-only STRING (name), not object pointer; no reparent.
+
+29. GUI — ZOrder [ADD] - ADDRESSED
+    ZOrder(0) front, ZOrder(1) back chosen.
+
+30. GUI — TextAlign [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+31. GUI — AutoSize [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+32. LABEL — WordWrap [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+33. LABEL — Click [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+34. BUTTON — Default [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+35. BUTTON — Cancel [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+36. FORM — ActiveControl [ADD] - ADDRESSED
+    ActiveControl read-only STRING, empty if none.
+
+37. GUI — BackStyle [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+38. GUI — Border / BorderStyle [MODIFY] - ADDRESSED
+    Retain Border; no BorderStyle alias.
+
+39. SCROLLBAR — SmallChange [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+40. LISTBOX — TopIndex [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+41. LISTBOX / COMBOBOX — Sorted [MODIFY] - ADDRESSED
+    Sorted remains declaration-only; native insertion order and replacement semantics clarified.
+
+42. TEXTBOX — ReadOnly / Masked [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+43. TEXTBOX — MaxLength [MODIFY] - ADDRESSED
+    Retain MaxLength 127 default; no invented new limit.
+
+44. PICTUREBOX — PictureWidth/Height [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+45. BUTTON — image members [MODIFY] - ADDRESSED
+    Existing image APIs retained; no unverified NBR icon consumer or new property.
+
+46. FILESYSTEM controls — SelectedPath [ADD] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+47. RADIO — grouping [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+48. SHELL — asynchronous launch [ADD] - ADDRESSED
+    Shell statement; no result or process handle guaranteed. Prior exact NBMicro syntax not recovered.
+
+49. SHELL — wait spelling/results [MODIFY] - ADDRESSED
+    ShellWait alias; retain no-result contract; no exit code invented.
+
+50. FILE I/O — channel range [MODIFY] - ADDRESSED
+    Keep channel 1..8 legal range; separate simultaneous capacity.
+
+51. DRAWING — form paint/draw [ADD] - OPEN
+    OPEN - exact form drawing / Paint APIs unavailable; existing PICTUREBOX drawing unchanged, no invented form methods.
+
+52. NUMERIC — LONG / conversions [MODIFY] - REVIEWED / RETAINED
+    REVIEWED / NO CHANGE - existing LONG signed wrap and conversion contract retained; specific port conflicts unavailable.
+
+53. ERRORS — consistency [MODIFY] - ADDRESSED
+    Addressed in the revised shared specification; see diff.
+
+54. TARGET — MICROWIN [ADD] - ADDRESSED
+    Recognise MICROWIN; separate implementation profile, no Micro-only keywords.
+
+55. TARGET — MAC128K / OS8088 [MODIFY] - ADDRESSED
+    Recognise MAC128K and OS8088; target.langref documents remain separate, not official content.
+
+56. LANGREF — contents/index [MODIFY] - ADDRESSED
+    Contents and new typed-heading index entries updated; no claim exhaustive semantic proof.
+
+57. LANGREF — implementation wording [MODIFY] - ADDRESSED
+    Removed known stale NBR and NE2000 wording; runtime qualification not implied.
+
+58. LANGREF — version & hash [MODIFY] - ADDRESSED
+    Proposed next pre-release NOWVER 102, actual SHA-256 synchronized. Owner to review exact diff before publication.
+
+59. NBMicro — original change log [MODIFY] - OPEN
+    OPEN - original 22-row CSV not recovered; related decisions incorporated but no verified transcription.

@@ -16,6 +16,8 @@ All components are experimental and under active development, with varying level
 
 ### NowBasic Language (LANGREF)
 
+**[Official NowBasic LANGREF.TXT](LANGREF/LANGREF.TXT)** — pre-release specification 0.01.02 (NOWVER 102). See [specification metadata](LANGREF/README.md) and the [change log](LANGREF/CHANGELOG.TXT).
+
 The controlled language reference defines the syntax, structure, semantics and expected behaviour of the NowBasic programming language.
 
 It serves as the authoritative specification for all compiler implementations and supported platforms, ensuring consistent language behaviour as the project evolves.
