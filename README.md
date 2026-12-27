@@ -64,7 +64,6 @@ See [specification metadata and governance](LANGREF/README.md).
 | --- | --- | --- |
 | NOWN16 | Native 8086 compiler for early 16-bit Windows | In development |
 | NOWN32 | Compiler for Windows 3.1 with Win32s, with NE and PE output goals | In development |
-| [NBMICRO](https://github.com/techdistractions/NBMICRO) | Compact compiler and integrated IDE for Windows 1.01, 2.03 and 3.0 real mode | Public work-in-progress release |
 | NBNANO | Compact NowBasic compiler and editor for early Windows | Experimental |
 | NBATOM | Minimal, primitive-oriented NowBasic compiler research | Research |
 | NBMOD | NowBasic Modern compiler development | In development |
@@ -72,8 +71,6 @@ See [specification metadata and governance](LANGREF/README.md).
 | SIDE | More extensive development environment for Win32s | In development |
 
 The original Windows development effort aims to support the complete development cycle on XT-class hardware, including editing, visual form design, compilation and execution.
-
-NBMICRO has an initial public work-in-progress release tested on physical hardware. See [NBMICRO releases](https://github.com/techdistractions/NBMICRO/releases).
 
 The table describes project goals and maturity, not verified conformance with every feature of the current master.
 
