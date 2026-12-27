@@ -1,147 +1,120 @@
-# NowBasic — New Old Windows BASIC
+# NowBasic — A modern BASIC for classic computers
 
-NowBasic is an experimental, open-source BASIC programming language, native-code compiler and integrated development environment (IDE) for early versions of Microsoft Windows, including Windows 1.01.
+NowBasic (New Old Windows BASIC) is a structured BASIC programming language designed for graphical and general-purpose applications on resource-constrained computers.
 
-The language supports native Windows controls, graphics, audio, communications and lightweight networking, allowing developers to create graphical applications without working directly with low-level Windows APIs. Programs compile into compact, standalone machine-code executables without requiring a separate BASIC runtime.
+Originally developed for the earliest versions of Microsoft Windows, NowBasic has evolved into a platform-independent language specification supporting a growing family of compilers and development environments.
 
-Designed with original hardware in mind, NowBasic supports the complete development cycle on an 8088-based PC with 640 KB RAM and CGA graphics. Developers can build the 16-bit compiler (NOWN16) from source, write and visually design applications using TIDE, compile NowBasic source (.NBS) files and run the resulting executables on the same machine.
+Its design emphasises compact applications, efficient execution, accessible programming and the ability to develop software directly on classic hardware.
 
-Compiled applications can run on systems with even less memory, depending on their requirements. NowBasic's modular design also provides a foundation for future expansion to other retro computing platforms.
+**Project status:** Experimental, pre-release. The language specification is available; compiler implementations vary in maturity and coverage.
 
-## Project Components & Distribution
+## The language
 
-The NowBasic source tree is organised into five primary components, covering the language specification, native compilers and integrated development environments.
+NowBasic combines familiar BASIC syntax with a declarative graphical interface and event-driven programming. The language specification includes:
 
-All components are experimental and under active development, with varying levels of maturity.
+- Structured procedures, functions, typed variables, arrays and error handling.
+- Forms, controls, menus, dialogs and multiple-document interfaces.
+- Graphics, colours, fonts, images and audio.
+- File handling, serial communications and networking.
+- Reusable source files through `INCLUDE`.
 
-### NowBasic Language (LANGREF)
+Implementations can support subsets appropriate to their hardware and operating systems. Native compilation is a central goal of the Windows compiler projects, but the language does not prescribe a particular implementation technique.
 
-**[Official NowBasic master.langref](LANGREF/master.langref)** — working pre-release language specification. See [specification metadata](LANGREF/README.md).
+### A small example
 
-The controlled language reference defines the syntax, structure, semantics and expected behaviour of the NowBasic programming language.
+A form with a button that changes its caption when clicked:
 
-It serves as the authoritative specification for all compiler implementations and supported platforms, ensuring consistent language behaviour as the project evolves.
+```basic
+STARTUP FORM MainForm
 
-The language is designed to remain largely platform-independent, allowing its underlying concepts and syntax to be reused across different operating systems and hardware architectures.
+FORM MainForm
+    Caption = "Hello, NowBasic!"
+    Width = 240
+    Height = 120
 
-### Win16 Compiler (NOWN16)
+    BUTTON ActionButton
+        Caption = "Press me"
+        Left = 12
+        Top = 12
+        Width = 100
+        Height = 22
+    END BUTTON
+END FORM
 
-NOWN16 is the original NowBasic compiler, designed to operate under real-mode 16-bit Windows, including Windows 1.01.
+SUB ActionButton.Click()
+    MainForm.Caption = "Hello from NowBasic!"
+END SUB
+```
 
-It accepts plain-text NowBasic source files (`.NBS`), processing them through a series of front-end parsing, semantic analysis, lowering and native code-generation stages.
+NowBasic source files use the `.NBS` extension. This example illustrates the language syntax; execution requires a compiler supporting the relevant form and control facilities.
 
-The resulting output is a 16-bit Windows New Executable (NE), containing native 8086-compatible machine code and selectively included supporting routines.
+## Language specification
 
-Unlike traditional interpreted BASIC environments, compiled applications execute directly without requiring a separate language interpreter or BASIC runtime installation.
+**[Read the official NowBasic language reference — master.langref](LANGREF/master.langref)**
 
-The compiler is designed to operate on modest hardware, including 8088-based PCs with 640 KB of RAM, while generating applications suitable for even more memory-constrained systems.
+The master is the authoritative definition of NowBasic syntax, types, properties, methods, events and observable behaviour. It is independent of operating system, processor, executable format and compiler architecture.
 
-### Win16 IDE (TIDE)
+Official implementations may support subsets of the master, but may not introduce language surface absent from it. Compiler-specific capabilities, target identifiers and restrictions belong in implementation documentation.
 
-TIDE (EDIT backwards) is a lightweight integrated development environment written in assembly language, designed specifically for early Windows systems and limited hardware configurations.
+See [specification metadata and governance](LANGREF/README.md).
 
-It provides source-code editing and visual form design, allowing developers to create Windows applications directly on machines such as the original IBM PC/XT.
+## Compilers and development environments
 
-The interface is deliberately compact, prioritising responsiveness, low memory consumption and practical usability over elaborate development tools.
+| Project | Focus | Status |
+| --- | --- | --- |
+| NOWN16 | Native 8086 compiler for early 16-bit Windows | In development |
+| NOWN32 | Compiler for Windows 3.1 with Win32s, with NE and PE output goals | In development |
+| [NBMICRO](https://github.com/techdistractions/NBMICRO) | Compact compiler and integrated IDE for Windows 1.01, 2.03 and 3.0 real mode | Public work-in-progress release |
+| NBNANO | Compact NowBasic compiler and editor for early Windows | Experimental |
+| NBATOM | Minimal, primitive-oriented NowBasic compiler research | Research |
+| NBMOD | NowBasic Modern compiler development | In development |
+| TIDE | Lightweight visual development environment for early Windows | In development |
+| SIDE | More extensive development environment for Win32s | In development |
 
-Despite its modest hardware requirements, TIDE provides access to the same NowBasic language and compiler capabilities available in the larger development environments.
+The original Windows development effort aims to support the complete development cycle on XT-class hardware, including editing, visual form design, compilation and execution.
 
-### Win32 Compiler (NOWN32)
+NBMICRO has an initial public work-in-progress release tested on physical hardware. See [NBMICRO releases](https://github.com/techdistractions/NBMICRO/releases).
 
-NOWN32 is the 32-bit compiler variant, designed to operate under Windows 3.1 with Win32s 1.1 on 386-class hardware or later.
+The table describes project goals and maturity, not verified conformance with every feature of the current master.
 
-Derived from the authoritative NOWN16 compiler source, NOWN32 shares the underlying language implementation while adapting the compiler to the 32-bit Windows environment.
+## Experimental platforms
 
-The compiler has two required native executable output branches:
+Research explores NowBasic implementations beyond Windows, including Atari ST, Macintosh 128K, Commodore 64 GEOS, MS-DOS GEM/3 and OS8088.
 
-- **16-bit Windows New Executable (NE):** Produces native executables for the supported 16-bit Windows environments.
-- **32-bit Windows Portable Executable (PE):** Produces native 32-bit executables for compatible Windows environments.
+These are experimental directions rather than promises of released compilers or complete language support.
 
-Both output branches are integral parts of the project and remain under active development, with PE generation currently at an earlier stage of maturity than NE.
+## Design philosophy
 
-The shared-source approach is intended to maintain language consistency, minimise duplicated compiler logic and allow improvements to benefit both compiler variants.
+- **Small systems first:** make productive programming possible on computers with limited memory and processing power.
+- **Accessible development:** combine familiar BASIC syntax with declarative interfaces and event-driven programming.
+- **Efficient applications:** favour compact native executables where appropriate.
+- **Portable language, independent implementations:** define behaviour without requiring a particular operating system or compiler architecture.
+- **Develop on the target:** retain the ability to create software directly on classic hardware where practical.
 
-### Win32 IDE (SIDE)
+## Supporting tools
 
-SIDE is the 32-bit Standard Integrated Development Environment, building upon the principles of TIDE while taking advantage of the additional processing power, memory and graphical capabilities available on newer systems.
+Build instructions and implementation details belong with the individual compiler and tool projects.
 
-It provides a more conventional and feature-rich development environment, with enhanced source editing, visual form design and project management facilities.
-
-SIDE targets Windows 3.1 with Win32s 1.1, requiring a 386-class processor or later.
-
-While TIDE prioritises operation on the earliest supported hardware, SIDE aims to provide a more convenient development experience without changing the underlying language or limiting compatibility with older target systems.
-
-### Additional Development Tools & Experimental Platforms
-
-The primary NowBasic source tree focuses on the Windows compilers, IDEs and controlled language specification.
-
-Experimental platform work, including Atari ST, Macintosh 128K, Commodore 64 GEOS and MS-DOS GEM/3, is maintained separately. These experiments explore the portability of the language and alternative implementations suited to different hardware and operating systems.
-
-Supporting utilities such as [NOWBAT](https://github.com/techdistractions/NOWBAT), together with various auditing, testing and development tools, are also maintained outside the core distribution.
-
-These tools assist with compiler development, automated testing, regression analysis and compatibility validation but are not required by end users of compiled NowBasic applications.
-
-## Compiling Components
-
-NowBasic uses a simple build toolchain
-
-**32-bit Windows:** Uses JWASM to assemble source code and NBJWLINK to link both 16-bit Windows NE and 32-bit Portable Executable (PE) files.
-
-NBLINKNE is a purpose-built NowBasic linker, while NBJWLINK is derived from Open Watcom's JWLINK and retains the Sybase Open Watcom Public License.
-It extends JWLINK to export Win16 NE's suitable for Windows 1x, 2x and 3.0 real mode while handling some of the more bespoke layouts presented in the design.
+- [NOWBAT](https://github.com/techdistractions/NOWBAT) — native testing and development automation.
+- [NBJWLINK](https://github.com/techdistractions/NBJWLINK) — Windows linker derived from Open Watcom JWLINK, extended for early Windows NE output.
+- NBLINKNE — purpose-built NowBasic NE linker.
 
 ## Licensing
 
-NowBasic is a free, open-source project with component-specific licensing.
+NowBasic uses component-specific licensing.
 
-| Component | License |
+| Component | Licence |
 | --- | --- |
-| **LANGREF** (Language Specification) | CC BY-ND 4.0 |
-| **[NBJWLINK](https://github.com/techdistractions/NBJWLINK)** (Windows Linker) | Sybase Open Watcom Public License 1.0 |
-| **All other NowBasic components** | CC0 1.0 Universal (Public Domain) |
+| Language specification | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) |
+| NBJWLINK | [Sybase Open Watcom Public License 1.0](https://opensource.org/license/Watcom-1.0) |
+| Other original NowBasic components | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-### Language Specification (LANGREF)
+The language specification remains controlled. Its copyright holder waives personal author attribution as described in the specification licence notice. Independent implementations are permitted. Third-party dependencies retain their respective licences.
 
-The authoritative NowBasic language specification is distributed under [Creative Commons Attribution-NoDerivatives 4.0](https://creativecommons.org/licenses/by-nd/4.0/), with the copyright holder expressly waiving the requirement for personal author attribution. The specification remains controlled, while independent implementations of the language are permitted.
+## Development background
 
-### Windows Linker (NBJWLINK)
+NowBasic began in 2026 as an experiment in bringing BASIC programming to the earliest versions of Microsoft Windows. It has evolved through interpreted, P-code and native machine-code compiler experiments into a broader language and compiler ecosystem.
 
-Derived from JWLINK and distributed under the [Sybase Open Watcom Public License 1.0](https://opensource.org/license/Watcom-1.0), retaining applicable copyright and license notices. NBJWLINK is a simple extension enabling Windows 1x/2x and 3x NE executables to be output.
+Artificial intelligence has played a significant role in development, including contributions from ChatGPT, OpenAI Codex and Qwen Coder to compiler implementations, tooling, testing and debugging. Development remains human-directed, with language requirements and technical priorities established by the project maintainer.
 
-### Other Components
-
-All other original NowBasic components, including NOWN16, NOWN32, TIDE, SIDE, NBLINKNE and project utilities, are dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
-
-Third-party dependencies retain their respective licenses.
-
-## Development Notes & Background
-
-NowBasic began in 2026 as an experiment in bringing BASIC programming to the earliest versions of Microsoft Windows. The project has since evolved through several compiler architectures, from interpreted and P-code implementations to native 8086 machine-code generation, with an emphasis on efficiency, low memory consumption and original hardware compatibility.
-
-**Artificial intelligence has played a significant role in the project's development.** ChatGPT, OpenAI Codex and Qwen Coder have contributed extensively to compiler implementations, development utilities, testing infrastructure, documentation and debugging.
-
-AI has enabled rapid experimentation with compiler architectures, ports to other retro platforms and solutions to complex compatibility challenges. Development remains human-directed, with the language specification, requirements and technical priorities established by the project maintainer.
-
-The development process has evolved alongside the software, incorporating version control, reproducible builds, automated regression testing and compatibility audits. Failures and architectural revisions have helped establish a disciplined approach to AI-assisted software engineering.
-
-NowBasic makes no claim to being entirely hand-written or free from defects. It remains an experimental project exploring both programming for classic computers and the capabilities of modern AI-assisted development tools.
-
-## Ports & Further Experiments
-
-### NowBasic Micro (NBMICRO)
-
-[NowBasic Micro](https://github.com/techdistractions/NBMICRO) is an independently maintained, compact implementation of a subset of the NowBasic language for Windows 1.01, 2.03 and 3.0 real mode. Its integrated IDE and native 8086 compiler fit in approximately 53 KiB, allowing users to design, edit, compile and run Windows applications on original XT-class hardware. The initial public WIP release has been tested on physical hardware and is available from [NBMicro Releases](https://github.com/techdistractions/NBMICRO/releases).
-
-The project is currently focussed on Win16 but has a few branches in the works (not in priority order):
-
-1. TARGET WIN32S - an extended language set that can utilise Win32S API and conveniences.
-
-2. TARGET GEMDOS - reduced P-Code runtime which enables multiple applications to be launched on regular GEM/3 (support EMS)
-
-3. TARGET STGEM - native compiler and IDE for Atari ST
-
-4. TARGET GEOS64 - native compiler and IDE for Commodore 64 GEOS
-
-5. TARGET MAC128K - native compiler and IDE for Mac 128K and System 1.0
-
-6. TARGET OS8088 - native compiler and IDE for the OS8088 project https://os8088.com/ 
+The project remains experimental, with an emphasis on reproducible builds, regression testing and native compatibility testing.
