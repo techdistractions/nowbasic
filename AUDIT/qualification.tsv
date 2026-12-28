@@ -23,33 +23,33 @@ E21	entry	1960	PROPERTY: Form.Style = POPUP	PASS	PASS	Owned modeless Show distin
 E22	entry	2051	PROPERTY: Form.Style = CHILD	PASS	PASS	Owner-relative embedded geometry, fixed state flags, no startup eligibility or top-level state methods.
 E23	entry	2138	PROPERTY: Form.Style = MDIPARENT	PASS	PASS	Unique first/startup MDI parent; owner prohibition, allowed control families and arrangement methods defined.
 E24	entry	2213	PROPERTY: Form.Style = MDICHILD	PASS	PASS	Startup MDI parent ownership, relative geometry, explicit FALSE flags and retained child close semantics defined.
-E25	entry	2334	CONTROL: LABEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E26	entry	2389	CONTROL: BUTTON	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E27	entry	2454	CONTROL: CONSOLE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E28	entry	2515	CONTROL: BUTTONSTRIP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E29	entry	2639	CONTROL: TABBEDPANEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E30	entry	2801	CONTROL: TEXTBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E31	entry	2911	CONTROL: ENHTEXT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E32	entry	3003	CONTROL: LISTBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E33	entry	3109	CONTROL: TREE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E34	entry	3203	CONTROL: COMBOBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E35	entry	3275	CONTROL: SCROLLBAR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E36	entry	3345	CONTROL: DRIVELIST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E37	entry	3404	CONTROL: DIRLIST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E38	entry	3464	CONTROL: FILELIST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E39	entry	3527	CONTROL: PICTUREBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E40	entry	3780	CONTROL: GRID	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E41	entry	3921	CONTROL: ADLIB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E42	entry	3973	CONTROL: CHECKBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E43	entry	4034	CONTROL: RADIO	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E44	entry	4109	CONTROL: FRAME	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E45	entry	4175	CONTROL: PANEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E46	entry	4243	CONTROL: TIMER	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E47	entry	4288	CONTROL: MENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E48	entry	4336	CONTROL: CONTEXTMENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E49	entry	4388	CONTROL: SUBMENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E50	entry	4416	CONTROL: MENUITEM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E51	entry	4448	CONTROL: SEPARATOR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E25	entry	2334	CONTROL: LABEL	PASS	PASS	Noneditable label, mouse Click, no SetFocus, alignment/wrapping and autosize delegated to common properties.
+E26	entry	2389	CONTROL: BUTTON	PASS	AMBIGUOUS	LoadPicture accepts bitmap resource IDs and INTEGER resource IDs redundantly; reconcile resource expression type with generalized IDs.
+E27	entry	2454	CONTROL: CONSOLE	PASS	PASS	Write-only output, separators, cursor, colour state and nonretained repaint behavior defined.
+E28	entry	2515	CONTROL: BUTTONSTRIP	PASS	FAIL	Geometry listed declaration-only despite Move and common runtime geometry; BackColor declaration-only conflicts with common colour property unless explicit exception is reconciled.
+E29	entry	2639	CONTROL: TABBEDPANEL	PASS	AMBIGUOUS	Fixed tab items must fit panel but runtime geometry mutation does not specify validation and state preservation when resizing.
+E30	entry	2801	CONTROL: TEXTBOX	PASS	FAIL	MaxLength listed declaration-only but common MaxLength contract is runtime read/write; WordWrap/AcceptTab approved mutability still absent.
+E31	entry	2911	CONTROL: ENHTEXT	PASS	FAIL	TabWidth common entry contradicts itself (runtime writable versus INTEGER declaration-only); MaxLength shared default needs family-specific clarification.
+E32	entry	3003	CONTROL: LISTBOX	PASS	FAIL	Item$ and Selected indexes remain INTEGER-only despite generalized LONG index contract.
+E33	entry	3109	CONTROL: TREE	PASS	AMBIGUOUS	Stable node IDs specified but invalid IDs, selection on collapse and resource-bound storage behavior not explicit.
+E34	entry	3203	CONTROL: COMBOBOX	PASS	PASS	Editable versus selection-only text, index sentinel, row removal selection and zero-argument events defined.
+E35	entry	3275	CONTROL: SCROLLBAR	PASS	FAIL	LargeChange declaration-only conflicts with common LONG runtime read/write property.
+E36	entry	3345	CONTROL: DRIVELIST	PASS	AMBIGUOUS	Drive-letter-only wording and unavailable drive behavior need target-independent clarification.
+E37	entry	3404	CONTROL: DIRLIST	PASS	AMBIGUOUS	Path assignment may change current directory; observable side effect and failure behavior not deterministic across profiles.
+E38	entry	3464	CONTROL: FILELIST	PASS	FAIL	Purpose imposes 8.3 wildcard pattern while Pattern explicitly uses target-native wildcard syntax.
+E39	entry	3527	CONTROL: PICTUREBOX	PASS	FAIL	Geometry declaration-only contradicts common runtime geometry; 32x32 rotation limit and resource ID types need review against platform-independent rules; fixed INTEGER event coordinates explicitly defined but range interaction needs clarification.
+E40	entry	3780	CONTROL: GRID	PASS	AMBIGUOUS	Resize preserves cells but selection after shrinking past current cell and invalid index error behavior need cross-reference verification.
+E41	entry	3921	CONTROL: ADLIB	PASS	PASS	Nonvisual effect/music bank, independent channels, volume domain and playback transport defined.
+E42	entry	3973	CONTROL: CHECKBOX	PASS	PASS	Independent Boolean option, defaults, Click and focus/move contracts defined.
+E43	entry	4034	CONTROL: RADIO	PASS	PASS	LONG runtime group, immediate-container mutual exclusion, initial selection ordering and no synthetic Click defined; reassignment behavior in common Group entry.
+E44	entry	4109	CONTROL: FRAME	PASS	PASS	Captioned container, geometric ownership, immutable Parent, no direct events and Move defined.
+E45	entry	4175	CONTROL: PANEL	PASS	PASS	Captionless container, fixed border declaration, no direct focus or events and propagated visibility/enabled state defined.
+E46	entry	4243	CONTROL: TIMER	PASS	PASS	Positive interval, runtime enable/interval, nonvisual Tick and no geometry defined.
+E47	entry	4288	CONTROL: MENU	PASS	PASS	Menu ownership, submenu nesting, single-line command grammar and Click dispatch defined.
+E48	entry	4336	CONTROL: CONTEXTMENU	PASS	AMBIGUOUS	Conditional menu and USESUBMENU semantics defined; Caption mutability needs reconciliation with MENUITEM and SUBMENU property contracts.
+E49	entry	4388	CONTROL: SUBMENU	PASS	PASS	Nested headings, enabled state, mnemonic escaping and sibling uniqueness defined.
+E50	entry	4416	CONTROL: MENUITEM	PASS	AMBIGUOUS	Enabled and Checked explicit; Caption runtime access referenced by CONTEXTMENU but omitted here.
+E51	entry	4448	CONTROL: SEPARATOR	PASS	PASS	Structural unnamed nonselectable separator, no properties/events; context menu usage supported by its own grammar.
 E52	entry	4480	EVENT: Form.Load	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E53	entry	4528	EVENT: Form.Resize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E54	entry	4574	EVENT: Form.Closing	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
