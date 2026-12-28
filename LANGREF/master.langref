@@ -1169,6 +1169,8 @@ STATEMENT: LOCAL
 Syntax
     LOCAL name$ | name% | name& | name!
     LOCAL name AS TYPE
+    LOCAL name(upperBound) AS type
+    LOCAL name() AS type
 
 Description
     Declares procedure-local storage. $, %, &, and ! are the compact forms for
@@ -1252,7 +1254,7 @@ Syntax
 
 Properties
     Read/write: Port (INTEGER), Baud (LONG), DataBits (INTEGER), Parity
-    (STRING), StopBits (STRING), Handshake (STRING), BufferSize (INTEGER), RTS
+    (STRING), StopBits (STRING), Handshake (STRING), BufferSize (LONG), RTS
     (INTEGER Boolean), DTR (INTEGER Boolean). Read-only: Open (INTEGER Boolean),
     BytesAvailable (LONG).
 
@@ -2589,8 +2591,8 @@ Artwork
     but are intentionally opaque. BUTTONSTRIP does not expose visible captions.
 
 Events
-    Hover(ButtonID AS INTEGER)
-    Click(ButtonID AS INTEGER, MouseButton AS INTEGER)
+    Hover(ButtonID AS LONG)
+    Click(ButtonID AS LONG, MouseButton AS INTEGER)
 
     Hover is edge-triggered: entering a different clickable cell raises Hover
     once for that button. Remaining over the same cell does not repeatedly fire
@@ -2625,11 +2627,11 @@ FORM MainForm
     END BUTTONSTRIP
 END FORM
 
-SUB Tools.Hover(ButtonID AS INTEGER)
+SUB Tools.Hover(ButtonID AS LONG)
     MainForm.Caption = "Hover " + Str$(ButtonID)
 END SUB
 
-SUB Tools.Click(ButtonID AS INTEGER, MouseButton AS INTEGER)
+SUB Tools.Click(ButtonID AS LONG, MouseButton AS INTEGER)
     MainForm.Caption = "Button " + Str$(ButtonID) + " mouse " + Str$(MouseButton)
 END SUB
 ' End of example
@@ -4057,12 +4059,12 @@ Properties
     Declaration and run-time read/write:
         Caption, Enabled, Visible.
 
-    Declaration-only:
+    Declaration and run-time read/write:
         Group.
     Common declaration and run-time read/write:
         Left, Top, Width, Height, TabStop.
 
-    Group is a compile-time integer group identifier (nonnegative whole number; default 0). Radios
+    Group is a LONG group identifier (nonnegative whole number; default 0). Radios
     share a group only within the same immediate container and form instance.
     Selecting or assigning TRUE clears the other members. Assigning FALSE is
     permitted and may leave no selection.
@@ -4723,11 +4725,11 @@ Routing
 
 Events
     KeyPress is character-oriented. KeyDown and KeyUp are key code events.
-    System-menu WM_SYSCHAR messages do not raise KeyPress.
+    System-menu character input does not raise KeyPress.
 
 Limitations
     There is no per-control KeyPress event and no character-cancellation
-    parameter. LastChar records the most recent normal WM_CHAR byte.
+    parameter. LastChar records the most recent normal character input byte.
 
 Example
 ' Illustrative fragment: Events Form KeyPress
@@ -4806,7 +4808,7 @@ Syntax
         END SUB
 
     BUTTONSTRIP:
-        SUB ControlName.Click(ButtonID AS INTEGER, MouseButton AS INTEGER)
+        SUB ControlName.Click(ButtonID AS LONG, MouseButton AS INTEGER)
             statements
         END SUB
 
@@ -4816,7 +4818,7 @@ Description
     its control entry.
     Ordinary controls retain the zero-argument Click event.
 
-    BUTTONSTRIP uses two INTEGER arguments. ButtonID is the one-based logical
+    BUTTONSTRIP uses a LONG ButtonID and an INTEGER MouseButton. ButtonID is the one-based logical
     button number with separators excluded. MouseButton is MOUSELEFT (1),
     MOUSERIGHT (2) or MOUSEMIDDLE (4). The compatibility Value property is also
     updated before BUTTONSTRIP Click and remains the zero-based physical cell.
@@ -4849,7 +4851,7 @@ Applies to
     BUTTONSTRIP.
 
 Syntax
-    SUB ControlName.Hover(ButtonID AS INTEGER)
+    SUB ControlName.Hover(ButtonID AS LONG)
         statements
     END SUB
 
@@ -4861,7 +4863,7 @@ Description
     again raises a new Hover event.
 
 Example
-    SUB Tools.Hover(ButtonID AS INTEGER)
+    SUB Tools.Hover(ButtonID AS LONG)
         Status.Caption = "Hover " + Str$(ButtonID)
     END SUB
 
@@ -12496,7 +12498,7 @@ Arrays and events
     not be delivered to a replacement instance using the same slot.
 
     ThisForm is available in native FORM Load/Resize/Activate/Deactivate/Move,
-    BUTTON/PANEL/FRAME Click, TEXTBOX Change/GotFocus/LostFocus and PICTUREBOX
+    BUTTON Click, TEXTBOX Change/GotFocus/LostFocus and PICTUREBOX
     MouseDown handlers. It is rejected in ordinary SUBs and fake event names.
     A control-array event adds Index AS LONG as its first parameter, followed
     by the existing INTEGER event parameters. Each dispatch supplies its own
