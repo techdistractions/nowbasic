@@ -1,20 +1,20 @@
 id	kind	line	name	structural_status	semantic_status	finding
-E1	entry	539	DIRECTIVE: TARGET	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E2	entry	549	DIRECTIVE: INCLUDE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E3	entry	573	DIRECTIVE: STARTUP SUB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E4	entry	593	DIRECTIVE: STARTUP FORM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E5	entry	612	DIRECTIVE: DECLARE ... LIB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E6	entry	642	DIRECTIVE: STRINGSPACEKB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E7	entry	671	DIRECTIVE: RESOURCEPACK	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E8	entry	722	STATEMENT: GLOBAL / DIM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E9	entry	770	DIRECTIVE: TYPE ... END TYPE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E10	entry	817	STATEMENT: ARRAY DECLARATION	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E11	entry	862	DIRECTIVE: FORM ... END FORM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E12	entry	896	DIRECTIVE: CONTROL TEMPLATE BLOCKS	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E13	entry	998	DIRECTIVE: SUB ... END SUB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E14	entry	1023	DIRECTIVE: FUNCTION ... END FUNCTION	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E15	entry	1166	STATEMENT: LOCAL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E16	entry	1216	DIRECTIVE: DATA	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E1	entry	539	DIRECTIVE: TARGET	PASS	PASS	Target identifier is compiler-defined; directive selects compilation target without enumerating platforms.
+E2	entry	549	DIRECTIVE: INCLUDE	PASS	PASS	Literal include path, relative resolution, repeated expansion, cycle rejection and shared scope explicitly defined.
+E3	entry	573	DIRECTIVE: STARTUP SUB	PASS	PASS	Parameterless file-scope entry procedure; declaration does not execute at source position.
+E4	entry	593	DIRECTIVE: STARTUP FORM	PASS	PASS	Startup form selection delegates eligibility to FORM STYLES and STARTUP RULE.
+E5	entry	612	DIRECTIVE: DECLARE ... LIB	PASS	PASS	External ABI delegated to profile; supported argument modes, return types and missing export behavior specified.
+E6	entry	642	DIRECTIVE: STRINGSPACEKB	PASS	PASS	Nonnegative KiB allowance, automatic zero default, allocation error 8 and encoding delegation defined.
+E7	entry	671	DIRECTIVE: RESOURCEPACK	PASS	AMBIGUOUS	Inputs says names must already be declared without identifying which names; literal pack filename does not require a symbol declaration.
+E8	entry	722	STATEMENT: GLOBAL / DIM	PASS	PASS	GLOBAL/DIM alias limited to storage; suffix canonicalization, conflict rejection and fixed string capacity defined.
+E9	entry	770	DIRECTIVE: TYPE ... END TYPE	PASS	PASS	File-scope record definitions, scalar fields, local/global instances and same-type copy defined.
+E10	entry	817	STATEMENT: ARRAY DECLARATION	PASS	PASS	Zero-based fixed bounds, initially unallocated dynamic arrays, supported element types and local lifetime defined.
+E11	entry	862	DIRECTIVE: FORM ... END FORM	PASS	PASS	Template versus runtime identity distinguished; startup and lifetime rules cross-referenced.
+E12	entry	896	DIRECTIVE: CONTROL TEMPLATE BLOCKS	PASS	PASS	Placeholder grammar distinguished from actual keywords; structural single-line declarations distinguished from blocks.
+E13	entry	998	DIRECTIVE: SUB ... END SUB	PASS	PASS	File-scope procedures, structural terminator, recursion and early return distinction defined.
+E14	entry	1023	DIRECTIVE: FUNCTION ... END FUNCTION	PASS	PASS	Typed return, suffix aliases, result assignment, expression calls and left-to-right argument evaluation defined.
+E15	entry	1166	STATEMENT: LOCAL	PASS	PASS	Local scalar and array declarations, declaration ordering, independent invocation state and release on exit defined.
+E16	entry	1216	DIRECTIVE: DATA	PASS	PASS	DATA is nonexecuting file-scope literal stream; READ and RESTORE consume or rewind it.
 E17	entry	1235	DIRECTIVE: COMPORT ... END COMPORT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E18	entry	1325	DIRECTIVE: NETWORK ... END NETWORK	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E19	entry	1794	PROPERTY: Form.Style = WINDOW	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
