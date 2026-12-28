@@ -2680,7 +2680,7 @@ Events
 
 Example
 ' Illustrative fragment: Controls Tabbedpanel
-GLOBAL PageSeen AS INTEGER
+GLOBAL PageSeen AS LONG
 
 
 FORM MainForm
@@ -2835,7 +2835,7 @@ Limits and behaviour
 
 Example
 ' Illustrative fragment: Controls Textbox Editor
-GLOBAL LineValue AS INTEGER
+GLOBAL LineValue AS LONG
 
 
 FORM MainForm
@@ -2928,7 +2928,7 @@ Limitations
 
 Example
 ' Illustrative fragment: Controls EnhText Editor
-GLOBAL Result AS INTEGER
+GLOBAL Result AS LONG
 GLOBAL EditorText AS STRING * 255
 
 
@@ -3277,7 +3277,7 @@ Methods
 
 Example
 ' Illustrative fragment: Controls Scrollbar
-GLOBAL Position AS INTEGER
+GLOBAL Position AS LONG
 
 
 FORM MainForm
@@ -3812,7 +3812,7 @@ Methods
         Selects the 1-based cell and scrolls it into view when necessary.
 
     GetSelection(RowVariable, ColumnVariable)
-        Stores the current 1-based selection in two INTEGER scalar variables.
+        Stores the current 1-based selection in two writable LONG scalar variables.
 
     BeginEdit()
         Begins interactive editing of the selected cell using the Grid's one
@@ -3826,8 +3826,8 @@ Boundaries
 
 Example
 ' Illustrative fragment: lightweight Grid
-GLOBAL RowNumber AS INTEGER
-GLOBAL ColumnNumber AS INTEGER
+GLOBAL RowNumber AS LONG
+GLOBAL ColumnNumber AS LONG
 GLOBAL CellText AS STRING * 127
 
 
@@ -4512,8 +4512,8 @@ Limitations
 
 Example
 ' Illustrative fragment: Events Form Resize
-GLOBAL WidthNow AS INTEGER
-GLOBAL HeightNow AS INTEGER
+GLOBAL WidthNow AS LONG
+GLOBAL HeightNow AS LONG
 
 
 FORM MainForm
@@ -5449,7 +5449,7 @@ PROPERTY: Form.ClientWidth
 --------------------------
 
 Syntax
-    IntegerVariable = FormName.ClientWidth
+    LongVariable = FormName.ClientWidth
 
 Description
     Returns the current width of the form client area in pixels. The title bar,
@@ -5465,7 +5465,7 @@ Events
 
 Example
 ' Illustrative fragment: Form Properties Clientwidth
-GLOBAL CurrentWidth AS INTEGER
+GLOBAL CurrentWidth AS LONG
 GLOBAL ResultText AS STRING * 64
 
 
@@ -5485,7 +5485,7 @@ PROPERTY: Form.ClientHeight
 ---------------------------
 
 Syntax
-    IntegerVariable = FormName.ClientHeight
+    LongVariable = FormName.ClientHeight
 
 Description
     Returns the current height of the form client area in pixels. The title
@@ -5501,7 +5501,7 @@ Events
 
 Example
 ' Illustrative fragment: Form Properties Clientheight
-GLOBAL CurrentHeight AS INTEGER
+GLOBAL CurrentHeight AS LONG
 GLOBAL ResultText AS STRING * 64
 
 
@@ -6870,7 +6870,7 @@ Applies to
     TEXTBOX only.
 
 Syntax
-    integerVariable = TextBoxName.LineCount
+    longVariable = TextBoxName.LineCount
 
 Description
     Returns the number of native EDIT lines. A single-line TEXTBOX returns one.
@@ -6885,7 +6885,7 @@ Applies to
     TEXTBOX only.
 
 Syntax
-    integerVariable = TextBoxName.CurrentLine
+    longVariable = TextBoxName.CurrentLine
 
 Description
     Returns the one-based line containing SelStart.
@@ -6900,7 +6900,7 @@ Applies to
     TEXTBOX only.
 
 Syntax
-    integerVariable = TextBoxName.CurrentColumn
+    longVariable = TextBoxName.CurrentColumn
 
 Description
     Returns the one-based column containing SelStart.
@@ -7207,6 +7207,7 @@ FORM MainForm
         Top = 12
         Width = 120
         Height = 70
+        Items = "One|Two"
         Value = 0
     END LISTBOX
 END FORM
