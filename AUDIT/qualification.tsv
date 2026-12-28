@@ -264,77 +264,77 @@ E262	entry	10627	FUNCTION: Sqr	PASS	PASS	SINGLE result, numeric promotion and ne
 E263	entry	10654	FUNCTION: Sgn	PASS	PASS	Explicit INTEGER sign enumeration.
 E264	entry	10675	FUNCTION: Int / Fix	PASS	PASS	Whole type preservation and SINGLE floor/truncation distinguished.
 E265	entry	10697	FUNCTION: Min	PASS	PASS	Promoted numeric minimum result defined.
-E266	entry	10722	FUNCTION: Max	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E267	entry	10747	FUNCTION: Rnd	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E268	entry	10770	FUNCTION: Key	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E269	entry	10803	FUNCTION: KeyDown	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E270	entry	10816	FUNCTION: Dir$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E271	entry	10837	FUNCTION: FileExists	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E272	entry	10868	FUNCTION: FileCopy	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E273	entry	10887	FUNCTION: FileKill	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E274	entry	10906	FUNCTION: FileRename	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E275	entry	10925	FUNCTION: ChDir	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E276	entry	10944	FUNCTION: MkDir	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E277	entry	10963	FUNCTION: CurDir$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E278	entry	10988	FUNCTION: RmDir	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E279	entry	11015	FUNCTION: INPUT$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E280	entry	11047	FUNCTION: EOF	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E281	entry	11072	FUNCTION: LOF	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E282	entry	11093	FUNCTION: LOC	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E283	entry	11117	METHOD: TextBox.LoadText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E284	entry	11163	METHOD: TextBox.SaveText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E285	entry	11205	PROPERTY: System.Windows execution mode and CPU class	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E286	entry	11272	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E287	entry	11308	PROPERTY: System.FontCount	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E288	entry	11317	FUNCTION: System.FontName$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E289	entry	11329	PROPERTY: System.NOWVER	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E290	entry	11350	PROPERTY: System.WINVER	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E291	entry	11370	PROPERTY: System.ScreenWidth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E292	entry	11388	PROPERTY: System.ScreenHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E293	entry	11406	PROPERTY: System.ScreenDepth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E294	entry	11424	PROPERTY: System.FreeMem	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E295	entry	11442	PROPERTY: System.MouseX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E296	entry	11460	PROPERTY: System.MouseY	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E297	entry	11478	PROPERTY: System.MouseButtons	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E298	entry	11496	PROPERTY: System.LastKey	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E299	entry	11514	PROPERTY: System.LastChar	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E300	entry	11553	PROPERTY: System.ERR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E301	entry	11596	EVENT: App.Error	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E302	entry	11608	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E303	entry	11883	CONSTANT: USER-DEFINED CONST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E304	entry	11919	CONSTANT: Boolean and dialog results	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E305	entry	11942	CONSTANT: Message-box styles	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E306	entry	11967	CONSTANT: Keyboard constants	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E307	entry	12001	CONSTANT: Mouse button constants	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E308	entry	12023	CONSTANT: Mouse pointer names	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E309	entry	12051	CONSTANT: Picture modes	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E310	entry	12116	DIRECTIVE: APPID	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E311	entry	12148	METHOD: Clipboard.Clear	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E312	entry	12172	METHOD: Clipboard.SetText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E313	entry	12198	FUNCTION: Clipboard.GetText$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E314	entry	12224	FUNCTION: Clipboard.HasText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E315	entry	12246	FUNCTION: AppRunning	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E316	entry	12272	FUNCTION: AppActivate	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E317	entry	12310	FUNCTION: AppSend	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E318	entry	12362	EVENT: AppMessage	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E319	entry	12670	METHOD: SetPixel	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E320	entry	12676	FUNCTION: GetPixel	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E321	entry	12683	METHOD: DrawLine	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E322	entry	12689	METHOD: DrawRectangle / FillRectangle	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E323	entry	12697	METHOD: DrawEllipse / FillEllipse	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E324	entry	12704	METHOD: DrawText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E325	entry	12711	FUNCTION: TextWidth / TextHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E326	entry	12718	PROPERTY: FontAscent / FontDescent	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E327	entry	12725	EVENT: Paint	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E328	entry	12735	METHOD: Invalidate	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E329	entry	12741	METHOD: CopyImage	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E330	entry	12750	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E331	entry	12764	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E332	entry	12775	FUNCTION: FileAttributes / SetFileAttributes	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E333	entry	12785	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E334	entry	12797	FUNCTION: PaletteCount / PaletteColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E335	entry	12805	METHOD: SetPaletteColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E336	entry	12812	FUNCTION: ElapsedTime	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E266	entry	10722	FUNCTION: Max	PASS	PASS	Numeric maximum uses promoted result type.
+E267	entry	10747	FUNCTION: Rnd	PASS	AMBIGUOUS	INTEGER random result; output range and seed reproducibility need cross-reference.
+E268	entry	10770	FUNCTION: Key	PASS	PASS	Logical key query distinguishes lock toggle state and deprecated down-only alias.
+E269	entry	10803	FUNCTION: KeyDown	PASS	PASS	Deprecated physical-down query consistent with Key.
+E270	entry	10816	FUNCTION: Dir$	PASS	AMBIGUOUS	Enumeration restart, exhaustion and wildcard semantics require cross-reference.
+E271	entry	10837	FUNCTION: FileExists	PASS	FAIL	DOS path restriction contradicts target-native paths; regular-file Boolean and enumeration preservation clear.
+E272	entry	10868	FUNCTION: FileCopy	PASS	AMBIGUOUS	Status mapping, overwrite and failure preservation need cross-reference.
+E273	entry	10887	FUNCTION: FileKill	PASS	AMBIGUOUS	Status mapping and failure behavior need cross-reference.
+E274	entry	10906	FUNCTION: FileRename	PASS	AMBIGUOUS	Status mapping and existing destination behavior need cross-reference.
+E275	entry	10925	FUNCTION: ChDir	PASS	AMBIGUOUS	Status mapping and failed directory change preservation need cross-reference.
+E276	entry	10944	FUNCTION: MkDir	PASS	AMBIGUOUS	Status mapping and existing directory behavior need cross-reference.
+E277	entry	10963	FUNCTION: CurDir$	PASS	FAIL	Mandatory drive-qualified backslash representation conflicts with native paths.
+E278	entry	10988	FUNCTION: RmDir	PASS	PASS	Empty directory removal Boolean success/failure.
+E279	entry	11015	FUNCTION: INPUT$	PASS	AMBIGUOUS	Whole count and channel types clear; negative count and nested expression capacity need clarification.
+E280	entry	11047	FUNCTION: EOF	PASS	PASS	Disk position EOF and device nonterminal behavior.
+E281	entry	11072	FUNCTION: LOF	PASS	PASS	LONG disk length and zero device result.
+E282	entry	11093	FUNCTION: LOC	PASS	PASS	LONG disk position or nonblocking serial buffered count, zero LPT.
+E283	entry	11117	METHOD: TextBox.LoadText	PASS	FAIL	INTEGER page index conflicts with LONG index rule; page count and mutable MaxLength need reconciliation.
+E284	entry	11163	METHOD: TextBox.SaveText	PASS	AMBIGUOUS	Temporary replacement and Modified reset clear; result status and failure preservation need cross-reference.
+E285	entry	11205	PROPERTY: System.Windows execution mode and CPU class	PASS	AMBIGUOUS	Windows mode fallback clear; CPUCLASS for modern/non-x86 hosts unspecified.
+E286	entry	11272	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PASS	PASS	Actual host STRING information independent of TARGET, empty unknown.
+E287	entry	11308	PROPERTY: System.FontCount	PASS	PASS	Optional LONG family count, zero and unsupported error445.
+E288	entry	11317	FUNCTION: System.FontName$	PASS	PASS	Whole zero-based index, stable host ordering and error5.
+E289	entry	11329	PROPERTY: System.NOWVER	PASS	PASS	Read-only LONG version encoding independent of compiler.
+E290	entry	11350	PROPERTY: System.WINVER	PASS	AMBIGUOUS	Host Windows version code representation and non-Windows sentinel unspecified.
+E291	entry	11370	PROPERTY: System.ScreenWidth	PASS	PASS	Screen pixel width governed by general LONG dimension rule.
+E292	entry	11388	PROPERTY: System.ScreenHeight	PASS	PASS	Screen pixel height governed by general LONG dimension rule.
+E293	entry	11406	PROPERTY: System.ScreenDepth	PASS	AMBIGUOUS	Depth unit and type need cross-reference.
+E294	entry	11424	PROPERTY: System.FreeMem	PASS	PASS	LONG available memory estimate in KiB.
+E295	entry	11442	PROPERTY: System.MouseX	PASS	AMBIGUOUS	Recorded coordinate origin and type need cross-reference.
+E296	entry	11460	PROPERTY: System.MouseY	PASS	AMBIGUOUS	Recorded coordinate origin and type need cross-reference.
+E297	entry	11478	PROPERTY: System.MouseButtons	PASS	PASS	Recorded mouse bit mask, named constants.
+E298	entry	11496	PROPERTY: System.LastKey	PASS	PASS	Last key code consistent with key event contract.
+E299	entry	11514	PROPERTY: System.LastChar	PASS	PASS	Last character byte consistent with KeyPress.
+E300	entry	11553	PROPERTY: System.ERR	PASS	PASS	INTEGER error alias, reset and common error codes.
+E301	entry	11596	EVENT: App.Error	PASS	PASS	Unhandled error fallback, writable handled flag, nonrecursive dispatch.
+E302	entry	11608	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PASS	PASS	Read-only error metadata, LONG line, writable flag only in App.Error and reset.
+E303	entry	11883	CONSTANT: USER-DEFINED CONST	PASS	PASS	Immutable typed compile-time constants, earlier references and no runtime dependency.
+E304	entry	11919	CONSTANT: Boolean and dialog results	PASS	AMBIGUOUS	Dialog result numeric values need cross-reference; Boolean values defined elsewhere.
+E305	entry	11942	CONSTANT: Message-box styles	PASS	PASS	Context-specific message-box style tokens, not standalone operands.
+E306	entry	11967	CONSTANT: Keyboard constants	PASS	AMBIGUOUS	Fixed logical key values but numeric mapping and legacy bank scope need cross-reference.
+E307	entry	12001	CONSTANT: Mouse button constants	PASS	PASS	Mouse button masks defined by Click contract.
+E308	entry	12023	CONSTANT: Mouse pointer names	PASS	AMBIGUOUS	DEFAULT numeric zero conflicts potentially with special color default token; verify contextual interpretation.
+E309	entry	12051	CONSTANT: Picture modes	PASS	PASS	Picture mode tokens and numeric mapping defined by properties.
+E310	entry	12116	DIRECTIVE: APPID	PASS	PASS	APPID grammar, uniqueness, case-insensitive matching and event dependency.
+E311	entry	12148	METHOD: Clipboard.Clear	PASS	PASS	Clipboard clear, no return, harmless contention failure.
+E312	entry	12172	METHOD: Clipboard.SetText	PASS	PASS	STRING replacement and harmless failure contract.
+E313	entry	12198	FUNCTION: Clipboard.GetText$	PASS	FAIL	CF_TEXT and native memory locking wording specifies Windows implementation rather than portable text behavior.
+E314	entry	12224	FUNCTION: Clipboard.HasText	PASS	FAIL	CF_TEXT availability wording should be portable text availability.
+E315	entry	12246	FUNCTION: AppRunning	PASS	PASS	Case-insensitive APPID presence query and profile-specific discovery.
+E316	entry	12272	FUNCTION: AppActivate	PASS	FAIL	Identity window mechanism is implementation-specific; asynchronous acceptance semantics clear.
+E317	entry	12310	FUNCTION: AppSend	PASS	PASS	Asynchronous INTEGER message and LONG payload, Boolean delivery acceptance.
+E318	entry	12362	EVENT: AppMessage	PASS	PASS	Exact event signature, APPID dependency and asynchronous dispatch.
+E319	entry	12670	METHOD: SetPixel	PASS	AMBIGUOUS	Pixel setter lacks explicit out-of-bounds behavior and coordinate types.
+E320	entry	12676	FUNCTION: GetPixel	PASS	PASS	Logical color readback, outside-client error5 and quantization.
+E321	entry	12683	METHOD: DrawLine	PASS	PASS	Line includes both endpoints; shared surface contract to cross-check.
+E322	entry	12689	METHOD: DrawRectangle / FillRectangle	PASS	PASS	Positive rectangle dimensions and inclusive far edge.
+E323	entry	12697	METHOD: DrawEllipse / FillEllipse	PASS	PASS	Ellipse uses same rectangle bounds.
+E324	entry	12704	METHOD: DrawText	PASS	PASS	Top-left text cell, selected font and clipping.
+E325	entry	12711	FUNCTION: TextWidth / TextHeight	PASS	FAIL	INTEGER text extents contradict LONG measurement rule.
+E326	entry	12718	PROPERTY: FontAscent / FontDescent	PASS	FAIL	INTEGER baseline distances contradict LONG measurement rule.
+E327	entry	12725	EVENT: Paint	PASS	PASS	Paint callback and persistent PICTUREBOX versus FORM distinction.
+E328	entry	12735	METHOD: Invalidate	PASS	PASS	Deferred Paint request and coalescing.
+E329	entry	12741	METHOD: CopyImage	PASS	PASS	Unscaled copy, overlap snapshot, transparency and invalid source bounds.
+E330	entry	12750	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PASS	AMBIGUOUS	INTEGER point size and unspecified count/index types need reconciliation with font contract.
+E331	entry	12764	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PASS	AMBIGUOUS	Count/index types not explicit; direction and button masks defined.
+E332	entry	12775	FUNCTION: FileAttributes / SetFileAttributes	PASS	PASS	Attribute masks, immutable directory bit, error5/445/53 and native paths.
+E333	entry	12785	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PASS	FAIL	INTEGER volume count contradicts LONG count rule.
+E334	entry	12797	FUNCTION: PaletteCount / PaletteColor	PASS	FAIL	INTEGER palette count contradicts LONG count rule.
+E335	entry	12805	METHOD: SetPaletteColor	PASS	PASS	Palette mutation, invalid index and unavailable error.
+E336	entry	12812	FUNCTION: ElapsedTime	PASS	PASS	LONG monotonic milliseconds, explicit modulus and profile resolution.
 X1	example	586	Program Structure Startup Sub	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X2	example	605	Program Structure Startup Form	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X3	example	660	Program Structure StringSpaceKb	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
