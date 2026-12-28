@@ -9411,7 +9411,7 @@ Description
 
 Example
 ' Illustrative fragment: Statements And Control Flow End
-
+END
 ' End of example
 
 STATEMENT: App.Close
@@ -9429,7 +9429,7 @@ Inputs
 
 Example
 ' Illustrative fragment: Statements And Control Flow App Close
-
+App.Close()
 ' End of example
 
 STATEMENT: USESUBMENU
@@ -11704,7 +11704,8 @@ Example
 ' Illustrative fragment: Mixed Numeric Promotion
 GLOBAL Wide AS LONG
 GLOBAL RealValue AS SINGLE
-Wide = 200& * 200
+Wide = 40000 / 200
+Wide = Wide * 200
 RealValue = Wide + 0.5
 ' Expected: Wide = 40000, RealValue = 40000.5.
 ON ERROR RESUME NEXT

@@ -495,8 +495,8 @@ X157	example	9300	Statements And Control Flow Split Statement	PASS	UNREVIEWED	Ex
 X158	example	9320	Statements And Control Flow Randomize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X159	example	9367	Statements And Control Flow Shell Wait	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X160	example	9395	Statements And Control Flow Msgbox Statement	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X161	example	9413	Statements And Control Flow End	FAIL	FAIL	Empty example
-X162	example	9431	Statements And Control Flow App Close	FAIL	FAIL	Empty example
+X161	example	9413	Statements And Control Flow End	PASS	PASS	Restored canonical shutdown statement
+X162	example	9431	Statements And Control Flow App Close	PASS	PASS	Restored canonical shutdown statement
 X163	example	9451	Statements And Control Flow Usesubmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X164	example	9499	Statements And Control Flow Open	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X165	example	9515	Statements And Control Flow Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
@@ -590,7 +590,7 @@ X252	example	11522	System Values Lastchar	PASS	UNREVIEWED	Example boundary verif
 X253	example	11578	System Values Err	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X254	example	11644	Expressions Integer Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X255	example	11685	Expressions Long Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X256	example	11704	Mixed Numeric Promotion	PASS	FAIL	Numeric literal suffix 200& contradicts decimal literal grammar
+X256	example	11704	Mixed Numeric Promotion	PASS	PASS	Uses LONG variable operand; 200 * 200 raises error 6
 X257	example	11751	Expressions Single Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X258	example	11815	Expressions General Operands And String Concatenation	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X259	example	11901	Constants User Defined Const	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
