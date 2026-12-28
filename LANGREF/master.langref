@@ -1123,6 +1123,46 @@ SUB AddTo(BYREF Value AS INTEGER, BYVAL Amount AS INTEGER)
 END SUB
 ' End of example
 
+Example
+' Illustrative fragment: Recursive Local Storage
+GLOBAL Result AS INTEGER
+FUNCTION SumTo(N AS INTEGER) AS INTEGER
+    LOCAL Saved AS INTEGER
+    Saved = N
+    IF N = 0 THEN
+        SumTo = 0
+    ELSE
+        SumTo = SumTo(N - 1) + Saved
+    END IF
+END FUNCTION
+Result = SumTo(4)
+' Expected: 10.
+' End of example
+
+Example
+' Illustrative fragment: Array Reference Forwarding
+GLOBAL FixedValues(1) AS INTEGER
+DIM DynamicValues() AS INTEGER
+SUB ChangeFirst(BYREF Items() AS INTEGER)
+    Items(0) = 42
+END SUB
+SUB ForwardArray(BYREF Items() AS INTEGER)
+    ChangeFirst(Items)
+END SUB
+SUB ResizeArray(BYREF Items() AS INTEGER)
+    REDIM PRESERVE Items(3)
+END SUB
+REDIM DynamicValues(1)
+ForwardArray(FixedValues)
+ForwardArray(DynamicValues)
+ResizeArray(DynamicValues)
+' Both first elements are 42; dynamic upper bound is 3.
+ON ERROR RESUME NEXT
+ResizeArray(FixedValues)
+' ERR is 9; fixed array is unchanged.
+ON ERROR GOTO 0
+' End of example
+
 STATEMENT: LOCAL
 ----------------
 
@@ -1646,6 +1686,7 @@ Net.DNS = "192.0.2.53"
 ' End of example
 
 Example: backend selection (no physical connection attempted)
+' Illustrative fragment: Program Structure Network Backend Selection
 COMPORT WifiSerial
     Port = 2
     Baud = 38400
@@ -7238,7 +7279,7 @@ Properties
 
 Example
 ' Illustrative fragment: Control Properties Maximum
-GLOBAL BaseMaximum AS INTEGER
+GLOBAL BaseMaximum AS LONG
 
 
 FORM MainForm
@@ -7255,6 +7296,19 @@ END FORM
 SUB MainForm.Load()
     BaseMaximum = 199
     PositionBar.Maximum = BaseMaximum + 1
+END SUB
+' End of example
+
+Example
+' Illustrative fragment: Expanded Scrollbar Capacity
+FORM MainForm
+    SCROLLBAR PositionBar
+        Maximum = 100
+    END SCROLLBAR
+END FORM
+SUB MainForm.Load()
+    PositionBar.Maximum = 100000
+    PositionBar.SmallChange = 300
 END SUB
 ' End of example
 
@@ -7381,8 +7435,8 @@ FORM MainForm
     END TIMER
 END FORM
 
-GLOBAL DelayMs AS INTEGER
-GLOBAL ReadBack AS INTEGER
+GLOBAL DelayMs AS LONG
+GLOBAL ReadBack AS LONG
 
 SUB MainForm.Load()
     DelayMs = 1000
@@ -7926,7 +7980,7 @@ Description
 Example
 ' Illustrative fragment: Methods TextBox Editor Core
 GLOBAL Selected AS STRING * 20
-GLOBAL LineNumber AS INTEGER
+GLOBAL LineNumber AS LONG
 
 
 FORM MainForm
@@ -8767,7 +8821,7 @@ Output
 Example
 ' Illustrative fragment: Statements And Control Flow Redim
 DIM Values() AS INTEGER
-GLOBAL Result AS INTEGER
+GLOBAL Result AS LONG
 GLOBAL DocText AS STRING * 32
 
 
@@ -8801,7 +8855,7 @@ Output
 Example
 ' Illustrative fragment: Statements And Control Flow Erase
 DIM Values() AS INTEGER
-GLOBAL Result AS INTEGER
+GLOBAL Result AS LONG
 GLOBAL DocText AS STRING * 32
 
 
@@ -8871,6 +8925,20 @@ FOR Index = 5 TO 1 STEP StepValue
     Total = Total + Index
 NEXT Index
 DocText = Str$(Total)
+' End of example
+
+Example: boundary termination
+' Illustrative fragment: FOR NEXT Boundary Termination
+GLOBAL Small AS INTEGER
+GLOBAL Wide AS LONG
+GLOBAL Count AS INTEGER
+FOR Small = 32766 TO 32767
+    Count = Count + 1
+NEXT Small
+FOR Wide = 2147483646 TO 2147483647
+    Count = Count + 1
+NEXT Wide
+' Expected: Count = 4, Small = 32767, Wide = 2147483647.
 ' End of example
 
 STATEMENT: DO / LOOP
@@ -9508,6 +9576,7 @@ Description
 
 Example
 ' Illustrative fragment: Statements And Control Flow Input
+' Fixture: VALUES.TXT contains a valid numeric field, for example 12.5.
 GLOBAL DocText AS STRING * 127
 GLOBAL Value AS SINGLE
 
@@ -9528,6 +9597,7 @@ Description
 
 Example
 ' Illustrative fragment: Statements And Control Flow Line Input
+' Fixture: VALUES.TXT contains at least one text line.
 GLOBAL LineText AS STRING * 80
 
 
@@ -9547,6 +9617,7 @@ Description
 
 Example
 ' Illustrative fragment: Statements And Control Flow Get
+' Fixture: VALUE.BIN contains a SINGLE written using PUT.
 GLOBAL DocText AS STRING * 127
 GLOBAL Value AS SINGLE
 
@@ -9939,7 +10010,7 @@ GLOBAL ResultText AS STRING * 16
 
 RealValue = 123456.75
 Whole = CLng(RealValue)
-ResultText = Str$(LoWord(Whole))
+ResultText = Str$(Whole)
 ' End of example
 
 
@@ -9974,7 +10045,7 @@ Description
 Example
 ' Illustrative fragment: Functions Len
 GLOBAL DocText AS STRING * 127
-GLOBAL Number AS INTEGER
+GLOBAL Number AS LONG
 
 
 Number = Len("NowBasic")
@@ -11260,7 +11331,7 @@ Syntax
     value = NOWVER
 
 Description
-    Read-only numeric identifier for the published NowBasic language
+    Read-only LONG identifier for the published NowBasic language
     specification version, independent of any particular compiler, IDE or
     runtime version. Encoding is major*10000 + minor*100 + revision.
     The actual identifier is maintained outside this reference.
@@ -11268,7 +11339,7 @@ Description
 Example
 ' Illustrative fragment: System Values Nowver
 GLOBAL DocText AS STRING * 127
-GLOBAL Value AS INTEGER
+GLOBAL Value AS LONG
 
 
 Value = NOWVER
@@ -11306,7 +11377,7 @@ Description
 Example
 ' Illustrative fragment: System Values Screenwidth
 GLOBAL DocText AS STRING * 127
-GLOBAL Value AS INTEGER
+GLOBAL Value AS LONG
 
 
 Value = ScreenWidth
@@ -11324,7 +11395,7 @@ Description
 Example
 ' Illustrative fragment: System Values Screenheight
 GLOBAL DocText AS STRING * 127
-GLOBAL Value AS INTEGER
+GLOBAL Value AS LONG
 
 
 Value = ScreenHeight
@@ -11360,7 +11431,7 @@ Description
 Example
 ' Illustrative fragment: System Values Freemem
 GLOBAL DocText AS STRING * 127
-GLOBAL Value AS INTEGER
+GLOBAL Value AS LONG
 
 
 Value = FreeMem
@@ -11627,6 +11698,19 @@ IF UnderLimit THEN
 ELSE
     DocText = "ERROR"
 END IF
+' End of example
+
+Example
+' Illustrative fragment: Mixed Numeric Promotion
+GLOBAL Wide AS LONG
+GLOBAL RealValue AS SINGLE
+Wide = 200& * 200
+RealValue = Wide + 0.5
+' Expected: Wide = 40000, RealValue = 40000.5.
+ON ERROR RESUME NEXT
+Wide = 200 * 200
+' ERR is 6; destination type does not widen the expression.
+ON ERROR GOTO 0
 ' End of example
 
 SINGLE expressions
@@ -12352,7 +12436,7 @@ Syntax (file-scope declarations)
     UNLOAD Windows(0)
 
     slot.Loaded        ' read-only BOOLEAN; safe while unloaded
-    slot.Index         ' read-only INTEGER; array element index, otherwise -1
+    slot.Index         ' read-only LONG; array element index, otherwise -1
 
 Lifetime and ownership
     DIM reserves initially unloaded reusable slots. LOAD creates real native
@@ -12413,11 +12497,11 @@ Arrays and events
     ThisForm is available in native FORM Load/Resize/Activate/Deactivate/Move,
     BUTTON/PANEL/FRAME Click, TEXTBOX Change/GotFocus/LostFocus and PICTUREBOX
     MouseDown handlers. It is rejected in ordinary SUBs and fake event names.
-    A control-array event adds Index AS INTEGER as its first parameter, followed
+    A control-array event adds Index AS LONG as its first parameter, followed
     by the existing INTEGER event parameters. Each dispatch supplies its own
     stack-local Index value, including nested callbacks.
 
-    SUB Actions.Click(Index AS INTEGER)
+    SUB Actions.Click(Index AS LONG)
         ThisForm.Actions(Index).Caption = "Clicked " + Str$(Index)
     END SUB
 
@@ -12444,8 +12528,22 @@ SUB MainForm.Load()
     Notes(0).Message.Caption = "First instance"
     LOAD Notes(0).Extras(1)
 END SUB
-SUB Extras.Click(Index AS INTEGER)
+SUB Extras.Click(Index AS LONG)
     UNLOAD ThisForm
+END SUB
+' End of example
+
+Example: runtime slot index
+' Illustrative fragment: Runtime Slot Index
+FORM MainForm
+    Caption = "Slots"
+END FORM
+DIM Actions(256) AS BUTTON(MainForm)
+SUB MainForm.Load()
+    LOAD Actions(256)
+END SUB
+SUB Actions.Click(Index AS LONG)
+    ' Index is 256 when this instance is clicked.
 END SUB
 ' End of example
 
@@ -12473,6 +12571,13 @@ Result = Mid$(LeftText, 1, 4) = "NBR1"
 IF Mid$(LeftText, 1, 4) <> "NBT1" THEN
     Result = Result AND TRUE
 END IF
+' End of example
+
+Example
+' Illustrative fragment: String Ordering
+GLOBAL Result AS INTEGER
+Result = "A" < "AA"
+' Expected: TRUE.
 ' End of example
 
 
