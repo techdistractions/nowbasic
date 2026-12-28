@@ -84,26 +84,26 @@ E82	entry	5840	PROPERTY: Form.MousePointer	PASS	PASS	Explicit INTEGER cursor enu
 E83	entry	5877	PROPERTY: Form.Icon	PASS	AMBIGUOUS	Icon resource syntax uses IntegerVariable and resourcepack-only wording; reconcile generalized resource IDs and LoadIcon source rules.
 E84	entry	5907	PROPERTY: Form.Picture	PASS	PASS	Declaration image source, application-supplied resources or BMP, runtime replacement and no readable image property.
 E85	entry	5937	PROPERTY: Form.PictureMode	PASS	PASS	Explicit INTEGER picture-mode enumeration and default, runtime read/write and repaint without event; example fixture to assess in Q3.
-E86	entry	5975	PROPERTY: Form.Font / Control.Font	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E87	entry	6013	PROPERTY: Form.FontName / Control.FontName	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E88	entry	6027	PROPERTY: Form.FontSize / Control.FontSize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E89	entry	6043	PROPERTY: Form.FontBold / Control.FontBold	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E90	entry	6058	PROPERTY: Form.FontItalic / Control.FontItalic	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E91	entry	6073	PROPERTY: Form.FontUnderline / Control.FontUnderline	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E92	entry	6088	PROPERTY: Form.FontStrikeout / Control.FontStrikeout	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E93	entry	6109	PROPERTY: Form.ActiveControl	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E94	entry	6139	PROPERTY: Control.TabOrder	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E95	entry	6154	PROPERTY: Control.Parent	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E96	entry	6165	PROPERTY: Control.TextAlign	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E97	entry	6179	PROPERTY: Control.AutoSize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E98	entry	6195	PROPERTY: Control.WordWrap (LABEL)	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E99	entry	6212	PROPERTY: Control.Default / Control.Cancel	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E100	entry	6235	PROPERTY: Control.BackStyle	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E101	entry	6249	PROPERTY: Control.SmallChange	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E102	entry	6260	PROPERTY: Control.TopIndex	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E103	entry	6272	PROPERTY: Control.ReadOnly / Control.Masked	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E104	entry	6285	PROPERTY: Control.PictureWidth / Control.PictureHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E105	entry	6296	PROPERTY: Control.SelectedPath	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E86	entry	5975	PROPERTY: Form.Font / Control.Font	PASS	PASS	Stock font tokens, STRING readback, override reset, inheritance, eligible controls and redraw defined.
+E87	entry	6013	PROPERTY: Form.FontName / Control.FontName	PASS	PASS	STRING family request, empty stock selection, unavailable family fallback and effective readback defined.
+E88	entry	6027	PROPERTY: Form.FontSize / Control.FontSize	PASS	AMBIGUOUS	INTEGER point size conflicts with generalized LONG dimensions unless point size explicitly retained as representation exception; nearest-size and negative validation otherwise defined.
+E89	entry	6043	PROPERTY: Form.FontBold / Control.FontBold	PASS	PASS	INTEGER Boolean bold request, inherited default, synthesis/fallback and effective readback defined.
+E90	entry	6058	PROPERTY: Form.FontItalic / Control.FontItalic	PASS	PASS	INTEGER Boolean italic request, inherited default, synthesis/fallback and effective readback defined.
+E91	entry	6073	PROPERTY: Form.FontUnderline / Control.FontUnderline	PASS	PASS	INTEGER Boolean underline request, inherited default, synthesis/fallback and effective readback defined.
+E92	entry	6088	PROPERTY: Form.FontStrikeout / Control.FontStrikeout	PASS	PASS	INTEGER Boolean strikeout request, inherited default, synthesis/fallback and effective readback defined.
+E93	entry	6109	PROPERTY: Form.ActiveControl	PASS	PASS	Read-only STRING focused descendant identity, empty sentinel, not object reference.
+E94	entry	6139	PROPERTY: Control.TabOrder	PASS	PASS	LONG nonnegative order, deterministic ties, visible enabled traversal and invalid value error5.
+E95	entry	6154	PROPERTY: Control.Parent	PASS	PASS	Read-only immediate container identity, page child resolves panel, immutable ownership.
+E96	entry	6165	PROPERTY: Control.TextAlign	PASS	PASS	STRING alignment tokens, eligible families, defaults and unsupported error445.
+E97	entry	6179	PROPERTY: Control.AutoSize	PASS	PASS	LABEL Boolean autosize, wrapping width preservation, remeasurement and disable semantics.
+E98	entry	6195	PROPERTY: Control.WordWrap (LABEL)	PASS	PASS	LABEL Boolean wrap, word splitting, clipping and explicit line breaks defined.
+E99	entry	6212	PROPERTY: Control.Default / Control.Cancel	PASS	PASS	Per-instance unique default/cancel, last TRUE wins, key consumption and Click without automatic close.
+E100	entry	6235	PROPERTY: Control.BackStyle	PASS	PASS	LABEL-only STRING tokens, opaque default and transparent repaint behavior.
+E101	entry	6249	PROPERTY: Control.SmallChange	PASS	PASS	LONG positive increment, clamped arrow step, error5 and unchanged Value.
+E102	entry	6260	PROPERTY: Control.TopIndex	PASS	FAIL	INTEGER first-visible row conflicts with LONG list index contract; retain empty -1 sentinel and clamping.
+E103	entry	6272	PROPERTY: Control.ReadOnly / Control.Masked	PASS	PASS	Boolean user-edit restriction versus programmatic writes; masking preserves data/selection and multiline error445.
+E104	entry	6285	PROPERTY: Control.PictureWidth / Control.PictureHeight	PASS	PASS	Read-only LONG intrinsic image dimensions, zero absent image and independence from control geometry.
+E105	entry	6296	PROPERTY: Control.SelectedPath	PASS	PASS	Read-only STRING resolved native selection path, empty sentinel and no CURDIR mutation.
 E106	entry	6310	PROPERTY: Control.BackColor / Control.ForeColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E107	entry	6342	PROPERTY: Control.Border	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E108	entry	6382	PROPERTY: Control.Caption	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
