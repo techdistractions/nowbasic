@@ -1,0 +1,617 @@
+id	kind	line	name	structural_status	semantic_status	finding
+E1	entry	539	DIRECTIVE: TARGET	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E2	entry	549	DIRECTIVE: INCLUDE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E3	entry	573	DIRECTIVE: STARTUP SUB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E4	entry	593	DIRECTIVE: STARTUP FORM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E5	entry	612	DIRECTIVE: DECLARE ... LIB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E6	entry	642	DIRECTIVE: STRINGSPACEKB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E7	entry	671	DIRECTIVE: RESOURCEPACK	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E8	entry	722	STATEMENT: GLOBAL / DIM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E9	entry	770	DIRECTIVE: TYPE ... END TYPE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E10	entry	817	STATEMENT: ARRAY DECLARATION	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E11	entry	862	DIRECTIVE: FORM ... END FORM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E12	entry	896	DIRECTIVE: CONTROL TEMPLATE BLOCKS	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E13	entry	998	DIRECTIVE: SUB ... END SUB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E14	entry	1023	DIRECTIVE: FUNCTION ... END FUNCTION	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E15	entry	1166	STATEMENT: LOCAL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E16	entry	1214	DIRECTIVE: DATA	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E17	entry	1233	DIRECTIVE: COMPORT ... END COMPORT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E18	entry	1323	DIRECTIVE: NETWORK ... END NETWORK	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E19	entry	1792	PROPERTY: Form.Style = WINDOW	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E20	entry	1865	PROPERTY: Form.Style = DIALOG	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E21	entry	1958	PROPERTY: Form.Style = POPUP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E22	entry	2049	PROPERTY: Form.Style = CHILD	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E23	entry	2136	PROPERTY: Form.Style = MDIPARENT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E24	entry	2211	PROPERTY: Form.Style = MDICHILD	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E25	entry	2332	CONTROL: LABEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E26	entry	2387	CONTROL: BUTTON	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E27	entry	2452	CONTROL: CONSOLE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E28	entry	2513	CONTROL: BUTTONSTRIP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E29	entry	2637	CONTROL: TABBEDPANEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E30	entry	2799	CONTROL: TEXTBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E31	entry	2909	CONTROL: ENHTEXT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E32	entry	3001	CONTROL: LISTBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E33	entry	3107	CONTROL: TREE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E34	entry	3201	CONTROL: COMBOBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E35	entry	3273	CONTROL: SCROLLBAR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E36	entry	3343	CONTROL: DRIVELIST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E37	entry	3402	CONTROL: DIRLIST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E38	entry	3462	CONTROL: FILELIST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E39	entry	3525	CONTROL: PICTUREBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E40	entry	3778	CONTROL: GRID	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E41	entry	3919	CONTROL: ADLIB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E42	entry	3971	CONTROL: CHECKBOX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E43	entry	4032	CONTROL: RADIO	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E44	entry	4107	CONTROL: FRAME	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E45	entry	4173	CONTROL: PANEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E46	entry	4241	CONTROL: TIMER	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E47	entry	4286	CONTROL: MENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E48	entry	4334	CONTROL: CONTEXTMENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E49	entry	4386	CONTROL: SUBMENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E50	entry	4414	CONTROL: MENUITEM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E51	entry	4446	CONTROL: SEPARATOR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E52	entry	4478	EVENT: Form.Load	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E53	entry	4526	EVENT: Form.Resize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E54	entry	4572	EVENT: Form.Closing	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E55	entry	4629	EVENT: Form.KeyDown	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E56	entry	4699	EVENT: Form.KeyPress	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E57	entry	4753	EVENT: Form.KeyUp	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E58	entry	4799	EVENT: Click	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E59	entry	4845	EVENT: Hover	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E60	entry	4868	EVENT: Change	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E61	entry	4913	EVENT: Secondary form and interactive-control events	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E62	entry	5009	EVENT: Tick	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E63	entry	5146	PROPERTY: Form.BackColor / Form.ForeColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E64	entry	5169	PROPERTY: Form.Caption	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E65	entry	5203	PROPERTY: Form.Style	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E66	entry	5230	PROPERTY: Form.Owner	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E67	entry	5267	PROPERTY: Form.WindowState	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E68	entry	5279	PROPERTY: Form.Left	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E69	entry	5333	PROPERTY: Form.Top	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E70	entry	5384	PROPERTY: Form.Width	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E71	entry	5437	PROPERTY: Form.Height	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E72	entry	5489	PROPERTY: Form.ClientWidth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E73	entry	5525	PROPERTY: Form.ClientHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E74	entry	5561	PROPERTY: Form.Enabled	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E75	entry	5597	PROPERTY: Form.Visible	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E76	entry	5645	PROPERTY: Form.Resizable	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E77	entry	5684	PROPERTY: Form.SystemMenu	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E78	entry	5724	PROPERTY: Form.MinButton	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E79	entry	5756	PROPERTY: Form.MaxButton	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E80	entry	5786	PROPERTY: Form.KeyControl	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E81	entry	5813	PROPERTY: Form.ScrollBars	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E82	entry	5838	PROPERTY: Form.MousePointer	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E83	entry	5875	PROPERTY: Form.Icon	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E84	entry	5905	PROPERTY: Form.Picture	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E85	entry	5935	PROPERTY: Form.PictureMode	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E86	entry	5973	PROPERTY: Form.Font / Control.Font	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E87	entry	6011	PROPERTY: Form.FontName / Control.FontName	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E88	entry	6025	PROPERTY: Form.FontSize / Control.FontSize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E89	entry	6041	PROPERTY: Form.FontBold / Control.FontBold	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E90	entry	6056	PROPERTY: Form.FontItalic / Control.FontItalic	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E91	entry	6071	PROPERTY: Form.FontUnderline / Control.FontUnderline	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E92	entry	6086	PROPERTY: Form.FontStrikeout / Control.FontStrikeout	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E93	entry	6107	PROPERTY: Form.ActiveControl	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E94	entry	6137	PROPERTY: Control.TabOrder	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E95	entry	6152	PROPERTY: Control.Parent	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E96	entry	6163	PROPERTY: Control.TextAlign	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E97	entry	6177	PROPERTY: Control.AutoSize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E98	entry	6193	PROPERTY: Control.WordWrap (LABEL)	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E99	entry	6210	PROPERTY: Control.Default / Control.Cancel	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E100	entry	6233	PROPERTY: Control.BackStyle	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E101	entry	6247	PROPERTY: Control.SmallChange	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E102	entry	6258	PROPERTY: Control.TopIndex	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E103	entry	6270	PROPERTY: Control.ReadOnly / Control.Masked	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E104	entry	6283	PROPERTY: Control.PictureWidth / Control.PictureHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E105	entry	6294	PROPERTY: Control.SelectedPath	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E106	entry	6308	PROPERTY: Control.BackColor / Control.ForeColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E107	entry	6340	PROPERTY: Control.Border	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E108	entry	6380	PROPERTY: Control.Caption	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E109	entry	6419	PROPERTY: Control.Icon	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E110	entry	6455	PROPERTY: Control.Icons	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E111	entry	6491	PROPERTY: Control.Text	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E112	entry	6529	PROPERTY: Control.Items	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E113	entry	6558	PROPERTY: Control.Path	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E114	entry	6597	PROPERTY: Control.Pattern	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E115	entry	6635	PROPERTY: Control.Drive	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E116	entry	6671	PROPERTY: Control.MaxLength	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E117	entry	6703	PROPERTY: Control.Multiline	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E118	entry	6734	PROPERTY: Control.VScroll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E119	entry	6765	PROPERTY: Control.HScroll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E120	entry	6782	PROPERTY: Control.WordWrap	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E121	entry	6799	PROPERTY: Control.AcceptTab	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E122	entry	6818	PROPERTY: Control.TabWidth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E123	entry	6838	PROPERTY: Control.SelStart	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E124	entry	6855	PROPERTY: Control.SelLength	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E125	entry	6872	PROPERTY: Control.SelText$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E126	entry	6888	PROPERTY: Control.Modified	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E127	entry	6907	PROPERTY: Control.LineCount	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E128	entry	6922	PROPERTY: Control.CurrentLine	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E129	entry	6937	PROPERTY: Control.CurrentColumn	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E130	entry	6952	PROPERTY: Control.Left	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E131	entry	6984	PROPERTY: Control.Top	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E132	entry	7018	PROPERTY: Control.Width	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E133	entry	7051	PROPERTY: Control.Height	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E134	entry	7084	PROPERTY: Control.TabStop	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E135	entry	7126	PROPERTY: Control.Enabled	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E136	entry	7173	PROPERTY: Control.Visible	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E137	entry	7217	PROPERTY: Control.Value	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E138	entry	7261	PROPERTY: Control.Maximum	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E139	entry	7315	PROPERTY: Control.LargeChange	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E140	entry	7346	PROPERTY: Control.Orientation	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E141	entry	7377	PROPERTY: Control.Group	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E142	entry	7409	PROPERTY: Control.Interval	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E143	entry	7449	PROPERTY: Control.WindowList	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E144	entry	7480	PROPERTY: Control.BlitMode	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E145	entry	7532	PROPERTY: Control.Picture	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E146	entry	7567	PROPERTY: Control.PictureMode	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E147	entry	7608	PROPERTY: Control.FXFile	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E148	entry	7640	PROPERTY: Control.MusFile	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E149	entry	7654	PROPERTY: Control.FXVol / MusVol	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E150	entry	7672	METHOD: App.Close	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E151	entry	7700	METHOD: App.Exit	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E152	entry	7729	METHOD: Close	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E153	entry	7784	METHOD: LoadIcon	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E154	entry	7826	METHOD: LoadPicture	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E155	entry	7872	METHOD: SetFocus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E156	entry	7906	METHOD: Cut	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E157	entry	7918	METHOD: Copy	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E158	entry	7930	METHOD: Paste	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E159	entry	7942	METHOD: SelectAll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E160	entry	7954	METHOD: GotoLine	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E161	entry	7967	METHOD: ScrollToCaret	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E162	entry	8010	METHOD: Refresh	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E163	entry	8044	METHOD: Show	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E164	entry	8085	METHOD: ShowModal	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E165	entry	8144	METHOD: Activate	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E166	entry	8180	METHOD: Hide	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E167	entry	8220	METHOD: Minimize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E168	entry	8279	METHOD: Maximize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E169	entry	8335	METHOD: Restore	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E170	entry	8387	METHOD: ZOrder	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E171	entry	8400	METHOD: Move	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E172	entry	8458	METHOD: Cascade	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E173	entry	8494	METHOD: Tile	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E174	entry	8530	METHOD: CloseActive	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E175	entry	8566	METHOD: CloseAll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E176	entry	8602	METHOD: PlayMus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E177	entry	8612	METHOD: PauseMus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E178	entry	8622	METHOD: StopMus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E179	entry	8633	METHOD: PlayFX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E180	entry	8659	METHOD: StopFX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E181	entry	8692	STATEMENT: Assignment	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E182	entry	8719	STATEMENT: BEEP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E183	entry	8737	STATEMENT: SOUND	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E184	entry	8764	STATEMENT: PLAY	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E185	entry	8795	STATEMENT: REDIM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E186	entry	8836	STATEMENT: ERASE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E187	entry	8869	STATEMENT: IF / ELSEIF / ELSE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E188	entry	8890	STATEMENT: FOR / NEXT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E189	entry	8944	STATEMENT: DO / LOOP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E190	entry	8966	STATEMENT: EXIT FOR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E191	entry	8989	STATEMENT: EXIT DO	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E192	entry	9014	STATEMENT: SELECT CASE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E193	entry	9037	STATEMENT: GOTO and labels	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E194	entry	9053	STATEMENT: ON ERROR GOTO	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E195	entry	9107	STATEMENT: ERROR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E196	entry	9139	STATEMENT: RESUME	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E197	entry	9209	STATEMENT: EXIT SUB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E198	entry	9224	STATEMENT: EXIT FUNCTION	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E199	entry	9251	STATEMENT: Procedure and function calls	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E200	entry	9290	STATEMENT: SPLIT statement	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E201	entry	9310	STATEMENT: RANDOMIZE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E202	entry	9330	STATEMENT: Shell	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E203	entry	9343	STATEMENT: Shell Wait	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E204	entry	9372	STATEMENT: MSGBOX call statement	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E205	entry	9402	STATEMENT: END	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E206	entry	9417	STATEMENT: App.Close	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E207	entry	9435	STATEMENT: USESUBMENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E208	entry	9470	STATEMENT: OPEN	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E209	entry	9505	STATEMENT: CLOSE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E210	entry	9521	STATEMENT: PRINT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E211	entry	9564	STATEMENT: INPUT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E212	entry	9589	STATEMENT: LINE INPUT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E213	entry	9609	STATEMENT: GET #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E214	entry	9630	STATEMENT: PUT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E215	entry	9653	STATEMENT: SEEK #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E216	entry	9676	FUNCTION: UBOUND / LBOUND	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E217	entry	9706	FUNCTION: MsgBox	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E218	entry	9738	FUNCTION: InputBox$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E219	entry	9755	FUNCTION: OpenFileDialog$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E220	entry	9783	FUNCTION: SaveFileDialog$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E221	entry	9814	FUNCTION: Date$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E222	entry	9831	FUNCTION: Time$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E223	entry	9848	FUNCTION: Command$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E224	entry	9878	FUNCTION: RuntimeInfo$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E225	entry	9895	FUNCTION: Str$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E226	entry	9924	FUNCTION: CSNG	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E227	entry	9956	FUNCTION: CINT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E228	entry	9986	FUNCTION: CLNG	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E229	entry	10017	FUNCTION: Val	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E230	entry	10036	FUNCTION: Len	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E231	entry	10055	FUNCTION: Asc	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E232	entry	10074	FUNCTION: Chr$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E233	entry	10091	FUNCTION: Hex$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E234	entry	10110	FUNCTION: Bin$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E235	entry	10129	FUNCTION: MKI$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E236	entry	10148	FUNCTION: CVI	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E237	entry	10169	FUNCTION: MKL$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E238	entry	10190	FUNCTION: CVL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E239	entry	10211	FUNCTION: LoByte	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E240	entry	10230	FUNCTION: HiByte	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E241	entry	10249	FUNCTION: MakeWord	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E242	entry	10268	FUNCTION: LoWord	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E243	entry	10289	FUNCTION: HiWord	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E244	entry	10310	FUNCTION: MakeLong	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E245	entry	10329	FUNCTION: RGB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E246	entry	10346	FUNCTION: TokenCount	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E247	entry	10365	FUNCTION: Token$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E248	entry	10382	FUNCTION: Join$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E249	entry	10399	FUNCTION: Replace$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E250	entry	10416	FUNCTION: LTrim$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E251	entry	10433	FUNCTION: RTrim$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E252	entry	10450	FUNCTION: Trim$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E253	entry	10467	FUNCTION: UCase$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E254	entry	10484	FUNCTION: LCase$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E255	entry	10501	FUNCTION: Left$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E256	entry	10518	FUNCTION: Right$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E257	entry	10535	FUNCTION: Mid$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E258	entry	10552	FUNCTION: InStr	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E259	entry	10571	FUNCTION: Space$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E260	entry	10588	FUNCTION: String$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E261	entry	10605	FUNCTION: Abs	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E262	entry	10625	FUNCTION: Sqr	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E263	entry	10652	FUNCTION: Sgn	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E264	entry	10673	FUNCTION: Int / Fix	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E265	entry	10695	FUNCTION: Min	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E266	entry	10720	FUNCTION: Max	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E267	entry	10745	FUNCTION: Rnd	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E268	entry	10768	FUNCTION: Key	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E269	entry	10801	FUNCTION: KeyDown	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E270	entry	10814	FUNCTION: Dir$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E271	entry	10835	FUNCTION: FileExists	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E272	entry	10866	FUNCTION: FileCopy	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E273	entry	10885	FUNCTION: FileKill	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E274	entry	10904	FUNCTION: FileRename	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E275	entry	10923	FUNCTION: ChDir	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E276	entry	10942	FUNCTION: MkDir	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E277	entry	10961	FUNCTION: CurDir$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E278	entry	10986	FUNCTION: RmDir	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E279	entry	11013	FUNCTION: INPUT$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E280	entry	11045	FUNCTION: EOF	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E281	entry	11070	FUNCTION: LOF	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E282	entry	11091	FUNCTION: LOC	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E283	entry	11115	METHOD: TextBox.LoadText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E284	entry	11161	METHOD: TextBox.SaveText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E285	entry	11203	PROPERTY: System.Windows execution mode and CPU class	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E286	entry	11270	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E287	entry	11306	PROPERTY: System.FontCount	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E288	entry	11315	FUNCTION: System.FontName$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E289	entry	11327	PROPERTY: System.NOWVER	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E290	entry	11348	PROPERTY: System.WINVER	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E291	entry	11368	PROPERTY: System.ScreenWidth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E292	entry	11386	PROPERTY: System.ScreenHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E293	entry	11404	PROPERTY: System.ScreenDepth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E294	entry	11422	PROPERTY: System.FreeMem	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E295	entry	11440	PROPERTY: System.MouseX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E296	entry	11458	PROPERTY: System.MouseY	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E297	entry	11476	PROPERTY: System.MouseButtons	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E298	entry	11494	PROPERTY: System.LastKey	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E299	entry	11512	PROPERTY: System.LastChar	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E300	entry	11551	PROPERTY: System.ERR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E301	entry	11594	EVENT: App.Error	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E302	entry	11606	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E303	entry	11880	CONSTANT: USER-DEFINED CONST	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E304	entry	11916	CONSTANT: Boolean and dialog results	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E305	entry	11939	CONSTANT: Message-box styles	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E306	entry	11964	CONSTANT: Keyboard constants	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E307	entry	11998	CONSTANT: Mouse button constants	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E308	entry	12020	CONSTANT: Mouse pointer names	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E309	entry	12048	CONSTANT: Picture modes	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E310	entry	12113	DIRECTIVE: APPID	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E311	entry	12145	METHOD: Clipboard.Clear	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E312	entry	12169	METHOD: Clipboard.SetText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E313	entry	12195	FUNCTION: Clipboard.GetText$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E314	entry	12221	FUNCTION: Clipboard.HasText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E315	entry	12243	FUNCTION: AppRunning	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E316	entry	12269	FUNCTION: AppActivate	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E317	entry	12307	FUNCTION: AppSend	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E318	entry	12359	EVENT: AppMessage	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E319	entry	12667	METHOD: SetPixel	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E320	entry	12673	FUNCTION: GetPixel	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E321	entry	12680	METHOD: DrawLine	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E322	entry	12686	METHOD: DrawRectangle / FillRectangle	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E323	entry	12694	METHOD: DrawEllipse / FillEllipse	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E324	entry	12701	METHOD: DrawText	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E325	entry	12708	FUNCTION: TextWidth / TextHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E326	entry	12715	PROPERTY: FontAscent / FontDescent	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E327	entry	12722	EVENT: Paint	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E328	entry	12732	METHOD: Invalidate	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E329	entry	12738	METHOD: CopyImage	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E330	entry	12747	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E331	entry	12761	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E332	entry	12772	FUNCTION: FileAttributes / SetFileAttributes	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E333	entry	12782	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E334	entry	12794	FUNCTION: PaletteCount / PaletteColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E335	entry	12802	METHOD: SetPaletteColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E336	entry	12809	FUNCTION: ElapsedTime	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+X1	example	586	Program Structure Startup Sub	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X2	example	605	Program Structure Startup Form	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X3	example	660	Program Structure StringSpaceKb	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X4	example	712	Program Structure Resourcepack	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X5	example	757	Program Structure Global Dim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X6	example	796	Program Structure Type Declaration	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X7	example	850	Program Structure Array Declaration	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X8	example	880	Program Structure Form Declaration	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X9	example	945	Program Structure Control Template	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X10	example	1013	Program Structure Sub Procedure	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X11	example	1051	Program Structure Function Procedure	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X12	example	1110	Program Structure Parameters	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X13	example	1127	Recursive Local Storage	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X14	example	1143	Array Reference Forwarding	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X15	example	1182	Program Structure Local	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X16	example	1207	Program Structure Comments	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X17	example	1227	Program Structure Data Directive	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X18	example	1310	Program Structure Comport	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X19	example	1656	Program Structure Network	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X20	example	1673	Program Structure Network Ne2000	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X21	example	1689	Program Structure Network Backend Selection	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X22	example	1851	Form Styles Window	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X23	example	1936	Form Styles Dialog	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X24	example	2025	Form Styles Popup	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X25	example	2107	Form Styles Child	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X26	example	2195	Form Styles Mdiparent	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X27	example	2274	Form Styles Mdichild	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X28	example	2374	Controls Label	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X29	example	2435	Controls Button	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X30	example	2610	Controls Buttonstrip	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X31	example	2723	Controls Tabbedpanel	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X32	example	2878	Controls Textbox Editor	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X33	example	2971	Controls EnhText Editor	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X34	example	3075	Controls Listbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X35	example	3162	Controls TREE	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X36	example	3250	Controls Combobox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X37	example	3320	Controls Scrollbar	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X38	example	3382	Controls Drivelist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X39	example	3442	Controls Dirlist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X40	example	3504	Controls Filelist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X41	example	3730	PictureBox drawing and mouse parameters	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X42	example	3869	lightweight Grid	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X43	example	3957	Controls Adlib	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X44	example	4011	Controls Checkbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X45	example	4081	Controls Radio	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X46	example	4150	Controls Frame	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X47	example	4218	Controls Panel	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X48	example	4268	Controls Timer	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X49	example	4314	Controls Menu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X50	example	4370	Controls Contextmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X51	example	4462	Controls Separator	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X52	example	4516	Events Form Load	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X53	example	4555	Events Form Resize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X54	example	4609	Events Form Closing	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X55	example	4676	Events Form KeyDown	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X56	example	4733	Events Form KeyPress	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X57	example	4785	Events Form KeyUp	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X58	example	4829	Events Click	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X59	example	4889	Events Change	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X60	example	4953	Events Secondary Controls	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X61	example	5026	Events Tick	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X62	example	5112	Colour Support	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X63	example	5193	Form Properties Caption	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X64	example	5223	Form Properties Style	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X65	example	5249	Form Properties Owner	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X66	example	5306	Form Properties Left	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X67	example	5357	Form Properties Top	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X68	example	5410	Form Properties Width	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X69	example	5462	Form Properties Height	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X70	example	5508	Form Properties Clientwidth	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X71	example	5544	Form Properties Clientheight	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X72	example	5582	Form Properties Enabled	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X73	example	5621	Form Properties Visible	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X74	example	5665	Form Properties Resizable	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X75	example	5705	Form Properties Systemmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X76	example	5746	Form Properties Minbutton	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X77	example	5776	Form Properties Maxbutton	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X78	example	5805	Form Properties Keycontrol	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X79	example	5830	Form Properties Scrollbars	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X80	example	5860	Form Properties Mousepointer	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X81	example	5895	Form Properties Icon	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X82	example	5927	Form Properties Picture	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X83	example	5957	Form Properties Picturemode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X84	example	6360	Control Properties Border	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X85	example	6402	Control Properties Caption	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X86	example	6438	Control Properties Icon	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X87	example	6474	Control Properties Icons	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X88	example	6512	Control Properties Text	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X89	example	6545	Control Properties Items	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X90	example	6579	Control Properties Path	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X91	example	6617	Control Properties Pattern	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X92	example	6654	Control Properties Drive	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X93	example	6690	Control Properties Maxlength	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X94	example	6721	Control Properties Multiline	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X95	example	6751	Control Properties Vscroll	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X96	example	6971	Control Properties Left	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X97	example	7005	Control Properties Top	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X98	example	7038	Control Properties Width	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X99	example	7071	Control Properties Height	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X100	example	7104	Control Properties Tabstop	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X101	example	7148	Control Properties Enabled	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X102	example	7195	Control Properties Visible	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X103	example	7243	Control Properties Value	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X104	example	7281	Control Properties Maximum	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X105	example	7303	Expanded Scrollbar Capacity	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X106	example	7332	Control Properties Largechange	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X107	example	7363	Control Properties Orientation	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X108	example	7395	Control Properties Group	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X109	example	7429	Control Properties Interval	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X110	example	7467	Control Properties Windowlist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X111	example	7512	Control Properties BlitMode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X112	example	7554	Control Properties Picture	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X113	example	7587	Control Properties Picturemode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X114	example	7631	Control Properties Fxfile	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X115	example	7696	Methods App Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X116	example	7721	Methods App Exit	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X117	example	7765	Methods Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X118	example	7800	Methods Loadicon	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X119	example	7845	Methods Loadpicture	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X120	example	7885	Methods Setfocus	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X121	example	7981	Methods TextBox Editor Core	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X122	example	8023	Methods Refresh	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X123	example	8067	Methods Show	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X124	example	8116	Methods Showmodal	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X125	example	8162	Methods Activate	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X126	example	8201	Methods Hide	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X127	example	8248	Methods Minimize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X128	example	8304	Methods Maximize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X129	example	8355	Methods Restore	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X130	example	8435	Methods Move	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X131	example	8471	Methods Cascade	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X132	example	8507	Methods Tile	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X133	example	8543	Methods Closeactive	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X134	example	8579	Methods Closeall	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X135	example	8643	Methods Playfx	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X136	example	8672	Methods Stopfx	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X137	example	8705	Statements And Control Flow Assignment	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X138	example	8733	Statements And Control Flow Beep	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X139	example	8754	Statements And Control Flow Sound	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X140	example	8787	Statements And Control Flow Play	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X141	example	8822	Statements And Control Flow Redim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X142	example	8856	Statements And Control Flow Erase	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X143	example	8879	Statements And Control Flow If Elseif Else	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X144	example	8911	Statements And Control Flow For Next	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X145	example	8931	FOR NEXT Boundary Termination	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X146	example	8954	Statements And Control Flow Do Loop	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X147	example	8976	Statements And Control Flow Exit For	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X148	example	8999	Statements And Control Flow Exit Do	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X149	example	9024	Statements And Control Flow Select Case	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X150	example	9048	Statements And Control Flow Goto And Labels	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X151	example	9093	Statements And Control Flow On Error Goto	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X152	example	9127	Statements And Control Flow Error	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X153	example	9165	Statements And Control Flow Resume	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X154	example	9220	Statements And Control Flow Exit Sub	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X155	example	9234	Statements And Control Flow Exit Function	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X156	example	9274	Statements And Control Flow Procedure Call	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X157	example	9300	Statements And Control Flow Split Statement	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X158	example	9320	Statements And Control Flow Randomize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X159	example	9367	Statements And Control Flow Shell Wait	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X160	example	9395	Statements And Control Flow Msgbox Statement	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X161	example	9413	Statements And Control Flow End	FAIL	FAIL	Empty example
+X162	example	9431	Statements And Control Flow App Close	FAIL	FAIL	Empty example
+X163	example	9451	Statements And Control Flow Usesubmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X164	example	9499	Statements And Control Flow Open	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X165	example	9515	Statements And Control Flow Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X166	example	9551	Statements And Control Flow Print	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X167	example	9578	Statements And Control Flow Input	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X168	example	9599	Statements And Control Flow Line Input	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X169	example	9619	Statements And Control Flow Get	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X170	example	9643	Statements And Control Flow Put	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X171	example	9663	Statements And Control Flow Seek	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X172	example	9697	Functions Ubound Lbound	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X173	example	9728	Functions Msgbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X174	example	9748	Functions Inputbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X175	example	9773	OpenFileDialog	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X176	example	9804	SaveFileDialog	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X177	example	9824	Functions Date	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X178	example	9841	Functions Time	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X179	example	9868	Functions Command	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X180	example	9888	Functions Runtimeinfo	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X181	example	9913	Functions Str	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X182	example	9945	Functions Csng	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X183	example	9975	Functions Cint	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X184	example	10005	Functions Clng	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X185	example	10027	Functions Val	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X186	example	10046	Functions Len	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X187	example	10065	Functions Asc	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X188	example	10084	Functions Chr	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X189	example	10101	Functions Hex	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X190	example	10120	Functions Bin	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X191	example	10139	Functions Mki	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X192	example	10158	Functions Cvi	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X193	example	10179	Functions Mkl	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X194	example	10200	Functions Cvl	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X195	example	10221	Functions Lobyte	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X196	example	10240	Functions Hibyte	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X197	example	10259	Functions Makeword	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X198	example	10278	Functions Loword	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X199	example	10299	Functions Hiword	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X200	example	10320	Functions Makelong	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X201	example	10341	Functions RGB	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X202	example	10356	Functions Tokencount	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X203	example	10375	Functions Token	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X204	example	10392	Functions Join	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X205	example	10409	Functions Replace	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X206	example	10426	Functions Ltrim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X207	example	10443	Functions Rtrim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X208	example	10460	Functions Trim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X209	example	10477	Functions Ucase	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X210	example	10494	Functions Lcase	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X211	example	10511	Functions Left	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X212	example	10528	Functions Right	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X213	example	10545	Functions Mid	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X214	example	10562	Functions Instr	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X215	example	10581	Functions Space	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X216	example	10598	Functions String	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X217	example	10616	Functions Abs	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X218	example	10643	Functions Sqr	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X219	example	10662	Functions Sgn	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X220	example	10685	Functions Int	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X221	example	10711	Functions Min	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X222	example	10736	Functions Max	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X223	example	10758	Functions Rnd	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X224	example	10790	Functions Key	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X225	example	10825	Functions Dir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X226	example	10854	Functions FileExists	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X227	example	10876	Functions Filecopy	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X228	example	10895	Functions Filekill	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X229	example	10914	Functions Filerename	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X230	example	10933	Functions Chdir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X231	example	10952	Functions Mkdir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X232	example	10979	Functions CurDir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X233	example	11003	Functions RmDir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X234	example	11036	Functions Input Raw	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X235	example	11059	Functions Eof	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X236	example	11080	Functions Lof	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X237	example	11104	Functions Loc	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X238	example	11139	Functions Textbox Loadtext	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X239	example	11177	Functions Textbox Savetext	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X240	example	11252	System Values Windows Execution Mode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X241	example	11295	System Values Host OS	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X242	example	11340	System Values Nowver	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X243	example	11360	System Values Winver	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X244	example	11378	System Values Screenwidth	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X245	example	11396	System Values Screenheight	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X246	example	11414	System Values Screendepth	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X247	example	11432	System Values Freemem	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X248	example	11450	System Values Mousex	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X249	example	11468	System Values Mousey	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X250	example	11486	System Values Mousebuttons	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X251	example	11504	System Values Lastkey	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X252	example	11522	System Values Lastchar	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X253	example	11578	System Values Err	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X254	example	11644	Expressions Integer Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X255	example	11685	Expressions Long Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X256	example	11704	Mixed Numeric Promotion	PASS	FAIL	Numeric literal suffix 200& contradicts decimal literal grammar
+X257	example	11751	Expressions Single Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X258	example	11815	Expressions General Operands And String Concatenation	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X259	example	11901	Constants User Defined Const	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X260	example	11929	Constants Boolean And Dialog Results	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X261	example	11960	Constants Message Box Styles	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X262	example	11987	Constants Keyboard Constants	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X263	example	12011	Constants Mouse Button Constants	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X264	example	12038	Constants Mouse Pointer Names	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X265	example	12061	Constants Picture Modes	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X266	example	12092	Files And Paths Dos Paths	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X267	example	12137	APPID	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X268	example	12163	Clipboard Clear	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X269	example	12187	Clipboard SetText	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X270	example	12213	Clipboard GetText	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X271	example	12237	Clipboard HasText	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X272	example	12261	AppRunning	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X273	example	12289	AppActivate	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X274	example	12333	AppSend	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X275	example	12387	AppMessage	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X276	example	12514	Runtime-created controls	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X277	example	12537	Runtime Slot Index	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X278	example	12565	Expressions String Comparisons	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X279	example	12577	String Ordering	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X280	example	12620	Program Structure Data Read Restore	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
