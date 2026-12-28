@@ -335,9 +335,9 @@ E333	entry	12785	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFr
 E334	entry	12797	FUNCTION: PaletteCount / PaletteColor	PASS	FAIL	INTEGER palette count contradicts LONG count rule.
 E335	entry	12805	METHOD: SetPaletteColor	PASS	PASS	Palette mutation, invalid index and unavailable error.
 E336	entry	12812	FUNCTION: ElapsedTime	PASS	PASS	LONG monotonic milliseconds, explicit modulus and profile resolution.
-X1	example	586	Program Structure Startup Sub	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X2	example	605	Program Structure Startup Form	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X3	example	660	Program Structure StringSpaceKb	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X1	example	586	Program Structure Startup Sub	PASS	PASS	Explicit startup SUB Main and valid message statement.
+X2	example	605	Program Structure Startup Form	PASS	PASS	Explicit startup FORM MainForm with caption.
+X3	example	660	Program Structure StringSpaceKb	PASS	PASS	8 KiB string space; concatenation length2013, LONG Len formatted.
 X4	example	712	Program Structure Resourcepack	PASS	AMBIGUOUS	Requires MYICONS.NBR containing icon20; fixture not specified.
 X5	example	757	Program Structure Global Dim	PASS	PASS	INTEGER1, LONG100000, SINGLE1.5 and STRING concatenation compatible.
 X6	example	796	Program Structure Type Declaration	PASS	PASS	Typed record fields and same-type copy; age21 and name Ada retained.
@@ -438,106 +438,106 @@ X100	example	7106	Control Properties Tabstop	PASS	PASS	Textbox eligible and butt
 X101	example	7150	Control Properties Enabled	PASS	PASS	Enabled expression0 disables button.
 X102	example	7197	Control Properties Visible	PASS	PASS	Visible expression1 shows button.
 X103	example	7245	Control Properties Value	PASS	PASS	Two rows; Value1 selects Two.
-X104	example	7283	Control Properties Maximum	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X105	example	7305	Expanded Scrollbar Capacity	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X106	example	7334	Control Properties Largechange	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X107	example	7365	Control Properties Orientation	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X108	example	7397	Control Properties Group	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X109	example	7431	Control Properties Interval	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X110	example	7469	Control Properties Windowlist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X111	example	7514	Control Properties BlitMode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X112	example	7556	Control Properties Picture	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X113	example	7589	Control Properties Picturemode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X114	example	7633	Control Properties Fxfile	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X115	example	7698	Methods App Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X116	example	7723	Methods App Exit	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X117	example	7767	Methods Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X118	example	7802	Methods Loadicon	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X119	example	7847	Methods Loadpicture	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X120	example	7887	Methods Setfocus	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X121	example	7983	Methods TextBox Editor Core	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X122	example	8025	Methods Refresh	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X123	example	8069	Methods Show	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X124	example	8118	Methods Showmodal	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X125	example	8164	Methods Activate	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X126	example	8203	Methods Hide	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X127	example	8250	Methods Minimize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X128	example	8306	Methods Maximize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X129	example	8357	Methods Restore	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X130	example	8437	Methods Move	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X131	example	8473	Methods Cascade	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X132	example	8509	Methods Tile	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X133	example	8545	Methods Closeactive	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X134	example	8581	Methods Closeall	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X135	example	8645	Methods Playfx	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X136	example	8674	Methods Stopfx	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X137	example	8707	Statements And Control Flow Assignment	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X138	example	8735	Statements And Control Flow Beep	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X139	example	8756	Statements And Control Flow Sound	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X140	example	8789	Statements And Control Flow Play	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X141	example	8824	Statements And Control Flow Redim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X142	example	8858	Statements And Control Flow Erase	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X143	example	8881	Statements And Control Flow If Elseif Else	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X144	example	8913	Statements And Control Flow For Next	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X145	example	8933	FOR NEXT Boundary Termination	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X146	example	8956	Statements And Control Flow Do Loop	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X147	example	8978	Statements And Control Flow Exit For	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X148	example	9001	Statements And Control Flow Exit Do	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X149	example	9026	Statements And Control Flow Select Case	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X150	example	9050	Statements And Control Flow Goto And Labels	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X151	example	9095	Statements And Control Flow On Error Goto	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X152	example	9129	Statements And Control Flow Error	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X153	example	9167	Statements And Control Flow Resume	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X154	example	9222	Statements And Control Flow Exit Sub	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X155	example	9236	Statements And Control Flow Exit Function	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X156	example	9276	Statements And Control Flow Procedure Call	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X157	example	9302	Statements And Control Flow Split Statement	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X158	example	9322	Statements And Control Flow Randomize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X159	example	9369	Statements And Control Flow Shell Wait	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X160	example	9397	Statements And Control Flow Msgbox Statement	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X161	example	9415	Statements And Control Flow End	PASS	PASS	Restored canonical shutdown statement
-X162	example	9433	Statements And Control Flow App Close	PASS	PASS	Restored canonical shutdown statement
-X163	example	9453	Statements And Control Flow Usesubmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X164	example	9501	Statements And Control Flow Open	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X165	example	9517	Statements And Control Flow Close	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X166	example	9553	Statements And Control Flow Print	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X167	example	9580	Statements And Control Flow Input	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X168	example	9601	Statements And Control Flow Line Input	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X169	example	9621	Statements And Control Flow Get	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X170	example	9645	Statements And Control Flow Put	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X171	example	9665	Statements And Control Flow Seek	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X172	example	9699	Functions Ubound Lbound	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X173	example	9730	Functions Msgbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X174	example	9750	Functions Inputbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X175	example	9775	OpenFileDialog	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X176	example	9806	SaveFileDialog	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X177	example	9826	Functions Date	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X178	example	9843	Functions Time	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X179	example	9870	Functions Command	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X180	example	9890	Functions Runtimeinfo	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X181	example	9915	Functions Str	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X182	example	9947	Functions Csng	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X183	example	9977	Functions Cint	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X184	example	10007	Functions Clng	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X185	example	10029	Functions Val	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X186	example	10048	Functions Len	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X187	example	10067	Functions Asc	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X188	example	10086	Functions Chr	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X189	example	10103	Functions Hex	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X190	example	10122	Functions Bin	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X191	example	10141	Functions Mki	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X192	example	10160	Functions Cvi	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X193	example	10181	Functions Mkl	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X194	example	10202	Functions Cvl	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X195	example	10223	Functions Lobyte	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X196	example	10242	Functions Hibyte	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X197	example	10261	Functions Makeword	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X198	example	10280	Functions Loword	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X199	example	10301	Functions Hiword	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X200	example	10322	Functions Makelong	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X201	example	10343	Functions RGB	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X202	example	10358	Functions Tokencount	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X203	example	10377	Functions Token	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X104	example	7283	Control Properties Maximum	PASS	PASS	Maximum becomes200 using LONG expression.
+X105	example	7305	Expanded Scrollbar Capacity	PASS	AMBIGUOUS	Maximum100000 and increment300 valid; omitted scrollbar geometry needs default verification.
+X106	example	7334	Control Properties Largechange	PASS	PASS	Positive declaration page increment10.
+X107	example	7365	Control Properties Orientation	PASS	PASS	Horizontal orientation token.
+X108	example	7397	Control Properties Group	PASS	PASS	Radio group1.
+X109	example	7431	Control Properties Interval	PASS	PASS	Interval becomes2000 then1000; LONG readback1000.
+X110	example	7469	Control Properties Windowlist	PASS	PASS	MDIPARENT submenu WindowList true.
+X111	example	7514	Control Properties BlitMode	PASS	PASS	BlitMode1 assigned and read back.
+X112	example	7556	Control Properties Picture	PASS	AMBIGUOUS	Requires DEMO.BMP fixture.
+X113	example	7589	Control Properties Picturemode	PASS	PASS	PictureMode3 assigned from INTEGER expression.
+X114	example	7633	Control Properties Fxfile	PASS	AMBIGUOUS	Requires DEMOFX.NFX fixture.
+X115	example	7698	Methods App Close	PASS	PASS	Explicit zero-code shutdown.
+X116	example	7723	Methods App Exit	PASS	PASS	INTEGER exit code0.
+X117	example	7767	Methods Close	PASS	PASS	Show then request auxiliary close.
+X118	example	7802	Methods Loadicon	PASS	AMBIGUOUS	Requires NBR icon20 and MYICON.ICO; resource expression type reconciliation.
+X119	example	7847	Methods Loadpicture	PASS	AMBIGUOUS	Requires DLL resource320 and DEMO.BMP; portable resource source contract unresolved.
+X120	example	7887	Methods Setfocus	PASS	PASS	Focus eligible textbox on Load.
+X121	example	7983	Methods TextBox Editor Core	PASS	AMBIGUOUS	Selection yields One; pipe-separated text is not necessarily multiline; clipboard availability and line semantics need verification.
+X122	example	8025	Methods Refresh	PASS	PASS	Refresh relative file list.
+X123	example	8069	Methods Show	PASS	PASS	Show owned popup.
+X124	example	8118	Methods Showmodal	PASS	PASS	Modal dialog timer requests close after500ms; host timing not exact.
+X125	example	8164	Methods Activate	PASS	PASS	Activate owned popup.
+X126	example	8203	Methods Hide	PASS	PASS	Show then hide retained popup.
+X127	example	8250	Methods Minimize	PASS	PASS	Minimize popup via button.
+X128	example	8306	Methods Maximize	PASS	PASS	Maximize popup via button.
+X129	example	8357	Methods Restore	PASS	PASS	Minimize then restore popup.
+X130	example	8437	Methods Move	PASS	PASS	Move rectangle210,40,340,145.
+X131	example	8473	Methods Cascade	PASS	PASS	MDI child shown then cascade.
+X132	example	8509	Methods Tile	PASS	PASS	MDI child shown then tile.
+X133	example	8545	Methods Closeactive	PASS	PASS	MDI child shown then close active.
+X134	example	8581	Methods Closeall	PASS	PASS	MDI child shown then close all.
+X135	example	8645	Methods Playfx	PASS	AMBIGUOUS	Requires NFX effect0 and supported audio.
+X136	example	8674	Methods Stopfx	PASS	AMBIGUOUS	Requires NFX effect0 and supported audio; stop follows play.
+X137	example	8707	Statements And Control Flow Assignment	PASS	PASS	DoubleValue2+DoubleValue3=10.
+X138	example	8735	Statements And Control Flow Beep	PASS	PASS	BEEP valid; optional audio behavior profile dependent.
+X139	example	8756	Statements And Control Flow Sound	PASS	PASS	880Hz for one tick; supported audio required.
+X140	example	8789	Statements And Control Flow Play	PASS	PASS	Macro expression concatenation; supported audio required.
+X141	example	8824	Statements And Control Flow Redim	PASS	PASS	Preserved element20 plus upper bound4 yields24.
+X142	example	8858	Statements And Control Flow Erase	PASS	PASS	ERASE unallocated upper bound -1.
+X143	example	8881	Statements And Control Flow If Elseif Else	PASS	PASS	Value5 selects ELSEIF branch; empty branches illustrative.
+X144	example	8913	Statements And Control Flow For Next	PASS	PASS	Ascending sum9 plus descending sum9=18.
+X145	example	8933	FOR NEXT Boundary Termination	PASS	PASS	Four iterations; terminal counters32767 and2147483647.
+X146	example	8956	Statements And Control Flow Do Loop	PASS	PASS	Pretest loop ends Count3.
+X147	example	8978	Statements And Control Flow Exit For	PASS	PASS	EXIT FOR leaves Index3.
+X148	example	9001	Statements And Control Flow Exit Do	PASS	PASS	EXIT DO leaves Count3.
+X149	example	9026	Statements And Control Flow Select Case	PASS	PASS	Value2 selects CASE2,3; empty branches illustrative.
+X150	example	9050	Statements And Control Flow Goto And Labels	PASS	PASS	Local forward label transfer.
+X151	example	9095	Statements And Control Flow On Error Goto	PASS	AMBIGUOUS	Unallocated array error trapped; top-level handler scope needs cross-reference.
+X152	example	9129	Statements And Control Flow Error	PASS	AMBIGUOUS	ERROR42 trapped; EXIT SUB at top level requires implicit procedure context.
+X153	example	9167	Statements And Control Flow Resume	PASS	PASS	Retry produces7, next8, label9; final result9.
+X154	example	9222	Statements And Control Flow Exit Sub	PASS	AMBIGUOUS	Bare EXIT SUB requires enclosing procedure context.
+X155	example	9236	Statements And Control Flow Exit Function	PASS	PASS	FirstPositive(-1) returns0.
+X156	example	9276	Statements And Control Flow Procedure Call	PASS	PASS	SetValue7 then DoubleInt yields14.
+X157	example	9302	Statements And Control Flow Split Statement	PASS	PASS	Split yields ALPHA and BETA.
+X158	example	9322	Statements And Control Flow Randomize	PASS	PASS	Seed and random INTEGER formatting; no fixed result asserted.
+X159	example	9369	Statements And Control Flow Shell Wait	PASS	AMBIGUOUS	External SNAP101.EXE explicitly required; availability and output fixture unverified.
+X160	example	9397	Statements And Control Flow Msgbox Statement	PASS	PASS	Three valid MsgBox statement argument forms.
+X161	example	9415	Statements And Control Flow End	PASS	PASS	END zero-code shutdown.
+X162	example	9433	Statements And Control Flow App Close	PASS	PASS	App.Close zero-code shutdown.
+X163	example	9453	Statements And Control Flow Usesubmenu	PASS	PASS	Shared submenu reference and Click.
+X164	example	9501	Statements And Control Flow Open	PASS	PASS	Output file contains NowBasic record; writable directory prerequisite.
+X165	example	9517	Statements And Control Flow Close	PASS	PASS	Close channel then all channels.
+X166	example	9553	Statements And Control Flow Print	PASS	PASS	Semicolon joins Value= and42; subsequent text and blank record.
+X167	example	9580	Statements And Control Flow Input	PASS	PASS	Explicit numeric fixture12.5 and SINGLE input.
+X168	example	9601	Statements And Control Flow Line Input	PASS	PASS	Explicit text fixture and bounded STRING input.
+X169	example	9621	Statements And Control Flow Get	PASS	PASS	Explicit SINGLE PUT fixture and matching GET type.
+X170	example	9645	Statements And Control Flow Put	PASS	PASS	SINGLE123 binary write.
+X171	example	9665	Statements And Control Flow Seek	PASS	AMBIGUOUS	Requires existing VALUE.BIN or defined create behavior; zero seek origin needs cross-reference.
+X172	example	9699	Functions Ubound Lbound	PASS	PASS	Bounds0..3.
+X173	example	9730	Functions Msgbox	PASS	PASS	YESNO result stored INTEGER and displayed.
+X174	example	9750	Functions Inputbox	PASS	PASS	InputBox default Ada, STRING receiver.
+X175	example	9775	OpenFileDialog	PASS	PASS	Open dialog result and empty cancellation check.
+X176	example	9806	SaveFileDialog	PASS	PASS	Save dialog result and empty cancellation check.
+X177	example	9826	Functions Date	PASS	PASS	Date text readback; no fixed format asserted.
+X178	example	9843	Functions Time	PASS	PASS	Time text readback; no fixed format asserted.
+X179	example	9870	Functions Command	PASS	PASS	Command text and empty check.
+X180	example	9890	Functions Runtimeinfo	PASS	PASS	Runtime description STRING.
+X181	example	9915	Functions Str	PASS	PASS	Formats -123 and SINGLE1.5 twice.
+X182	example	9947	Functions Csng	PASS	PASS	12.75+0.25=13 SINGLE.
+X183	example	9977	Functions Cint	PASS	PASS	Truncates -12.75 to -12.
+X184	example	10007	Functions Clng	PASS	PASS	Truncates123456.75 to123456 LONG.
+X185	example	10029	Functions Val	PASS	PASS	Val123 returns123.
+X186	example	10048	Functions Len	PASS	PASS	Len NowBasic=8 LONG.
+X187	example	10067	Functions Asc	PASS	PASS	Asc A=65.
+X188	example	10086	Functions Chr	PASS	PASS	Chr65=A.
+X189	example	10103	Functions Hex	PASS	PASS	305419896 hexadecimal12345678.
+X190	example	10122	Functions Bin	PASS	PASS	Binary10 is1010; padding unspecified.
+X191	example	10141	Functions Mki	PASS	PASS	MKI produces two bytes.
+X192	example	10160	Functions Cvi	PASS	PASS	MKI/CVI round trip1234.
+X193	example	10181	Functions Mkl	PASS	PASS	MKL produces four bytes.
+X194	example	10202	Functions Cvl	PASS	PASS	MKL/CVL round trip123456, hex1E240.
+X195	example	10223	Functions Lobyte	PASS	PASS	LoByte4660=52.
+X196	example	10242	Functions Hibyte	PASS	PASS	HiByte4660=18.
+X197	example	10261	Functions Makeword	PASS	PASS	MakeWord52,18=4660 hex1234.
+X198	example	10280	Functions Loword	PASS	PASS	LoWord305419896=22136 hex5678.
+X199	example	10301	Functions Hiword	PASS	PASS	HiWord305419896=4660 hex1234.
+X200	example	10322	Functions Makelong	PASS	PASS	MakeLong22136,4660=305419896 hex12345678.
+X201	example	10343	Functions RGB	PASS	PASS	LONG suffix and RGB10,20,30 yields1971210.
+X202	example	10358	Functions Tokencount	PASS	FAIL	INTEGER receiving variable conflicts with generalized LONG TokenCount.
+X203	example	10377	Functions Token	PASS	PASS	Default comma delimiter and index2 yield B.
 X204	example	10394	Functions Join	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X205	example	10411	Functions Replace	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X206	example	10428	Functions Ltrim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
