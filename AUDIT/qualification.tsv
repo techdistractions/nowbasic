@@ -184,86 +184,86 @@ E182	entry	8721	STATEMENT: BEEP	PASS	AMBIGUOUS	PC-speaker-specific wording shoul
 E183	entry	8739	STATEMENT: SOUND	PASS	PASS	Positive INTEGER/LONG frequency and ticks, nonpositive no-op, synchronous and error445.
 E184	entry	8766	STATEMENT: PLAY	PASS	AMBIGUOUS	Macro grammar defined; PC-speaker-specific output and unsupported operation need reconciliation.
 E185	entry	8797	STATEMENT: REDIM	PASS	PASS	Dynamic resize, preserve overlap, typed initialization, fixed BYREF error9 and allocation error10.
-E186	entry	8838	STATEMENT: ERASE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E187	entry	8871	STATEMENT: IF / ELSEIF / ELSE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E188	entry	8892	STATEMENT: FOR / NEXT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E189	entry	8946	STATEMENT: DO / LOOP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E190	entry	8968	STATEMENT: EXIT FOR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E191	entry	8991	STATEMENT: EXIT DO	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E192	entry	9016	STATEMENT: SELECT CASE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E193	entry	9039	STATEMENT: GOTO and labels	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E194	entry	9055	STATEMENT: ON ERROR GOTO	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E195	entry	9109	STATEMENT: ERROR	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E196	entry	9141	STATEMENT: RESUME	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E197	entry	9211	STATEMENT: EXIT SUB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E198	entry	9226	STATEMENT: EXIT FUNCTION	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E199	entry	9253	STATEMENT: Procedure and function calls	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E200	entry	9292	STATEMENT: SPLIT statement	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E201	entry	9312	STATEMENT: RANDOMIZE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E202	entry	9332	STATEMENT: Shell	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E203	entry	9345	STATEMENT: Shell Wait	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E204	entry	9374	STATEMENT: MSGBOX call statement	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E205	entry	9404	STATEMENT: END	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E206	entry	9419	STATEMENT: App.Close	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E207	entry	9437	STATEMENT: USESUBMENU	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E208	entry	9472	STATEMENT: OPEN	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E209	entry	9507	STATEMENT: CLOSE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E210	entry	9523	STATEMENT: PRINT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E211	entry	9566	STATEMENT: INPUT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E212	entry	9591	STATEMENT: LINE INPUT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E213	entry	9611	STATEMENT: GET #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E214	entry	9632	STATEMENT: PUT #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E215	entry	9655	STATEMENT: SEEK #	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E216	entry	9678	FUNCTION: UBOUND / LBOUND	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E217	entry	9708	FUNCTION: MsgBox	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E218	entry	9740	FUNCTION: InputBox$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E219	entry	9757	FUNCTION: OpenFileDialog$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E220	entry	9785	FUNCTION: SaveFileDialog$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E221	entry	9816	FUNCTION: Date$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E222	entry	9833	FUNCTION: Time$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E223	entry	9850	FUNCTION: Command$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E224	entry	9880	FUNCTION: RuntimeInfo$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E225	entry	9897	FUNCTION: Str$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E226	entry	9926	FUNCTION: CSNG	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E227	entry	9958	FUNCTION: CINT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E228	entry	9988	FUNCTION: CLNG	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E229	entry	10019	FUNCTION: Val	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E230	entry	10038	FUNCTION: Len	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E231	entry	10057	FUNCTION: Asc	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E232	entry	10076	FUNCTION: Chr$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E233	entry	10093	FUNCTION: Hex$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E234	entry	10112	FUNCTION: Bin$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E235	entry	10131	FUNCTION: MKI$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E236	entry	10150	FUNCTION: CVI	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E237	entry	10171	FUNCTION: MKL$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E238	entry	10192	FUNCTION: CVL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E239	entry	10213	FUNCTION: LoByte	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E240	entry	10232	FUNCTION: HiByte	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E241	entry	10251	FUNCTION: MakeWord	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E242	entry	10270	FUNCTION: LoWord	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E243	entry	10291	FUNCTION: HiWord	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E244	entry	10312	FUNCTION: MakeLong	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E245	entry	10331	FUNCTION: RGB	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E246	entry	10348	FUNCTION: TokenCount	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E247	entry	10367	FUNCTION: Token$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E248	entry	10384	FUNCTION: Join$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E249	entry	10401	FUNCTION: Replace$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E250	entry	10418	FUNCTION: LTrim$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E251	entry	10435	FUNCTION: RTrim$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E252	entry	10452	FUNCTION: Trim$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E253	entry	10469	FUNCTION: UCase$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E254	entry	10486	FUNCTION: LCase$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E255	entry	10503	FUNCTION: Left$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E256	entry	10520	FUNCTION: Right$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E257	entry	10537	FUNCTION: Mid$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E258	entry	10554	FUNCTION: InStr	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E259	entry	10573	FUNCTION: Space$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E260	entry	10590	FUNCTION: String$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E261	entry	10607	FUNCTION: Abs	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E262	entry	10627	FUNCTION: Sqr	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E263	entry	10654	FUNCTION: Sgn	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E264	entry	10675	FUNCTION: Int / Fix	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E265	entry	10697	FUNCTION: Min	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E186	entry	8838	STATEMENT: ERASE	PASS	PASS	Dynamic storage release, BYREF identity, fixed error9 and unallocated bounds consistent.
+E187	entry	8871	STATEMENT: IF / ELSEIF / ELSE	PASS	PASS	INTEGER/LONG truth and exclusive branch selection.
+E188	entry	8892	STATEMENT: FOR / NEXT	PASS	PASS	Checked entry conversion, once-only evaluation, signed step, terminal overflow and recursive state defined.
+E189	entry	8946	STATEMENT: DO / LOOP	PASS	AMBIGUOUS	Pre/post condition grammar permits both tests; clarify exclusivity and condition types.
+E190	entry	8968	STATEMENT: EXIT FOR	PASS	PASS	Nearest active FOR exit.
+E191	entry	8991	STATEMENT: EXIT DO	PASS	PASS	Nearest active DO exit.
+E192	entry	9016	STATEMENT: SELECT CASE	PASS	AMBIGUOUS	INTEGER/LONG inclusive ranges clear; first matching branch and expression evaluation frequency unspecified here.
+E193	entry	9039	STATEMENT: GOTO and labels	PASS	PASS	Procedure-local label transfer.
+E194	entry	9055	STATEMENT: ON ERROR GOTO	PASS	PASS	Invocation-local handlers, outward propagation, active-handler exclusion and automatic continuation defined.
+E195	entry	9109	STATEMENT: ERROR	PASS	PASS	Positive INTEGER error and common propagation path.
+E196	entry	9141	STATEMENT: RESUME	PASS	PASS	Retry/next/label boundaries and clearing active error defined.
+E197	entry	9211	STATEMENT: EXIT SUB	PASS	PASS	Immediate SUB return; RETURN excluded.
+E198	entry	9226	STATEMENT: EXIT FUNCTION	PASS	PASS	Immediate FUNCTION return retaining result.
+E199	entry	9253	STATEMENT: Procedure and function calls	PASS	PASS	Statement/expression parentheses and left-to-right evaluation defined.
+E200	entry	9292	STATEMENT: SPLIT statement	PASS	AMBIGUOUS	Missing destination handling, excess tokens and empty delimiter semantics need cross-reference.
+E201	entry	9312	STATEMENT: RANDOMIZE	PASS	AMBIGUOUS	Seed type and reproducibility contract unspecified here.
+E202	entry	9332	STATEMENT: Shell	PASS	PASS	Asynchronous launch, quoted token handling and launch failure.
+E203	entry	9345	STATEMENT: Shell Wait	PASS	PASS	Wait until termination, cooperative responsiveness and quoted executable token.
+E204	entry	9374	STATEMENT: MSGBOX call statement	PASS	PASS	Mandatory STRING text, button enum, optional title and discarded result.
+E205	entry	9404	STATEMENT: END	PASS	FAIL	Syntax omits END expression alias documented in App.Exit.
+E206	entry	9419	STATEMENT: App.Close	PASS	PASS	Explicit zero exit alias consistent.
+E207	entry	9437	STATEMENT: USESUBMENU	PASS	PASS	Existing submenu reference, cycle rejection and display-time materialization.
+E208	entry	9472	STATEMENT: OPEN	PASS	FAIL	Inputs retain COM1..COM4/LPT1..LPT3 despite positive device number rule.
+E209	entry	9507	STATEMENT: CLOSE	PASS	PASS	Single channel or all channels close.
+E210	entry	9523	STATEMENT: PRINT #	PASS	PASS	Typed text output, CRLF, semicolon suppression and positive whole channel.
+E211	entry	9566	STATEMENT: INPUT #	PASS	AMBIGUOUS	DOS CRLF wording should specify portable record handling; EOF behavior defined for final value.
+E212	entry	9591	STATEMENT: LINE INPUT #	PASS	AMBIGUOUS	Line terminator consumption and capacity behavior require cross-reference.
+E213	entry	9611	STATEMENT: GET #	PASS	AMBIGUOUS	Binary scalar representation and short-read behavior require cross-reference.
+E214	entry	9632	STATEMENT: PUT #	PASS	PASS	Binary typed output and device STRING no-prefix exception.
+E215	entry	9655	STATEMENT: SEEK #	PASS	AMBIGUOUS	Position origin, negative and beyond-end behavior unspecified here.
+E216	entry	9678	FUNCTION: UBOUND / LBOUND	PASS	PASS	LONG bounds, unallocated -1, BYREF identity and no mutation.
+E217	entry	9708	FUNCTION: MsgBox	PASS	PASS	INTEGER result and optional button/title arguments.
+E218	entry	9740	FUNCTION: InputBox$	PASS	AMBIGUOUS	Cancel result and receiving capacity unspecified here.
+E219	entry	9757	FUNCTION: OpenFileDialog$	PASS	AMBIGUOUS	Existing-file selection and cancel clear; receiving capacity in nested expressions needs clarification.
+E220	entry	9785	FUNCTION: SaveFileDialog$	PASS	AMBIGUOUS	No overwrite/create side effect clear; receiving capacity in nested expressions needs clarification.
+E221	entry	9816	FUNCTION: Date$	PASS	AMBIGUOUS	Date text format unspecified here.
+E222	entry	9833	FUNCTION: Time$	PASS	AMBIGUOUS	Time text format unspecified here.
+E223	entry	9850	FUNCTION: Command$	PASS	FAIL	Bootstrap token and generated APP.EXE details are implementation-specific in master.
+E224	entry	9880	FUNCTION: RuntimeInfo$	PASS	PASS	Explicitly implementation-defined descriptive string.
+E225	entry	9897	FUNCTION: Str$	PASS	AMBIGUOUS	SINGLE notation thresholds and rounding not precise enough for deterministic text qualification.
+E226	entry	9926	FUNCTION: CSNG	PASS	AMBIGUOUS	STRING expression wording restricts to literal/scalar; reconcile general expression grammar.
+E227	entry	9958	FUNCTION: CINT	PASS	AMBIGUOUS	Truncation versus pre-truncation range check ambiguous at fractional boundary.
+E228	entry	9988	FUNCTION: CLNG	PASS	AMBIGUOUS	Truncation versus pre-truncation range check ambiguous at fractional boundary.
+E229	entry	10019	FUNCTION: Val	PASS	AMBIGUOUS	Explicit INTEGER result retained; malformed text and overflow behavior unspecified here.
+E230	entry	10038	FUNCTION: Len	PASS	PASS	LONG current string length.
+E231	entry	10057	FUNCTION: Asc	PASS	AMBIGUOUS	Byte result clear; empty string behavior unspecified here.
+E232	entry	10076	FUNCTION: Chr$	PASS	AMBIGUOUS	Byte domain clear; invalid argument behavior unspecified here.
+E233	entry	10093	FUNCTION: Hex$	PASS	AMBIGUOUS	INTEGER/LONG hexadecimal result; negative representation and padding unspecified here.
+E234	entry	10112	FUNCTION: Bin$	PASS	AMBIGUOUS	INTEGER/LONG binary result; negative representation and padding unspecified here.
+E235	entry	10131	FUNCTION: MKI$	PASS	AMBIGUOUS	Two-byte packing clear; byte order needs explicit cross-reference.
+E236	entry	10150	FUNCTION: CVI	PASS	AMBIGUOUS	Two-byte unpacking; byte order and short string behavior need cross-reference.
+E237	entry	10171	FUNCTION: MKL$	PASS	AMBIGUOUS	Four-byte packing clear; byte order needs explicit cross-reference.
+E238	entry	10192	FUNCTION: CVL	PASS	AMBIGUOUS	Four-byte unpacking; byte order and short string behavior need cross-reference.
+E239	entry	10213	FUNCTION: LoByte	PASS	PASS	Low eight bits of INTEGER.
+E240	entry	10232	FUNCTION: HiByte	PASS	PASS	High eight bits of INTEGER.
+E241	entry	10251	FUNCTION: MakeWord	PASS	PASS	Combines two byte fields into INTEGER.
+E242	entry	10270	FUNCTION: LoWord	PASS	PASS	Low sixteen bits of LONG as INTEGER.
+E243	entry	10291	FUNCTION: HiWord	PASS	PASS	High sixteen bits of LONG as INTEGER.
+E244	entry	10312	FUNCTION: MakeLong	PASS	PASS	Combines two sixteen-bit words into LONG.
+E245	entry	10331	FUNCTION: RGB	PASS	PASS	LONG 00BBGGRR representation and explicit channel domain.
+E246	entry	10348	FUNCTION: TokenCount	PASS	FAIL	INTEGER token count contradicts LONG count rule.
+E247	entry	10367	FUNCTION: Token$	PASS	AMBIGUOUS	One-based token and comma default clear; index type and missing token behavior unspecified here.
+E248	entry	10384	FUNCTION: Join$	PASS	PASS	One or more strings, no historical argument ceiling.
+E249	entry	10401	FUNCTION: Replace$	PASS	AMBIGUOUS	Empty search and overlap handling unspecified here.
+E250	entry	10418	FUNCTION: LTrim$	PASS	PASS	Leading spaces removed.
+E251	entry	10435	FUNCTION: RTrim$	PASS	PASS	Trailing spaces removed.
+E252	entry	10452	FUNCTION: Trim$	PASS	PASS	Both leading and trailing spaces removed.
+E253	entry	10469	FUNCTION: UCase$	PASS	AMBIGUOUS	Case mapping character domain unspecified here.
+E254	entry	10486	FUNCTION: LCase$	PASS	AMBIGUOUS	Case mapping character domain unspecified here.
+E255	entry	10503	FUNCTION: Left$	PASS	AMBIGUOUS	Count type and out-of-range behavior unspecified here.
+E256	entry	10520	FUNCTION: Right$	PASS	AMBIGUOUS	Count type and out-of-range behavior unspecified here.
+E257	entry	10537	FUNCTION: Mid$	PASS	AMBIGUOUS	One-based start clear; count type and boundary behavior unspecified here.
+E258	entry	10554	FUNCTION: InStr	PASS	FAIL	INTEGER position contradicts LONG index rule.
+E259	entry	10573	FUNCTION: Space$	PASS	AMBIGUOUS	Count type and negative count behavior unspecified here.
+E260	entry	10590	FUNCTION: String$	PASS	AMBIGUOUS	Count type, empty character text and invalid byte behavior unspecified here.
+E261	entry	10607	FUNCTION: Abs	PASS	PASS	Preserves numeric type and magnitude overflow error6.
+E262	entry	10627	FUNCTION: Sqr	PASS	PASS	SINGLE result, numeric promotion and negative error5.
+E263	entry	10654	FUNCTION: Sgn	PASS	PASS	Explicit INTEGER sign enumeration.
+E264	entry	10675	FUNCTION: Int / Fix	PASS	PASS	Whole type preservation and SINGLE floor/truncation distinguished.
+E265	entry	10697	FUNCTION: Min	PASS	PASS	Promoted numeric minimum result defined.
 E266	entry	10722	FUNCTION: Max	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E267	entry	10747	FUNCTION: Rnd	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E268	entry	10770	FUNCTION: Key	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
