@@ -338,106 +338,106 @@ E336	entry	12812	FUNCTION: ElapsedTime	PASS	PASS	LONG monotonic milliseconds, ex
 X1	example	586	Program Structure Startup Sub	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X2	example	605	Program Structure Startup Form	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X3	example	660	Program Structure StringSpaceKb	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X4	example	712	Program Structure Resourcepack	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X5	example	757	Program Structure Global Dim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X6	example	796	Program Structure Type Declaration	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X7	example	850	Program Structure Array Declaration	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X8	example	880	Program Structure Form Declaration	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X9	example	945	Program Structure Control Template	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X10	example	1013	Program Structure Sub Procedure	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X11	example	1051	Program Structure Function Procedure	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X12	example	1110	Program Structure Parameters	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X13	example	1127	Recursive Local Storage	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X14	example	1143	Array Reference Forwarding	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X15	example	1184	Program Structure Local	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X16	example	1209	Program Structure Comments	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X17	example	1229	Program Structure Data Directive	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X18	example	1312	Program Structure Comport	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X19	example	1658	Program Structure Network	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X20	example	1675	Program Structure Network Ne2000	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X21	example	1691	Program Structure Network Backend Selection	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X22	example	1853	Form Styles Window	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X23	example	1938	Form Styles Dialog	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X24	example	2027	Form Styles Popup	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X25	example	2109	Form Styles Child	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X26	example	2197	Form Styles Mdiparent	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X27	example	2276	Form Styles Mdichild	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X28	example	2376	Controls Label	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X29	example	2437	Controls Button	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X30	example	2612	Controls Buttonstrip	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X31	example	2725	Controls Tabbedpanel	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X32	example	2880	Controls Textbox Editor	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X33	example	2973	Controls EnhText Editor	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X34	example	3077	Controls Listbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X35	example	3164	Controls TREE	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X36	example	3252	Controls Combobox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X37	example	3322	Controls Scrollbar	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X38	example	3384	Controls Drivelist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X39	example	3444	Controls Dirlist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X40	example	3506	Controls Filelist	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X41	example	3732	PictureBox drawing and mouse parameters	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X42	example	3871	lightweight Grid	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X43	example	3959	Controls Adlib	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X44	example	4013	Controls Checkbox	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X45	example	4083	Controls Radio	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X46	example	4152	Controls Frame	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X47	example	4220	Controls Panel	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X48	example	4270	Controls Timer	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X49	example	4316	Controls Menu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X50	example	4372	Controls Contextmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X51	example	4464	Controls Separator	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X52	example	4518	Events Form Load	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X53	example	4557	Events Form Resize	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X54	example	4611	Events Form Closing	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X55	example	4678	Events Form KeyDown	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X56	example	4735	Events Form KeyPress	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X57	example	4787	Events Form KeyUp	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X58	example	4831	Events Click	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X59	example	4891	Events Change	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X60	example	4955	Events Secondary Controls	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X61	example	5028	Events Tick	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X62	example	5114	Colour Support	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X63	example	5195	Form Properties Caption	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X64	example	5225	Form Properties Style	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X65	example	5251	Form Properties Owner	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X66	example	5308	Form Properties Left	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X67	example	5359	Form Properties Top	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X68	example	5412	Form Properties Width	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X69	example	5464	Form Properties Height	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X70	example	5510	Form Properties Clientwidth	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X71	example	5546	Form Properties Clientheight	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X72	example	5584	Form Properties Enabled	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X73	example	5623	Form Properties Visible	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X74	example	5667	Form Properties Resizable	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X75	example	5707	Form Properties Systemmenu	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X76	example	5748	Form Properties Minbutton	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X77	example	5778	Form Properties Maxbutton	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X78	example	5807	Form Properties Keycontrol	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X79	example	5832	Form Properties Scrollbars	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X80	example	5862	Form Properties Mousepointer	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X81	example	5897	Form Properties Icon	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X82	example	5929	Form Properties Picture	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X83	example	5959	Form Properties Picturemode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X84	example	6362	Control Properties Border	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X85	example	6404	Control Properties Caption	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X86	example	6440	Control Properties Icon	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X87	example	6476	Control Properties Icons	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X88	example	6514	Control Properties Text	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X89	example	6547	Control Properties Items	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X90	example	6581	Control Properties Path	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X91	example	6619	Control Properties Pattern	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X92	example	6656	Control Properties Drive	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X93	example	6692	Control Properties Maxlength	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X94	example	6723	Control Properties Multiline	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X95	example	6753	Control Properties Vscroll	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X96	example	6973	Control Properties Left	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X97	example	7007	Control Properties Top	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X98	example	7040	Control Properties Width	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X99	example	7073	Control Properties Height	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X100	example	7106	Control Properties Tabstop	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X101	example	7150	Control Properties Enabled	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X102	example	7197	Control Properties Visible	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X103	example	7245	Control Properties Value	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X4	example	712	Program Structure Resourcepack	PASS	AMBIGUOUS	Requires MYICONS.NBR containing icon20; fixture not specified.
+X5	example	757	Program Structure Global Dim	PASS	PASS	INTEGER1, LONG100000, SINGLE1.5 and STRING concatenation compatible.
+X6	example	796	Program Structure Type Declaration	PASS	PASS	Typed record fields and same-type copy; age21 and name Ada retained.
+X7	example	850	Program Structure Array Declaration	PASS	PASS	Zero-based fixed array indexes valid; display Ada scored 20.
+X8	example	880	Program Structure Form Declaration	PASS	PASS	Form and nested label declarations, positive geometry.
+X9	example	945	Program Structure Control Template	PASS	PASS	Static textbox template declaration; omitted height uses family default subject to cross-reference.
+X10	example	1013	Program Structure Sub Procedure	PASS	PASS	SUB invocation without arguments, message statement.
+X11	example	1051	Program Structure Function Procedure	PASS	PASS	DoubleValue(12)=24; INTEGER result and STRING formatting.
+X12	example	1110	Program Structure Parameters	PASS	PASS	BYREF Answer7 plus BYVAL5 yields12.
+X13	example	1127	Recursive Local Storage	PASS	PASS	Recursive sum 4+3+2+1+0=10 with independent Saved locals.
+X14	example	1143	Array Reference Forwarding	PASS	AMBIGUOUS	Array forwarding and fixed resize error9 correct; executable top-level ON ERROR scope needs verification.
+X15	example	1184	Program Structure Local	PASS	PASS	LOCAL42 converted to global text.
+X16	example	1209	Program Structure Comments	PASS	PASS	Trailing apostrophe comment ignored.
+X17	example	1229	Program Structure Data Directive	PASS	PASS	DATA12 read into INTEGER.
+X18	example	1312	Program Structure Comport	PASS	PASS	Serial declaration valid; no hardware open.
+X19	example	1658	Program Structure Network	PASS	PASS	RS2WiFi serial reference and socket configuration; no connection.
+X20	example	1675	Program Structure Network Ne2000	PASS	AMBIGUOUS	NE2000 runtime configuration access and top-level assignment need cross-reference.
+X21	example	1691	Program Structure Network Backend Selection	PASS	PASS	Backend mask3 and sessions2; startup SUB queries support without hardware initialization.
+X22	example	1853	Form Styles Window	PASS	PASS	WINDOW positive geometry and Load signature.
+X23	example	1938	Form Styles Dialog	PASS	PASS	DIALOG owner and Show, owner disabled.
+X24	example	2027	Form Styles Popup	PASS	PASS	POPUP owner and runtime width assignment.
+X25	example	2109	Form Styles Child	PASS	PASS	CHILD owner-relative coordinates and Show.
+X26	example	2197	Form Styles Mdiparent	PASS	PASS	MDIPARENT-only KeyControl and ScrollBars.
+X27	example	2276	Form Styles Mdichild	PASS	PASS	MDICHILD owner, fixed sizing and runtime left change.
+X28	example	2376	Controls Label	PASS	PASS	LABEL caption and geometry.
+X29	example	2437	Controls Button	PASS	PASS	BUTTON caption and parameterless Click.
+X30	example	2612	Controls Buttonstrip	PASS	AMBIGUOUS	Resource fixture required; zero separator valid in family but common Icons entry contradicts it.
+X31	example	2725	Controls Tabbedpanel	PASS	PASS	Two pages, fixed tabs fit width, LONG active page readback and Change.
+X32	example	2880	Controls Textbox Editor	PASS	PASS	Multiline, scroll and nonwrap configuration compatible; LONG line count.
+X33	example	2973	Controls EnhText Editor	PASS	AMBIGUOUS	ENHTEXT editing methods and Text applicability conflict with common entries; save creates file.
+X34	example	3077	Controls Listbox	PASS	PASS	List mutations valid; index1 exists at each access; final rows Red and Blue.
+X35	example	3164	Controls TREE	PASS	AMBIGUOUS	Stable IDs0,1,2 and expansion valid; DoubleClick with Value=-1 requires guard or defined invalid behavior.
+X36	example	3252	Controls Combobox	PASS	PASS	DROPDOWN initial index0 and Click/Change text readback.
+X37	example	3322	Controls Scrollbar	PASS	PASS	LONG scrollbar position, positive maximum and increment.
+X38	example	3384	Controls Drivelist	PASS	AMBIGUOUS	Requires available C: drive; native-volume portability unresolved.
+X39	example	3444	Controls Dirlist	PASS	PASS	Relative current-directory path and selection readback.
+X40	example	3506	Controls Filelist	PASS	PASS	Native wildcard and read-only selection text.
+X41	example	3732	PictureBox drawing and mouse parameters	PASS	PASS	Mouse event INTEGER signatures, bit mask and drawing calls match family.
+X42	example	3871	lightweight Grid	PASS	PASS	Valid one-based cells, LONG selection outputs, edit method.
+X43	example	3959	Controls Adlib	PASS	AMBIGUOUS	Requires DEMOFX.NFX with effect0 and supported audio facility.
+X44	example	4013	Controls Checkbox	PASS	PASS	Boolean checkbox value and Click.
+X45	example	4083	Controls Radio	PASS	PASS	Same radio group, one initial selection.
+X46	example	4152	Controls Frame	PASS	PASS	Legacy flat FRAME child within bounds and button Click.
+X47	example	4220	Controls Panel	PASS	PASS	Legacy flat PANEL child within bounds and button Click.
+X48	example	4270	Controls Timer	PASS	PASS	Positive timer interval, Tick and Time$.
+X49	example	4316	Controls Menu	PASS	PASS	Menu hierarchy, accelerator and explicit shutdown.
+X50	example	4372	Controls Contextmenu	PASS	PASS	Context menu Show with recorded mouse coordinates and item Click.
+X51	example	4464	Controls Separator	PASS	PASS	Separator within submenu.
+X52	example	4518	Events Form Load	PASS	PASS	Load callback sets caption.
+X53	example	4557	Events Form Resize	PASS	PASS	LONG client dimensions and formatting.
+X54	example	4611	Events Form Closing	PASS	PASS	First close cancelled and Unsaved cleared; later close allowed.
+X55	example	4678	Events Form KeyDown	PASS	PASS	INTEGER KeyDown parameters and caption.
+X56	example	4735	Events Form KeyPress	PASS	PASS	INTEGER character byte KeyPress.
+X57	example	4787	Events Form KeyUp	PASS	PASS	INTEGER KeyUp signature and caption.
+X58	example	4831	Events Click	PASS	PASS	Parameterless button Click.
+X59	example	4891	Events Change	PASS	FAIL	Selected INTEGER receives generalized LONG list index; use LONG.
+X60	example	4955	Events Secondary Controls	PASS	PASS	Form activation/move and textbox/list secondary event signatures.
+X61	example	5028	Events Tick	PASS	PASS	Timer Tick and STRING caption.
+X62	example	5114	Colour Support	PASS	PASS	System color defaults and RGB runtime overrides on eligible objects.
+X63	example	5195	Form Properties Caption	PASS	PASS	Runtime literal caption assignment.
+X64	example	5225	Form Properties Style	PASS	PASS	WINDOW style token.
+X65	example	5251	Form Properties Owner	PASS	PASS	Owned DIALOG shown on Load.
+X66	example	5308	Form Properties Left	PASS	PASS	POPUP left increases12; readback formatted.
+X67	example	5359	Form Properties Top	PASS	PASS	POPUP top increases8; readback formatted.
+X68	example	5412	Form Properties Width	PASS	PASS	Width340 requested and actual readback formatted.
+X69	example	5464	Form Properties Height	PASS	PASS	Height145 requested and actual readback formatted.
+X70	example	5510	Form Properties Clientwidth	PASS	PASS	LONG client width readback.
+X71	example	5546	Form Properties Clientheight	PASS	PASS	LONG client height readback.
+X72	example	5584	Form Properties Enabled	PASS	PASS	Enabled expression1 true.
+X73	example	5623	Form Properties Visible	PASS	PASS	Visible expression1 creates and shows auxiliary form.
+X74	example	5667	Form Properties Resizable	PASS	PASS	DIALOG Resizable false and Show.
+X75	example	5707	Form Properties Systemmenu	PASS	PASS	POPUP SystemMenu declaration and Show.
+X76	example	5748	Form Properties Minbutton	PASS	PASS	WINDOW minimize button disabled.
+X77	example	5778	Form Properties Maxbutton	PASS	PASS	WINDOW maximize button disabled.
+X78	example	5807	Form Properties Keycontrol	PASS	PASS	MDIPARENT KeyControl.
+X79	example	5832	Form Properties Scrollbars	PASS	PASS	MDIPARENT ScrollBars.
+X80	example	5862	Form Properties Mousepointer	PASS	PASS	IBEAM1 plus1 CROSS2, then HOURGLASS3, DEFAULT0.
+X81	example	5897	Form Properties Icon	PASS	AMBIGUOUS	Requires MYICONS.NBR icon20.
+X82	example	5929	Form Properties Picture	PASS	AMBIGUOUS	Requires DEMO.BMP to demonstrate image placement.
+X83	example	5959	Form Properties Picturemode	PASS	FAIL	Resource200 has no RESOURCEPACK; image placement demonstration lacks supplied image.
+X84	example	6362	Control Properties Border	PASS	PASS	PANEL border and legacy flat contained label.
+X85	example	6404	Control Properties Caption	PASS	PASS	BUTTON runtime caption change.
+X86	example	6440	Control Properties Icon	PASS	AMBIGUOUS	Requires MYICONS.NBR icon20.
+X87	example	6476	Control Properties Icons	PASS	AMBIGUOUS	Requires ICONS.NBR glyphs2101..2103.
+X88	example	6514	Control Properties Text	PASS	PASS	TEXTBOX initial Hello then Changed.
+X89	example	6547	Control Properties Items	PASS	PASS	LISTBOX declaration seeds three rows.
+X90	example	6581	Control Properties Path	PASS	PASS	FILELIST relative Path runtime rebuild.
+X91	example	6619	Control Properties Pattern	PASS	PASS	FILELIST wildcard runtime rebuild.
+X92	example	6656	Control Properties Drive	PASS	AMBIGUOUS	Requires both C: and A: available; failure semantics unresolved.
+X93	example	6692	Control Properties Maxlength	PASS	PASS	Positive MaxLength80 declaration.
+X94	example	6723	Control Properties Multiline	PASS	PASS	Multiline true declaration.
+X95	example	6753	Control Properties Vscroll	PASS	PASS	VScroll true with Multiline true.
+X96	example	6973	Control Properties Left	PASS	PASS	Positive left coordinate30.
+X97	example	7007	Control Properties Top	PASS	PASS	Positive top coordinate30.
+X98	example	7040	Control Properties Width	PASS	PASS	Positive width100.
+X99	example	7073	Control Properties Height	PASS	PASS	Positive height24.
+X100	example	7106	Control Properties Tabstop	PASS	PASS	Textbox eligible and button skipped by TabStop.
+X101	example	7150	Control Properties Enabled	PASS	PASS	Enabled expression0 disables button.
+X102	example	7197	Control Properties Visible	PASS	PASS	Visible expression1 shows button.
+X103	example	7245	Control Properties Value	PASS	PASS	Two rows; Value1 selects Two.
 X104	example	7283	Control Properties Maximum	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X105	example	7305	Expanded Scrollbar Capacity	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
 X106	example	7334	Control Properties Largechange	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
