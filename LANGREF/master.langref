@@ -41,6 +41,24 @@ ordinarily error 445 where no more specific error is defined.
 Examples are illustrative source fragments, not standalone applications.
 Declarations or surrounding program context may be omitted.
 
+TYPE CONSISTENCY AND IMPLEMENTATION INDEPENDENCE
+================================================
+
+Whole-number operands accept INTEGER and LONG unless a defined representation
+requires a particular type. Counts, lengths, indexes, positions, dimensions and
+durations have no arbitrary implementation-derived ceilings. Resource exhaustion
+raises the applicable documented error. Implementations may document subsets.
+Numeric promotion follows INTEGER, LONG, SINGLE in increasing order; assignment
+destinations do not determine expression types. Boolean results and defined
+binary representations retain their types.
+
+Properties that configure mutable state may be read and assigned at runtime;
+structural declarations retain their stated restrictions. Runtime changes preserve
+unrelated state and reject invalid values without modifying the object. Requested
+timer intervals are distinct from actual scheduling resolution. File channels,
+network sessions and object capacities are limited by available resources, not
+historical compiler ceilings.
+
 CORE DECLARATION SYNTAX
 -----------------------
 
@@ -798,14 +816,13 @@ Syntax
 
 Description
     A declaration with an upperBound creates the existing fixed array with
-    indexes zero through upperBound; its compile-time upper bound remains 0
-    through 254. Empty parentheses declare a dynamic array. Dynamic arrays are
+    indexes zero through a nonnegative compile-time upperBound. Empty parentheses declare a dynamic array. Dynamic arrays are
     initially unallocated and are sized with REDIM. GLOBAL may replace DIM at
     file scope.
 
     Fixed INTEGER, LONG, SINGLE, STRING and fixed-capacity STRING arrays are
     supported. Dynamic INTEGER, LONG, SINGLE, STRING and fixed-capacity STRING
-    elements are supported. SINGLE array elements use normal INTEGER index
+    elements are supported. SINGLE array elements use normal INTEGER or LONG index
     expressions, including the same arithmetic, MOD/AND/OR and supported INTEGER
     functions used by other arrays.
 
@@ -814,7 +831,7 @@ Description
     as needed. STRING elements retain independent values, and STRING * n
     elements have fixed capacities.
 
-    Local dynamic arrays are not part of the documented language surface.
+    Local dynamic arrays are permitted, with independent storage per invocation.
 
 Inputs
     Fixed-array upperBound is a compile-time bound. A dynamic declaration uses
@@ -981,8 +998,7 @@ Syntax
 Description
     Defines a file-scope procedure. END SUB terminates the definition; it is not
     an executable early return (see STATEMENT: EXIT SUB). Call the procedure by
-    writing its name with supported arguments. Recursive calls and recursive
-    call cycles are not supported. Event handlers use the same SUB block grammar.
+    writing its name with supported arguments. Direct and indirect recursion is permitted. Event handlers use the same SUB block grammar.
 
 Example
 ' Illustrative fragment: Program Structure Sub Procedure
@@ -1061,15 +1077,16 @@ Description
     that alias, and passing one array to two BYREF parameters still denotes one
     descriptor.
 
-    Fixed-array parameters remain unsupported. Up to eight parameters are
-    supported. Fixed event signatures such as AppMessage and PictureBox mouse
+    Fixed arrays may also be passed BYREF using the same empty-parentheses
+    declaration. Their bounds are preserved; REDIM and ERASE are invalid for
+    fixed arrays. Parameter count has no arbitrary language ceiling. Fixed event signatures such as AppMessage and PictureBox mouse
     events remain BYVAL-only runtime interfaces.
 
 Inputs
     BYVAL accepts the normal compatible scalar value/expression. Scalar BYREF requires
     a writable scalar variable of the same base type. Dynamic-array BYREF requires a
-    bare dynamic array of the same element type and, for STRING * n, the same capacity.
-    Literals, expressions, array elements and fixed arrays are rejected as BYREF array
+    bare array of the same element type and, for STRING * n, the same capacity.
+    Literals, expressions and array elements are rejected as BYREF array
     actuals. Arguments are evaluated from left to right.
 
 Output
@@ -1106,7 +1123,9 @@ Description
     Declares procedure-local storage. $, %, &, and ! are the compact forms for
     dynamic STRING, INTEGER, LONG and SINGLE. LOCAL declarations must appear before
     executable statements in the procedure. Dynamic STRING locals are released
-    when the procedure exits. Local fixed arrays are allowed.
+    when the procedure exits. Local fixed and dynamic arrays are allowed. Each invocation has independent
+    locals, BYVAL parameters and execution state. Local dynamic storage is
+    released on exit.
 
 Example
 ' Illustrative fragment: Program Structure Local
@@ -1259,18 +1278,18 @@ Constraints
     more backends and select a backend at run time. RS2WiFi uses a COMPORT and
     compatible serial adapter; PicoMEM, NE2000 and 3C509 are Ethernet backends.
     Socket and HTTP support follows the selected backend capabilities. The single
-    NETWORK object may own up to four independently addressed TCP connections.
+    NETWORK object may own independently addressed TCP connections.
 
 Syntax
     NETWORK Name
         [Backend = "RS2WiFi" | "PicoMEM" | "NE2000" | "3C509"]
         [Backends = integerBitmask]
-        [Sessions = 1..4]
+        [Sessions = positiveWholeNumber]
         Mode = "Passthrough" | "Socket"
         Serial = ExistingComportName      ' RS2WiFi only
         Host = "host-name-or-ip-address"
         Port = 1..65535
-        Timeout = 1..32767
+        Timeout = positiveWholeNumber
         NicBase = integer                ' Ethernet only
         LocalIP = "ipv4-address"         ' Ethernet only
         SubnetMask = "ipv4-mask"         ' Ethernet only
@@ -1381,12 +1400,11 @@ Backend selection and lifetime
     with 445 when a connection beyond its capability is requested.
 
     Ethernet supports at least two when Sessions permits; RS2WiFi multi-socket
-    support depends on the adapter. No more than four simultaneous connections
-    are guaranteed by this contract.
+    support depends on the adapter. Actual simultaneous connection capacity depends on available resources.
 
 Configuration and transfer rules
     Set endpoint Port or OpenSession port using LONG values 1..65535. Timeout is
-    an INTEGER in seconds, 1..32767, default 30. It bounds each blocking
+    a positive LONG-capable duration in seconds, default 30. It bounds each blocking
     connection or transfer wait; a runtime must service other open connections
     while waiting.
 
@@ -1456,7 +1474,7 @@ Additional TCP session semantics
 
     In Mode = "Socket", Ethernet supports at least two simultaneous TCP sessions
     in total (the primary and one secondary) when Sessions allows. The declared
-    capacity and actual backend capabilities govern the limit, up to four.
+    capacity and actual backend capabilities govern the limit.
 
     All sessions share the configured network interface, local IPv4
     configuration and transport runtime but maintain independent peer endpoints,
@@ -1670,7 +1688,7 @@ Coordinates and dimensions
     differ from the declaration when the window manager constrains or
     changes the window.
 
-    Left, Top, Width and Height are implemented as INTEGER expression operands
+    Left, Top, Width and Height are defined as LONG expression operands
     and are writable at run time. Assigning one property preserves the other
     three current values and immediately requests the window manager to apply the resulting
     rectangle. Move(left, top, width, height) applies all four values in one
@@ -2444,7 +2462,7 @@ CONTROL: BUTTONSTRIP
 --------------------
 
 Purpose
-    Displays a compact row of up to eight fixed square NBR
+    Displays a compact row of one or more fixed square NBR
     image cells . Nonzero icon cells
     are clickable buttons; icon ID 0 is a narrow non-clickable separator.
 
@@ -2461,7 +2479,7 @@ Syntax
     END BUTTONSTRIP
 
 Properties
-    Icons is required and defines one to eight physical cells. Every clickable
+    Icons is required and defines one or more physical cells. Every clickable
     cell requires a nonzero NBR ICON resource ID. A legacy NBR BITMAP resource
     is accepted as an opaque compatibility glyph. Icon ID 0 directly
     defines a separator; a separate Separators declaration is not required.
@@ -2579,8 +2597,8 @@ Syntax
         Height = pixels
         [Value = zeroBasedInitialPage]
         [TabPosition = TOP | BOTTOM | LEFT | RIGHT]
-        [TabHeight = 12..96]
-        [TabWidth = 12..160]
+        [TabHeight = positive whole number]
+        [TabWidth = positive whole number]
         [TabAlignment = LEFT | CENTER | RIGHT]
         [Font = SYSTEM | DEFAULT | FIXED]
         [BackColor = Default | vbSystemColour | RGB(r,g,b)]
@@ -2605,7 +2623,7 @@ Properties
     height. LEFT/RIGHT repurpose them naturally: TabWidth is strip width and
     TabHeight is each tab item's height.
 
-    TabHeight accepts 12..96 pixels; TabWidth accepts 12..160 pixels. A page set
+    TabHeight accepts positive whole number pixels; TabWidth accepts positive whole number pixels. A page set
     whose fixed items cannot fit the panel's Width/Height is invalid. No
     font-driven autosizing occurs.
 
@@ -2737,7 +2755,7 @@ Purpose
 Syntax
     TEXTBOX ControlName
         [Text = "initial text"]
-        [MaxLength = 1..32767]
+        [MaxLength = positive whole number]
         [Multiline = TRUE | FALSE]
         [VScroll = TRUE | FALSE]
         [HScroll = TRUE | FALSE]
@@ -2847,13 +2865,13 @@ Purpose
 Syntax
     ENHTEXT ControlName
         [Text = "initial text"]
-        [MaxLength = 1..32767]
+        [MaxLength = positive whole number]
         [BackColor = colour]
         [ForeColor = colour]
         [Enabled = TRUE | FALSE]
         [Visible = TRUE | FALSE]
         [TabStop = TRUE | FALSE]
-        [TabWidth = 1..15]
+        [TabWidth = positive whole number]
         Left = pixels
         Top = pixels
         Width = pixels
@@ -3145,7 +3163,7 @@ Syntax
         Width = pixels
         Height = pixels
         [TabStop = TRUE|FALSE]
-        [TabOrder = 0..255]
+        [TabOrder = nonnegative whole number]
     END COMBOBOX
 
 Properties
@@ -3210,8 +3228,8 @@ Syntax
     SCROLLBAR ControlName
         Orientation = HORIZONTAL | VERTICAL
         [Value = integer]
-        [Maximum = 0..32767]
-        [LargeChange = 1..255]
+        [Maximum = nonnegative whole number]
+        [LargeChange = positive whole number]
         Left = pixels
         Top = pixels
         Width = pixels
@@ -3219,7 +3237,7 @@ Syntax
     END SCROLLBAR
 
 Properties
-    SmallChange is declaration and run-time read/write INTEGER 1..255, default 1.
+    SmallChange is declaration and run-time read/write LONG positive whole number, default 1.
     It controls each native arrow step. LargeChange retains its page-step
     behavior. Steps clamp to the existing range. Invalid values raise error 5.
 
@@ -3717,10 +3735,10 @@ Purpose
 
 Syntax
     GRID ControlName
-        [Rows = 1..99]
-        [Columns = 1..26]
-        [RowHeight = 12..32]
-        [ColumnWidth = 24..255]
+        [Rows = positive whole number]
+        [Columns = positive whole number]
+        [RowHeight = positive whole number]
+        [ColumnWidth = positive whole number]
         [Enabled = TRUE | FALSE]
         [Visible = TRUE | FALSE]
         [TabStop = TRUE | FALSE]
@@ -3740,10 +3758,10 @@ Properties
         Enabled, Visible.
 
     Declaration-only Grid geometry:
-        Rows       1..99, default 20
-        Columns    1..26, default 8
-        RowHeight  12..32 pixels, default 18
-        ColumnWidth 24..255 pixels, default 64
+        Rows       positive whole number, default 20
+        Columns    positive whole number, default 8
+        RowHeight  positive whole number pixels, default 18
+        ColumnWidth positive whole number pixels, default 64
 
     Common declaration-only:
         Left, Top, Width, Height, TabStop.
@@ -3766,7 +3784,7 @@ Events
 
 Methods
     SetCell(Row, Column, Text)
-        Stores Text in one cell. Cell text is limited to 127 bytes. Empty text
+        Stores Text in one cell. Cell text uses ordinary STRING capacity rules. Empty text
         releases any string allocation owned by that cell.
 
     GetCell(Row, Column, DestinationString)
@@ -3967,7 +3985,7 @@ Purpose
 Syntax
     RADIO ControlName
         Caption = "text"
-        Group = 0..255
+        Group = nonnegative whole number
         [Value = TRUE | FALSE]
         Left = pixels
         Top = pixels
@@ -3990,7 +4008,7 @@ Properties
     Common declaration and run-time read/write:
         Left, Top, Width, Height, TabStop.
 
-    Group is a compile-time integer group identifier (0..255; default 0). Radios
+    Group is a compile-time integer group identifier (nonnegative whole number; default 0). Radios
     share a group only within the same immediate container and form instance.
     Selecting or assigning TRUE clears the other members. Assigning FALSE is
     permitted and may leave no selection.
@@ -4175,7 +4193,7 @@ Purpose
 
 Syntax
     TIMER ControlName
-        Interval = 55..32767
+        Interval = positive whole number
         [Enabled = TRUE | FALSE]
     END TIMER
 
@@ -4183,7 +4201,7 @@ Properties
     Declaration and run-time read/write:
         Interval, Enabled.
 
-    Interval is a literal number of milliseconds in the range 55..32767.
+    Interval is a positive whole-number duration in milliseconds; actual timer resolution is implementation-dependent.
     TIMER has no Left, Top, Width, Height or Visible property.
 
 Events
@@ -5218,8 +5236,8 @@ Description
     area. MDICHILD uses the MDI client area.
 
 Properties
-    INTEGER, declaration and run-time read/write. Values must fit the signed
-    16-bit range -32768..32767. Reading after native creation reports the
+    LONG, declaration and run-time read/write. Values must fit the signed
+    signed LONG range. Reading after native creation reports the
     current native position. Assigning at run time preserves Top, Width and
     Height and immediately requests the window manager to move the form.
 
@@ -5272,8 +5290,8 @@ Description
     origin is selected by the form style as described under Left.
 
 Properties
-    INTEGER, declaration and run-time read/write. Values must fit the signed
-    16-bit range -32768..32767. Assigning at run time preserves Left, Width and
+    LONG, declaration and run-time read/write. Values must fit the signed
+    signed LONG range. Assigning at run time preserves Left, Width and
     Height.
 
 Host behavior
@@ -5325,8 +5343,8 @@ Description
     to the window manager. The value read after creation excludes those non-client areas.
 
 Properties
-    INTEGER, declaration and run-time read/write. The requested value must be
-    1..32767. Assigning Width preserves Left, Top and Height.
+    LONG, declaration and run-time read/write. The requested value must be
+    positive LONG range. Assigning Width preserves Left, Top and Height.
 
 Host behavior
     The applied geometry may differ from the requested geometry. Reading
@@ -5377,8 +5395,8 @@ Description
     title bar, menu and frame are excluded from the value read by the program.
 
 Properties
-    INTEGER, declaration and run-time read/write. The requested value must be
-    1..32767. Assigning Height preserves Left, Top and Width.
+    LONG, declaration and run-time read/write. The requested value must be
+    positive LONG range. Assigning Height preserves Left, Top and Width.
 
 Host behavior
     The applied geometry may differ from the requested geometry. Reading
@@ -5427,7 +5445,7 @@ Description
     menu and border are excluded.
 
 Properties
-    ClientWidth (RO) is a read-only INTEGER expression operand. Direct
+    ClientWidth (RO) is a read-only LONG expression operand. Direct
     assignment is rejected. Width is the corresponding writable geometry
     property and reports the same current client dimension after creation.
 
@@ -5463,7 +5481,7 @@ Description
     bar, menu and border are excluded.
 
 Properties
-    ClientHeight (RO) is a read-only INTEGER expression operand. Direct
+    ClientHeight (RO) is a read-only LONG expression operand. Direct
     assignment is rejected. Height is the corresponding writable geometry
     property and reports the same current client dimension after creation.
 
@@ -5956,7 +5974,7 @@ PROPERTY: Form.FontSize / Control.FontSize
 ------------------------------------------
 
 Syntax
-    FontSize = 0..32767
+    FontSize = nonnegative whole number
     Object.FontSize = integerExpression
     size% = Object.FontSize
 
@@ -6068,12 +6086,12 @@ PROPERTY: Control.TabOrder
 --------------------------
 
 Syntax
-    TabOrder = 0..255
+    TabOrder = nonnegative whole number
     ControlName.TabOrder = integerExpression
     index% = ControlName.TabOrder
 
 Description
-    INTEGER, declaration and run-time read/write, for controls eligible for
+    LONG, declaration and run-time read/write, for controls eligible for
     TabStop. Default order is declaration order (saturating at 255); duplicate
     values are resolved by declaration order. Traversal visits enabled visible
     eligible controls by ascending TabOrder within the active form/page; hidden
@@ -6181,7 +6199,7 @@ Applies to
     SCROLLBAR only.
 
 Description
-    INTEGER, declaration and run-time read/write, range 1..255, default 1.
+    LONG, declaration and run-time read/write, range 1..255, default 1.
     Arrow steps use this increment and clamp to 0..Maximum. Invalid values
     raise error 5; assigning the increment does not change Value.
 
@@ -6217,7 +6235,7 @@ Applies to
     PICTUREBOX only.
 
 Description
-    Run-time read-only INTEGER intrinsic image width and height in pixels;
+    Run-time read-only LONG intrinsic image width and height in pixels;
     both return zero when no Picture is loaded. These are independent of the
     control rectangle, PictureMode and drawing canvas.
 
@@ -6392,7 +6410,7 @@ Syntax
     Icons = "resourceID|resourceID|..."
 
 Description
-    Supplies one to eight NBR bitmap-glyph resource IDs for fixed BUTTONSTRIP
+    Supplies one or more NBR bitmap-glyph resource IDs for fixed BUTTONSTRIP
     cells. Entries are separated by `|`. Every clickable cell requires a nonzero
     ID. A zero ID is reserved for a cell listed in Separators.
 
@@ -6605,7 +6623,7 @@ Applies to
     TEXTBOX and ENHTEXT.
 
 Syntax
-    MaxLength = 1..32767
+    MaxLength = positive whole number
 
 Description
     Limits the number of editable characters accepted by the TEXTBOX. The
@@ -6613,8 +6631,8 @@ Description
     MaxLength specifies an editing limit, not an allocation strategy.
 
 Properties
-    INTEGER, declaration-only. MaxLength is not readable or writable after
-    the native TEXTBOX has been created.
+    LONG, declaration and runtime read/write. Reducing MaxLength does not truncate
+    existing text; further edits must respect the new limit.
 
 Example
 ' Illustrative fragment: Control Properties Maxlength
@@ -6752,7 +6770,7 @@ Applies to
     ENHTEXT only.
 
 Syntax
-    TabWidth = 1..15
+    TabWidth = positive whole number
 
 Description
     Sets the editor tab spacing. Pressing TAB inserts spaces to the next
@@ -6780,7 +6798,7 @@ Description
     native selection. Values are clamped to the current text length.
 
 Properties
-    INTEGER, run-time read/write.
+    LONG, run-time read/write.
 
 PROPERTY: Control.SelLength
 ---------------------------
@@ -6797,7 +6815,7 @@ Description
     the text remaining after SelStart.
 
 Properties
-    INTEGER, run-time read/write.
+    LONG, run-time read/write.
 
 PROPERTY: Control.SelText$
 --------------------------
@@ -6847,7 +6865,7 @@ Description
     Returns the number of native EDIT lines. A single-line TEXTBOX returns one.
 
 Properties
-    INTEGER, run-time read-only (RO).
+    LONG, run-time read-only (RO).
 
 PROPERTY: Control.CurrentLine
 -----------------------------
@@ -6862,7 +6880,7 @@ Description
     Returns the one-based line containing SelStart.
 
 Properties
-    INTEGER, run-time read-only (RO).
+    LONG, run-time read-only (RO).
 
 PROPERTY: Control.CurrentColumn
 -------------------------------
@@ -6877,7 +6895,7 @@ Description
     Returns the one-based column containing SelStart.
 
 Properties
-    INTEGER, run-time read-only (RO).
+    LONG, run-time read-only (RO).
 
 PROPERTY: Control.Left
 ----------------------
@@ -6895,7 +6913,7 @@ Description
     form or native FRAME or PANEL container.
 
 Properties
-    INTEGER, declaration and run-time read/write for visual controls. 
+    LONG, declaration and run-time read/write for visual controls. 
 
 Example
 ' Illustrative fragment: Control Properties Left
@@ -6927,7 +6945,7 @@ Description
     or native FRAME or PANEL container.
 
 Properties
-    INTEGER, declaration and run-time read/write for visual controls. The value
+    LONG, declaration and run-time read/write for visual controls. The value
     uses the same source coordinate origin at declaration and run time. The
     stored value survives recreation. See the shared geometry contract.
 
@@ -6960,8 +6978,8 @@ Description
     Sets the control's initial width in pixels.
 
 Properties
-    INTEGER, declaration and run-time read/write for visual controls, range
-    1..32767. The stored width is used again if the control or containing form
+    LONG, declaration and run-time read/write for visual controls, range
+    positive LONG range. The stored width is used again if the control or containing form
     is unloaded and recreated.
 
 Example
@@ -6993,8 +7011,8 @@ Description
     Sets the control's initial height in pixels.
 
 Properties
-    INTEGER, declaration and run-time read/write for visual controls, range
-    1..32767. The stored height is used again if the control or containing form
+    LONG, declaration and run-time read/write for visual controls, range
+    positive LONG range. The stored height is used again if the control or containing form
     is unloaded and recreated.
 
 Example
@@ -7194,7 +7212,7 @@ Applies to
     SCROLLBAR only.
 
 Syntax
-    Maximum = 0..32767
+    Maximum = nonnegative whole number
     ScrollBarName.Maximum = integerExpression
     IntegerVariable = ScrollBarName.Maximum
 
@@ -7202,8 +7220,8 @@ Description
     Sets the upper end of the SCROLLBAR value range.
 
 Properties
-    INTEGER, declaration and run-time read/write. Assignment accepts a
-    compatible INTEGER expression. Reading Maximum returns the current native
+    LONG, declaration and run-time read/write. Assignment accepts a
+    compatible LONG expression. Reading Maximum returns the current native
     SCROLLBAR upper range.
 
 Example
@@ -7235,14 +7253,14 @@ Applies to
     SCROLLBAR only.
 
 Syntax
-    LargeChange = 1..255
+    LargeChange = positive whole number
 
 Description
     Sets the page-sized increment used by the native SCROLLBAR.
 
 Properties
-    INTEGER, declaration-only. LargeChange is not readable or writable at run
-    time.
+    LONG, declaration and runtime read/write. Changing the increment does not
+    change the current scrollbar value.
 
 Example
 ' Illustrative fragment: Control Properties Largechange
@@ -7297,14 +7315,14 @@ Applies to
     RADIO only.
 
 Syntax
-    Group = 0..255
+    Group = nonnegative whole number
 
 Description
     Assigns a RADIO to a numbered mutual-exclusion group. Selecting one RADIO
     clears other RADIO controls in the same group.
 
 Properties
-    INTEGER, declaration-only. Group is not readable or writable at run time.
+    LONG, declaration-only. Group is not readable or writable at run time.
 
 Example
 ' Illustrative fragment: Control Properties Group
@@ -7328,17 +7346,17 @@ Applies to
     TIMER only.
 
 Syntax
-    Interval = 55..32767
-    TimerName.Interval = integerExpression
-    IntegerVariable = TimerName.Interval
+    Interval = positive whole number
+    TimerName.Interval = wholeNumberExpression
+    LongVariable = TimerName.Interval
 
 Description
     Sets the repeating TIMER interval in milliseconds.
 
 Properties
-    INTEGER, declaration and run-time read/write. Declaration-time Interval is a
-    literal 55..32767. At run time any compatible INTEGER expression is accepted;
-    its evaluated value must remain 55..32767. Reading Interval returns the current timer interval.
+    LONG, declaration and run-time read/write. Declaration-time Interval is a
+    positive constant. At run time any compatible INTEGER or LONG expression is accepted;
+    its evaluated value must be positive. Reading Interval returns the current timer interval.
 
 Example
 ' Illustrative fragment: Control Properties Interval
@@ -8326,10 +8344,10 @@ Description
     rectangle change rather than four sequential changes.
 
 Arguments
-    left and top are signed 16-bit INTEGER expressions.
-    width and height are INTEGER expressions and must evaluate to at least 1.
+    left and top are signed INTEGER or LONG expressions.
+    width and height are INTEGER or LONG expressions and must evaluate to at least 1.
 
-    All four arguments accept compatible INTEGER expressions and are evaluated
+    All four arguments accept compatible INTEGER or LONG expressions and are evaluated
     when Move() executes. The resulting rectangle is applied as one native
     operation; use individual geometry properties when only one value changes.
 
@@ -8662,7 +8680,7 @@ Description
     timing used by PLAY.
 
 Runtime behavior
-    Frequencies 19 through 32767 Hz and durations 1 through 32767 ticks are sounded.
+    Positive frequencies in Hz and positive durations in ticks are accepted; unsupported hardware operations raise error 445.
     A dynamic value outside those ranges is a no-op rather than a runtime error.
     SOUND is synchronous and yields cooperatively while the tone is active.
 
@@ -8716,9 +8734,8 @@ Syntax
     REDIM PRESERVE dynamicArray(upperBound)
 
 Description
-    Allocates or resizes a file-scope dynamic array declared with empty parentheses.
-    upperBound is an INTEGER expression evaluated at run time and must be 0 through
-    32766. Memory availability may further limit the allocation. REDIM without
+    Allocates or resizes a dynamic array declared with empty parentheses.
+    upperBound is a nonnegative INTEGER or LONG expression evaluated at run time. Memory availability may further limit the allocation. REDIM without
     PRESERVE discards the previous contents and initializes new INTEGER/LONG/SINGLE
     elements to zero and STRING elements to empty. REDIM PRESERVE retains the
     common low-index range when growing or shrinking and initializes only new
@@ -8765,7 +8782,7 @@ Inputs
     dynamicArray must be a declared dynamic array.
 
 Output
-    UBOUND(dynamicArray) and LBOUND(dynamicArray) return -1 after ERASE. A later indexed
+    UBOUND(array) and LBOUND(array) return -1 after ERASE. A later indexed
     access while the array remains unallocated raises runtime error 9.
 
 Example
@@ -8789,7 +8806,7 @@ Syntax
     IF condition THEN ... [ELSEIF ...] [ELSE ...] END IF
 
 Description
-    Selects one branch. Conditions are INTEGER expressions; zero is false and nonzero is true.
+    Selects one branch. Conditions are INTEGER or LONG expressions; zero is false and nonzero is true.
 
 Example
 ' Illustrative fragment: Statements And Control Flow If Elseif Else
@@ -8807,11 +8824,15 @@ STATEMENT: FOR / NEXT
 ---------------------
 
 Syntax
-    FOR integer = start TO finish [STEP integerExpression] ... NEXT [integer]
+    FOR counter = start TO finish [STEP stepExpression] ... NEXT [counter]
 
 Description
-    Repeats a block. STEP accepts a compatible INTEGER expression and is
-    evaluated once when the FOR loop is entered. A literal STEP 0 is rejected at
+    Repeats a block using a writable INTEGER or LONG counter. Start, finish and
+    STEP accept INTEGER or LONG expressions evaluated once on entry and
+    converted to the counter type with overflow checking. STEP defaults to 1.
+    Positive steps test counter <= finish; negative steps test counter >= finish.
+    NEXT advances the counter; if the next mathematical value exceeds the
+    counter type range and passes the bound, terminate without overflow. A literal STEP 0 is rejected at
     compile time. A runtime STEP expression that evaluates to zero performs zero
     iterations.
 
@@ -8912,7 +8933,7 @@ Syntax
     SELECT CASE expression ... CASE value[,value] | low TO high | ELSE ... END SELECT
 
 Description
-    Selects a branch by integer value or inclusive range.
+    Selects a branch by INTEGER or LONG value or inclusive range.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Select Case
@@ -9278,7 +9299,7 @@ Description
 Inputs
     text is a STRING expression. buttons is one of OKONLY, OKCANCEL,
     YESNOCANCEL, YESNO or RETRYCANCEL and defaults to OKONLY. title, when
-    present, is a quoted STRING literal. Arguments are evaluated from left to
+    present, is a STRING expression. Arguments are evaluated from left to
     right.
 
 Output
@@ -9365,12 +9386,12 @@ STATEMENT: OPEN
 ---------------
 
 Syntax
-    OPEN filename FOR INPUT|OUTPUT|APPEND|BINARY AS #1..#8
-    OPEN "COM1[:baud,consistency,data,stop]" FOR BINARY AS #1..#8
-    OPEN "LPT1" FOR OUTPUT AS #1..#8
+    OPEN filename FOR INPUT|OUTPUT|APPEND|BINARY AS #channelExpression
+    OPEN "COM1[:baud,consistency,data,stop]" FOR BINARY AS #channelExpression
+    OPEN "LPT1" FOR OUTPUT AS #channelExpression
 
 Description
-    Legal file-channel numbers are 1..8. An implementation may document a
+    Legal file-channel numbers are positive INTEGER or LONG values. An implementation may document a
     smaller simultaneously open capacity as a subset; resource exhaustion must
     be reported and must not alias an existing channel. Ordinary filenames
     retain the file semantics described below and relative filenames resolve
@@ -9432,7 +9453,7 @@ Description
     device channel; no additional language-level buffering or spooler is introduced.
 
 Inputs
-    fileNumber selects an open channel from #1 through #8. value may be an
+    fileNumber selects an open channel using a positive INTEGER or LONG expression. value may be an
     INTEGER, LONG, SINGLE or STRING expression. The optional
     trailing semicolon changes only line termination; it does not insert spaces
     or separators automatically.
@@ -9569,21 +9590,21 @@ FUNCTION: UBOUND / LBOUND
 -------------------------
 
 Syntax
-    upper = UBOUND(dynamicArray)
-    lower = LBOUND(dynamicArray)
+    upper = UBOUND(array)
+    lower = LBOUND(array)
 
 Description
-    Reports the current bounds of a dynamic array. An unallocated or ERASEd dynamic
+    Reports the current bounds of a fixed or dynamic array. An unallocated or ERASEd dynamic
     array returns -1 from both functions. An allocated array always has LBOUND zero and
-    UBOUND equal to the most recent REDIM upper bound. The functions accept a BYREF
-    dynamic-array parameter and observe the caller's live descriptor.
+    UBOUND equal to its declared or most recent REDIM upper bound. The functions
+    accept BYREF fixed or dynamic array parameters and observe the caller's bounds.
 
 Inputs
-    dynamicArray must be the name of a dynamic array; indexed expressions and fixed
-    arrays are rejected.
+    array must name a fixed or dynamic array or BYREF array parameter;
+    indexed expressions are rejected.
 
 Output
-    Returns an INTEGER bound. These functions do not allocate or modify the array.
+    Returns a LONG bound. These functions do not allocate or modify the array.
 
 Example
 ' Illustrative fragment: Functions Ubound Lbound
@@ -9610,7 +9631,7 @@ Description
 Inputs
     text is a STRING expression. buttons is one of OKONLY, OKCANCEL,
     YESNOCANCEL, YESNO or RETRYCANCEL and defaults to OKONLY. title, when
-    present, is a quoted STRING literal. Arguments are evaluated from left to right.
+    present, is a STRING expression. Arguments are evaluated from left to right.
 
 Output
     Statement form discards the button value. Expression form produces an INTEGER
@@ -10569,7 +10590,7 @@ Syntax
     number = Fix(value)
 
 Description
-    INT returns an INTEGER unchanged; for SINGLE it returns floor. FIX returns
+    INT returns an INTEGER or LONG unchanged; for SINGLE it returns floor. FIX returns
     the integral part truncated toward zero.
 
 Example
@@ -10591,11 +10612,11 @@ Syntax
     single = Min(first, second)
 
 Description
-    Returns the smaller of two INTEGER values, or the smaller SINGLE when either
-    argument is SINGLE. INTEGER arguments are converted to SINGLE in the SINGLE form.
+    Returns the smaller of two numeric values, promoting INTEGER to LONG and
+    INTEGER or LONG to SINGLE when either operand has the wider type.
 
 Output
-    The INTEGER form produces integer; the SINGLE form produces single. Store it
+    The result has the promoted numeric type. Store it
     in a compatible variable, use it in an expression, or display it. It does
     not modify a form unless the example explicitly assigns the result to one.
 
@@ -10617,11 +10638,11 @@ Syntax
     single = Max(first, second)
 
 Description
-    Returns the larger of two INTEGER values, or the larger SINGLE when either
-    argument is SINGLE. INTEGER arguments are converted to SINGLE in the SINGLE form.
+    Returns the larger of two numeric values, promoting INTEGER to LONG and
+    INTEGER or LONG to SINGLE when either operand has the wider type.
 
 Output
-    The INTEGER form produces integer; the SINGLE form produces single. Store it
+    The result has the promoted numeric type. Store it
     in a compatible variable, use it in an expression, or display it. It does
     not modify a form unless the example explicitly assigns the result to one.
 
@@ -10919,8 +10940,8 @@ Description
     an empty STRING. INPUT$ is invalid on an LPT output channel.
 
 Inputs
-    count is an INTEGER expression and is clipped to the destination STRING
-    capacity. fileNumber is a literal channel #1 through #8.
+    count is an INTEGER or LONG expression and is clipped to the destination STRING
+    capacity. fileNumber is a positive INTEGER or LONG channel expression.
 
 Output
     Returns the bytes actually read, which may be fewer than count.
@@ -11200,7 +11221,7 @@ PROPERTY: System.FontCount
 --------------------------
 
 Optional language facility
-    Run-time read-only INTEGER count of native font families available for
+    Run-time read-only LONG count of native font families available for
     application text. Zero means no enumerable families. Enumeration does not
     imply that all sizes or attributes are supported. Targets lacking the
     optional facility may diagnose it or raise error 445.
@@ -11209,10 +11230,10 @@ FUNCTION: System.FontName$
 --------------------------
 
 Syntax
-    name$ = System.FontName$(index%)
+    name$ = System.FontName$(index)
 
 Description
-    Optional font enumeration, zero-based INTEGER index from 0 through
+    Optional font enumeration, zero-based INTEGER or LONG index from 0 through
     System.FontCount - 1. Returns the native family name as STRING. Invalid
     indices raise error 5. Enumeration order is host-defined and stable while
     the installed family set is unchanged. No font files are loaded by this call.
@@ -11319,7 +11340,7 @@ Syntax
     value = FreeMem
 
 Description
-    Returns an INTEGER estimate of available memory in KiB, within the INTEGER range.
+    Returns a LONG estimate of available memory in KiB.
 
 Example
 ' Illustrative fragment: System Values Freemem
@@ -11610,7 +11631,8 @@ Description
     decimal digits. Decimal literals may contain a decimal point, E exponent and
     optional ! suffix. Arithmetic supports +, -, *, / and unary minus.
     Comparisons produce the normal INTEGER Boolean values 0 or 1. INTEGER and
-    LONG operands may be converted explicitly with CSNG.
+    LONG operands promote to SINGLE in mixed numeric expressions; CSNG also
+    provides explicit conversion.
 
     Assignment from SINGLE to INTEGER or LONG truncates toward zero. Division by
     zero raises runtime error 11 and participates in ON ERROR/RESUME handling.
@@ -11620,7 +11642,7 @@ Description
     dynamic SINGLE arrays and scalar text/binary file I/O are supported.
 
 Inputs
-    Operands are SINGLE values or supported CSNG conversions. Literal precision is
+    Operands are SINGLE values or numeric values promoted to SINGLE. Literal precision is
     rounded to approximately seven significant decimal digits.
 
 Output
@@ -12418,11 +12440,13 @@ STRING COMPARISONS
 Syntax
     stringExpression = stringExpression
     stringExpression <> stringExpression
+    stringExpression < | <= | > | >= stringExpression
 
 Description
     Compares STRING expressions by exact length and byte content. Equality and
     inequality return INTEGER Boolean values 0 or 1. Comparison is case-sensitive.
-    Ordering operators <, <=, > and >= are not part of the STRING contract.
+    Ordering operators <, <=, > and >= compare unsigned code units lexicographically;
+    a proper prefix sorts before the longer string. Results are INTEGER Boolean.
 
 Example
 ' Illustrative fragment: Expressions String Comparisons
@@ -12470,7 +12494,7 @@ Runtime behavior
     item zero. Labelled RESTORE is outside the current portable contract.
 
 Syntax restriction
-    Embedded quotes in DATA STRING literals are not part of the grammar.
+    DATA STRING literals use the ordinary doubled-quote grammar.
 
 Example
 ' Illustrative fragment: Program Structure Data Read Restore
