@@ -15,14 +15,14 @@ E13	entry	998	DIRECTIVE: SUB ... END SUB	PASS	PASS	File-scope procedures, struct
 E14	entry	1023	DIRECTIVE: FUNCTION ... END FUNCTION	PASS	PASS	Typed return, suffix aliases, result assignment, expression calls and left-to-right argument evaluation defined.
 E15	entry	1166	STATEMENT: LOCAL	PASS	PASS	Local scalar and array declarations, declaration ordering, independent invocation state and release on exit defined.
 E16	entry	1216	DIRECTIVE: DATA	PASS	PASS	DATA is nonexecuting file-scope literal stream; READ and RESTORE consume or rewind it.
-E17	entry	1235	DIRECTIVE: COMPORT ... END COMPORT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E18	entry	1325	DIRECTIVE: NETWORK ... END NETWORK	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E19	entry	1794	PROPERTY: Form.Style = WINDOW	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E20	entry	1867	PROPERTY: Form.Style = DIALOG	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E21	entry	1960	PROPERTY: Form.Style = POPUP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E22	entry	2051	PROPERTY: Form.Style = CHILD	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E23	entry	2138	PROPERTY: Form.Style = MDIPARENT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E24	entry	2213	PROPERTY: Form.Style = MDICHILD	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E17	entry	1235	DIRECTIVE: COMPORT ... END COMPORT	PASS	PASS	Serial configuration, closed-state validation, nonblocking receive, LONG count and buffer, partial-send failure and event naming defined.
+E18	entry	1325	DIRECTIVE: NETWORK ... END NETWORK	PASS	FAIL	Sessions and Timeout property types contradict generalized count/duration rules; INTEGER session handles also impose a representational ceiling requiring explicit reconciliation.
+E19	entry	1794	PROPERTY: Form.Style = WINDOW	PASS	PASS	Independent top-level form; startup eligibility, ownership prohibition, modal blocking and cancellable close defined.
+E20	entry	1867	PROPERTY: Form.Style = DIALOG	PASS	PASS	Earlier owner required; nonblocking Show disables owner, ShowModal blocks, hide/close restores owner.
+E21	entry	1960	PROPERTY: Form.Style = POPUP	PASS	PASS	Owned modeless Show distinguished from modal ShowModal; auxiliary close retains object.
+E22	entry	2051	PROPERTY: Form.Style = CHILD	PASS	PASS	Owner-relative embedded geometry, fixed state flags, no startup eligibility or top-level state methods.
+E23	entry	2138	PROPERTY: Form.Style = MDIPARENT	PASS	PASS	Unique first/startup MDI parent; owner prohibition, allowed control families and arrangement methods defined.
+E24	entry	2213	PROPERTY: Form.Style = MDICHILD	PASS	PASS	Startup MDI parent ownership, relative geometry, explicit FALSE flags and retained child close semantics defined.
 E25	entry	2334	CONTROL: LABEL	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E26	entry	2389	CONTROL: BUTTON	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E27	entry	2454	CONTROL: CONSOLE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
