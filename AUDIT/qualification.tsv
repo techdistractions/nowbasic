@@ -538,80 +538,80 @@ X200	example	10322	Functions Makelong	PASS	PASS	MakeLong22136,4660=305419896 hex
 X201	example	10343	Functions RGB	PASS	PASS	LONG suffix and RGB10,20,30 yields1971210.
 X202	example	10358	Functions Tokencount	PASS	FAIL	INTEGER receiving variable conflicts with generalized LONG TokenCount.
 X203	example	10377	Functions Token	PASS	PASS	Default comma delimiter and index2 yield B.
-X204	example	10394	Functions Join	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X205	example	10411	Functions Replace	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X206	example	10428	Functions Ltrim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X207	example	10445	Functions Rtrim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X208	example	10462	Functions Trim	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X209	example	10479	Functions Ucase	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X210	example	10496	Functions Lcase	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X211	example	10513	Functions Left	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X212	example	10530	Functions Right	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X213	example	10547	Functions Mid	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X214	example	10564	Functions Instr	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X215	example	10583	Functions Space	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X216	example	10600	Functions String	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X217	example	10618	Functions Abs	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X218	example	10645	Functions Sqr	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X219	example	10664	Functions Sgn	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X220	example	10687	Functions Int	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X221	example	10713	Functions Min	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X222	example	10738	Functions Max	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X223	example	10760	Functions Rnd	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X224	example	10792	Functions Key	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X225	example	10827	Functions Dir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X226	example	10856	Functions FileExists	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X227	example	10878	Functions Filecopy	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X228	example	10897	Functions Filekill	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X229	example	10916	Functions Filerename	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X230	example	10935	Functions Chdir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X231	example	10954	Functions Mkdir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X232	example	10981	Functions CurDir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X233	example	11005	Functions RmDir	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X234	example	11038	Functions Input Raw	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X235	example	11061	Functions Eof	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X236	example	11082	Functions Lof	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X237	example	11106	Functions Loc	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X238	example	11141	Functions Textbox Loadtext	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X239	example	11179	Functions Textbox Savetext	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X240	example	11254	System Values Windows Execution Mode	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X241	example	11297	System Values Host OS	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X242	example	11342	System Values Nowver	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X243	example	11362	System Values Winver	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X244	example	11380	System Values Screenwidth	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X245	example	11398	System Values Screenheight	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X246	example	11416	System Values Screendepth	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X247	example	11434	System Values Freemem	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X248	example	11452	System Values Mousex	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X249	example	11470	System Values Mousey	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X250	example	11488	System Values Mousebuttons	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X251	example	11506	System Values Lastkey	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X252	example	11524	System Values Lastchar	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X253	example	11580	System Values Err	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X254	example	11646	Expressions Integer Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X255	example	11687	Expressions Long Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X256	example	11706	Mixed Numeric Promotion	PASS	PASS	Uses LONG variable operand; 200 * 200 raises error 6
-X257	example	11754	Expressions Single Expressions	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X258	example	11818	Expressions General Operands And String Concatenation	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X259	example	11904	Constants User Defined Const	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X260	example	11932	Constants Boolean And Dialog Results	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X261	example	11963	Constants Message Box Styles	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X262	example	11990	Constants Keyboard Constants	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X263	example	12014	Constants Mouse Button Constants	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X264	example	12041	Constants Mouse Pointer Names	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X265	example	12064	Constants Picture Modes	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X266	example	12095	Files And Paths Dos Paths	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X267	example	12140	APPID	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X268	example	12166	Clipboard Clear	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X269	example	12190	Clipboard SetText	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X270	example	12216	Clipboard GetText	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X271	example	12240	Clipboard HasText	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X272	example	12264	AppRunning	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X273	example	12292	AppActivate	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X274	example	12336	AppSend	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X275	example	12390	AppMessage	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X276	example	12517	Runtime-created controls	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X277	example	12540	Runtime Slot Index	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X278	example	12568	Expressions String Comparisons	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X279	example	12580	String Ordering	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
-X280	example	12623	Program Structure Data Read Restore	PASS	UNREVIEWED	Example boundary verified; semantic assessment pending
+X204	example	10394	Functions Join	PASS	PASS	A-B-C fits capacity.
+X205	example	10411	Functions Replace	PASS	PASS	1 TWO 1.
+X206	example	10428	Functions Ltrim	PASS	PASS	left.
+X207	example	10445	Functions Rtrim	PASS	PASS	right.
+X208	example	10462	Functions Trim	PASS	PASS	both.
+X209	example	10479	Functions Ucase	PASS	PASS	NOWBASIC.
+X210	example	10496	Functions Lcase	PASS	PASS	nowbasic.
+X211	example	10513	Functions Left	PASS	PASS	Now.
+X212	example	10530	Functions Right	PASS	PASS	Basic.
+X213	example	10547	Functions Mid	PASS	PASS	Bas.
+X214	example	10564	Functions Instr	PASS	FAIL	Position3 correct; receiver must be LONG under generalized index contract.
+X215	example	10583	Functions Space	PASS	PASS	Five spaces enclosed in brackets.
+X216	example	10600	Functions String	PASS	PASS	Eight asterisks.
+X217	example	10618	Functions Abs	PASS	PASS	SINGLE12.5.
+X218	example	10645	Functions Sqr	PASS	PASS	SINGLE1.5.
+X219	example	10664	Functions Sgn	PASS	PASS	INTEGER -1.
+X220	example	10687	Functions Int	PASS	PASS	INT yields -13 then FIX yields -12; final text -12.
+X221	example	10713	Functions Min	PASS	PASS	INTEGER3.
+X222	example	10738	Functions Max	PASS	PASS	INTEGER7.
+X223	example	10760	Functions Rnd	PASS	PASS	Explicit seed123; no fixed random value asserted.
+X224	example	10792	Functions Key	PASS	PASS	Shift and caps-lock queries sum0..2.
+X225	example	10827	Functions Dir	PASS	AMBIGUOUS	Continuation only when initial search empty; exhaustion behavior needs clarification.
+X226	example	10856	Functions FileExists	PASS	PASS	Creates file, existence true, then removes; writable directory required.
+X227	example	10878	Functions Filecopy	PASS	AMBIGUOUS	Source fixture and destination overwrite behavior unspecified.
+X228	example	10897	Functions Filekill	PASS	AMBIGUOUS	COPY.TXT existence prerequisite not stated.
+X229	example	10916	Functions Filerename	PASS	AMBIGUOUS	OLD.TXT fixture and NEW.TXT collision behavior unspecified.
+X230	example	10935	Functions Chdir	PASS	PASS	Changes to current directory; status formatted.
+X231	example	10954	Functions Mkdir	PASS	AMBIGUOUS	NEWDIR preexistence affects status.
+X232	example	10981	Functions CurDir	PASS	PASS	Current native path stored within capacity.
+X233	example	11005	Functions RmDir	PASS	AMBIGUOUS	Preexisting NEWDIR could be removed; require isolated empty fixture.
+X234	example	11038	Functions Input Raw	PASS	AMBIGUOUS	RAW.DAT fixture missing; requires at least three bytes for full result.
+X235	example	11061	Functions Eof	PASS	AMBIGUOUS	VALUES.TXT fixture missing; EOF depends on contents.
+X236	example	11082	Functions Lof	PASS	AMBIGUOUS	VALUES.TXT fixture missing; length host dependent.
+X237	example	11106	Functions Loc	PASS	AMBIGUOUS	VALUES.TXT fixture missing; initial position contract needs verification.
+X238	example	11141	Functions Textbox Loadtext	PASS	AMBIGUOUS	README.TXT fixture missing; page0 and MaxLength interaction need reconciliation.
+X239	example	11179	Functions Textbox Savetext	PASS	PASS	Writes Text to save; status depends on writable destination.
+X240	example	11254	System Values Windows Execution Mode	PASS	PASS	Explicit INTEGER mode, CPU and flags; no fixed host result.
+X241	example	11297	System Values Host OS	PASS	PASS	Host strings read into bounded receivers.
+X242	example	11342	System Values Nowver	PASS	PASS	LONG NOWVER.
+X243	example	11362	System Values Winver	PASS	PASS	INTEGER WINVER representation.
+X244	example	11380	System Values Screenwidth	PASS	PASS	LONG screen width.
+X245	example	11398	System Values Screenheight	PASS	PASS	LONG screen height.
+X246	example	11416	System Values Screendepth	PASS	AMBIGUOUS	INTEGER depth receiver depends on explicit depth type contract.
+X247	example	11434	System Values Freemem	PASS	PASS	LONG free memory.
+X248	example	11452	System Values Mousex	PASS	AMBIGUOUS	INTEGER mouse coordinate receiver requires reconciliation with general position rule.
+X249	example	11470	System Values Mousey	PASS	AMBIGUOUS	INTEGER mouse coordinate receiver requires reconciliation with general position rule.
+X250	example	11488	System Values Mousebuttons	PASS	PASS	INTEGER mouse mask.
+X251	example	11506	System Values Lastkey	PASS	PASS	INTEGER key code.
+X252	example	11524	System Values Lastchar	PASS	PASS	INTEGER character code.
+X253	example	11580	System Values Err	PASS	AMBIGUOUS	Unallocated array error; top-level EXIT SUB and handler scope need verification.
+X254	example	11646	Expressions Integer Expressions	PASS	PASS	Arithmetic precedence and Boolean result1.
+X255	example	11687	Expressions Long Expressions	PASS	PASS	Counter -100000, UnderLimit true; hexadecimal representation per signed format.
+X256	example	11706	Mixed Numeric Promotion	PASS	AMBIGUOUS	LONG40000 and SINGLE40000.5 correct; INTEGER multiplication overflow6; top-level handler scope needs verification.
+X257	example	11754	Expressions Single Expressions	PASS	PASS	Total7, sample1=3.5.
+X258	example	11818	Expressions General Operands And String Concatenation	PASS	AMBIGUOUS	Result72; initial C: path is host-specific and directory side effects unresolved.
+X259	example	11904	Constants User Defined Const	PASS	PASS	Doubled20; CONST 20 text, typed constants.
+X260	example	11932	Constants Boolean And Dialog Results	PASS	PASS	YESNO dialog result compared with YES.
+X261	example	11963	Constants Message Box Styles	PASS	PASS	RETRYCANCEL style argument.
+X262	example	11990	Constants Keyboard Constants	PASS	PASS	Three logical key queries summed.
+X263	example	12014	Constants Mouse Button Constants	PASS	PASS	Mouse mask AND left bit.
+X264	example	12041	Constants Mouse Pointer Names	PASS	PASS	CROSS pointer.
+X265	example	12064	Constants Picture Modes	PASS	PASS	TILE picture mode.
+X266	example	12095	Files And Paths Dos Paths	PASS	AMBIGUOUS	DOS-specific path example and missing source fixture.
+X267	example	12140	APPID	PASS	PASS	Case-insensitive APPID lookup; no fixed result asserted.
+X268	example	12166	Clipboard Clear	PASS	PASS	Clipboard clear and availability query; contention permitted.
+X269	example	12190	Clipboard SetText	PASS	PASS	Text round trip if clipboard available; failure permitted.
+X270	example	12216	Clipboard GetText	PASS	PASS	Text readback if clipboard available.
+X271	example	12240	Clipboard HasText	PASS	PASS	Text availability test; contention permitted.
+X272	example	12264	AppRunning	PASS	PASS	Case-insensitive running application lookup.
+X273	example	12292	AppActivate	PASS	PASS	Asynchronous self-activation request; acceptance not guaranteed.
+X274	example	12336	AppSend	PASS	PASS	Message10 and clipboard readback on asynchronous delivery.
+X275	example	12390	AppMessage	PASS	PASS	Message77 and LONG123456 on asynchronous delivery.
+X276	example	12517	Runtime-created controls	PASS	AMBIGUOUS	Runtime form/control template syntax, pre-load geometry and event ownership require cross-reference.
+X277	example	12540	Runtime Slot Index	PASS	AMBIGUOUS	Slot256 and LONG event index valid in principle; static-parent LOAD syntax needs verification.
+X278	example	12568	Expressions String Comparisons	PASS	PASS	Prefix NBR1 equals NBR1 and differs from NBT1; result true.
+X279	example	12580	String Ordering	PASS	PASS	Lexicographic prefix ordering A before AA.
+X280	example	12623	Program Structure Data Read Restore	PASS	PASS	READ record42,Ada; RESTORE then Again42.
