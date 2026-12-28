@@ -50,40 +50,40 @@ E48	entry	4336	CONTROL: CONTEXTMENU	PASS	AMBIGUOUS	Conditional menu and USESUBME
 E49	entry	4388	CONTROL: SUBMENU	PASS	PASS	Nested headings, enabled state, mnemonic escaping and sibling uniqueness defined.
 E50	entry	4416	CONTROL: MENUITEM	PASS	AMBIGUOUS	Enabled and Checked explicit; Caption runtime access referenced by CONTEXTMENU but omitted here.
 E51	entry	4448	CONTROL: SEPARATOR	PASS	PASS	Structural unnamed nonselectable separator, no properties/events; context menu usage supported by its own grammar.
-E52	entry	4480	EVENT: Form.Load	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E53	entry	4528	EVENT: Form.Resize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E54	entry	4574	EVENT: Form.Closing	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E55	entry	4631	EVENT: Form.KeyDown	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E56	entry	4701	EVENT: Form.KeyPress	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E57	entry	4755	EVENT: Form.KeyUp	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E58	entry	4801	EVENT: Click	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E59	entry	4847	EVENT: Hover	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E60	entry	4870	EVENT: Change	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E61	entry	4915	EVENT: Secondary form and interactive-control events	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E62	entry	5011	EVENT: Tick	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E63	entry	5148	PROPERTY: Form.BackColor / Form.ForeColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E64	entry	5171	PROPERTY: Form.Caption	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E65	entry	5205	PROPERTY: Form.Style	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E66	entry	5232	PROPERTY: Form.Owner	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E67	entry	5269	PROPERTY: Form.WindowState	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E68	entry	5281	PROPERTY: Form.Left	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E69	entry	5335	PROPERTY: Form.Top	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E70	entry	5386	PROPERTY: Form.Width	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E71	entry	5439	PROPERTY: Form.Height	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E72	entry	5491	PROPERTY: Form.ClientWidth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E73	entry	5527	PROPERTY: Form.ClientHeight	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E74	entry	5563	PROPERTY: Form.Enabled	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E75	entry	5599	PROPERTY: Form.Visible	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E76	entry	5647	PROPERTY: Form.Resizable	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E77	entry	5686	PROPERTY: Form.SystemMenu	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E78	entry	5726	PROPERTY: Form.MinButton	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E79	entry	5758	PROPERTY: Form.MaxButton	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E80	entry	5788	PROPERTY: Form.KeyControl	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E81	entry	5815	PROPERTY: Form.ScrollBars	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E82	entry	5840	PROPERTY: Form.MousePointer	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E83	entry	5877	PROPERTY: Form.Icon	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E84	entry	5907	PROPERTY: Form.Picture	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E85	entry	5937	PROPERTY: Form.PictureMode	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E52	entry	4480	EVENT: Form.Load	PASS	PASS	Creation after initial properties, zero arguments, retained auxiliary lifecycle and explicit shutdown distinction.
+E53	entry	4528	EVENT: Form.Resize	PASS	PASS	Zero arguments, current client dimensions, minimized suppression and recursive entry guard.
+E54	entry	4574	EVENT: Form.Closing	PASS	PASS	Writable INTEGER cancellation parameter, accepted close lifecycle, explicit shutdown bypass and queued reentry.
+E55	entry	4631	EVENT: Form.KeyDown	PASS	PASS	Logical key and modifier INTEGER parameters, owning form routing, postprocessing observational semantics.
+E56	entry	4701	EVENT: Form.KeyPress	PASS	PASS	Byte character domain, owning form routing, noncancellable postprocessing; duplicated word character is editorial.
+E57	entry	4755	EVENT: Form.KeyUp	PASS	PASS	Key release and modifier signature, observational timing, LastKey remains key-down.
+E58	entry	4801	EVENT: Click	PASS	PASS	Zero-argument ordinary Click and LONG strip ID with INTEGER mouse enumeration; container exclusion matches family entries.
+E59	entry	4847	EVENT: Hover	PASS	PASS	LONG logical button ID, edge-triggered hover and reset when leaving clickable cells.
+E60	entry	4870	EVENT: Change	PASS	FAIL	Change family list omits TREE, GRID and TABBEDPANEL; programmatic notification wording is nondeterministic and needs family-specific reconciliation.
+E61	entry	4915	EVENT: Secondary form and interactive-control events	PASS	FAIL	Ownership rule restricts focus to TEXTBOX and DoubleClick to LISTBOX despite COMBOBOX focus and TREE DoubleClick contracts.
+E62	entry	5011	EVENT: Tick	PASS	PASS	Enabled timer interval, zero arguments, mutable interval and delayed delivery during long handlers.
+E63	entry	5148	PROPERTY: Form.BackColor / Form.ForeColor	PASS	PASS	LONG colour tokens, default inheritance and client fill versus text/drawing roles.
+E64	entry	5171	PROPERTY: Form.Caption	PASS	AMBIGUOUS	Runtime assignment wording limits operands to literal or STRING variable; reconcile general STRING expression support.
+E65	entry	5205	PROPERTY: Form.Style	PASS	PASS	Six style tokens, default WINDOW, declaration-only and no standalone expression values.
+E66	entry	5232	PROPERTY: Form.Owner	PASS	PASS	Earlier owner requirement and permitted style matrix; immutable declaration-only ownership.
+E67	entry	5269	PROPERTY: Form.WindowState	PASS	PASS	Read-only INTEGER state enumeration, no setter and host/style restrictions.
+E68	entry	5281	PROPERTY: Form.Left	PASS	PASS	Signed LONG horizontal position, style-specific origin, actual applied geometry and Move event.
+E69	entry	5335	PROPERTY: Form.Top	PASS	PASS	Signed LONG vertical position, shared origin and preservation of other geometry.
+E70	entry	5386	PROPERTY: Form.Width	PASS	PASS	Positive LONG client width, host-adjusted actual value and Resize notification.
+E71	entry	5439	PROPERTY: Form.Height	PASS	PASS	Positive LONG client height, nonclient exclusion and Resize notification.
+E72	entry	5491	PROPERTY: Form.ClientWidth	PASS	PASS	Read-only LONG client width, corresponding writable Width and event timing.
+E73	entry	5527	PROPERTY: Form.ClientHeight	PASS	PASS	Read-only LONG client height, corresponding writable Height and event timing.
+E74	entry	5563	PROPERTY: Form.Enabled	PASS	PASS	INTEGER Boolean normalization, input enable independent of visibility, no dedicated event.
+E75	entry	5599	PROPERTY: Form.Visible	PASS	PASS	Startup/auxiliary defaults, lazy creation, retained hide and one-time Load.
+E76	entry	5647	PROPERTY: Form.Resizable	PASS	PASS	Declaration-only sizing frame, style-specific defaults and CHILD restriction.
+E77	entry	5686	PROPERTY: Form.SystemMenu	PASS	PASS	Declaration-only system menu, style defaults and dependency of minimize/maximize buttons.
+E78	entry	5726	PROPERTY: Form.MinButton	PASS	PASS	Style-specific chrome defaults, SystemMenu prerequisite and independent programmatic Minimize.
+E79	entry	5758	PROPERTY: Form.MaxButton	PASS	PASS	Style-specific chrome defaults, SystemMenu prerequisite and independent programmatic Maximize.
+E80	entry	5788	PROPERTY: Form.KeyControl	PASS	PASS	MDIPARENT-only key routing, default FALSE and no separate event.
+E81	entry	5815	PROPERTY: Form.ScrollBars	PASS	PASS	MDIPARENT-only client scrollbars, default FALSE and no separate event.
+E82	entry	5840	PROPERTY: Form.MousePointer	PASS	PASS	Explicit INTEGER cursor enumeration, setter-only, invalid literal/dynamic validation.
+E83	entry	5877	PROPERTY: Form.Icon	PASS	AMBIGUOUS	Icon resource syntax uses IntegerVariable and resourcepack-only wording; reconcile generalized resource IDs and LoadIcon source rules.
+E84	entry	5907	PROPERTY: Form.Picture	PASS	PASS	Declaration image source, application-supplied resources or BMP, runtime replacement and no readable image property.
+E85	entry	5937	PROPERTY: Form.PictureMode	PASS	PASS	Explicit INTEGER picture-mode enumeration and default, runtime read/write and repaint without event; example fixture to assess in Q3.
 E86	entry	5975	PROPERTY: Form.Font / Control.Font	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E87	entry	6013	PROPERTY: Form.FontName / Control.FontName	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E88	entry	6027	PROPERTY: Form.FontSize / Control.FontSize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
