@@ -104,86 +104,86 @@ E102	entry	6260	PROPERTY: Control.TopIndex	PASS	FAIL	INTEGER first-visible row c
 E103	entry	6272	PROPERTY: Control.ReadOnly / Control.Masked	PASS	PASS	Boolean user-edit restriction versus programmatic writes; masking preserves data/selection and multiline error445.
 E104	entry	6285	PROPERTY: Control.PictureWidth / Control.PictureHeight	PASS	PASS	Read-only LONG intrinsic image dimensions, zero absent image and independence from control geometry.
 E105	entry	6296	PROPERTY: Control.SelectedPath	PASS	PASS	Read-only STRING resolved native selection path, empty sentinel and no CURDIR mutation.
-E106	entry	6310	PROPERTY: Control.BackColor / Control.ForeColor	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E107	entry	6342	PROPERTY: Control.Border	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E108	entry	6382	PROPERTY: Control.Caption	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E109	entry	6421	PROPERTY: Control.Icon	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E110	entry	6457	PROPERTY: Control.Icons	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E111	entry	6493	PROPERTY: Control.Text	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E112	entry	6531	PROPERTY: Control.Items	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E113	entry	6560	PROPERTY: Control.Path	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E114	entry	6599	PROPERTY: Control.Pattern	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E115	entry	6637	PROPERTY: Control.Drive	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E116	entry	6673	PROPERTY: Control.MaxLength	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E117	entry	6705	PROPERTY: Control.Multiline	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E118	entry	6736	PROPERTY: Control.VScroll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E119	entry	6767	PROPERTY: Control.HScroll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E120	entry	6784	PROPERTY: Control.WordWrap	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E121	entry	6801	PROPERTY: Control.AcceptTab	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E122	entry	6820	PROPERTY: Control.TabWidth	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E123	entry	6840	PROPERTY: Control.SelStart	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E124	entry	6857	PROPERTY: Control.SelLength	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E125	entry	6874	PROPERTY: Control.SelText$	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E126	entry	6890	PROPERTY: Control.Modified	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E127	entry	6909	PROPERTY: Control.LineCount	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E128	entry	6924	PROPERTY: Control.CurrentLine	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E129	entry	6939	PROPERTY: Control.CurrentColumn	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E130	entry	6954	PROPERTY: Control.Left	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E131	entry	6986	PROPERTY: Control.Top	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E132	entry	7020	PROPERTY: Control.Width	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E133	entry	7053	PROPERTY: Control.Height	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E134	entry	7086	PROPERTY: Control.TabStop	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E135	entry	7128	PROPERTY: Control.Enabled	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E136	entry	7175	PROPERTY: Control.Visible	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E137	entry	7219	PROPERTY: Control.Value	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E138	entry	7263	PROPERTY: Control.Maximum	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E139	entry	7317	PROPERTY: Control.LargeChange	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E140	entry	7348	PROPERTY: Control.Orientation	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E141	entry	7379	PROPERTY: Control.Group	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E142	entry	7411	PROPERTY: Control.Interval	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E143	entry	7451	PROPERTY: Control.WindowList	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E144	entry	7482	PROPERTY: Control.BlitMode	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E145	entry	7534	PROPERTY: Control.Picture	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E146	entry	7569	PROPERTY: Control.PictureMode	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E147	entry	7610	PROPERTY: Control.FXFile	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E148	entry	7642	PROPERTY: Control.MusFile	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E149	entry	7656	PROPERTY: Control.FXVol / MusVol	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E150	entry	7674	METHOD: App.Close	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E151	entry	7702	METHOD: App.Exit	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E152	entry	7731	METHOD: Close	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E153	entry	7786	METHOD: LoadIcon	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E154	entry	7828	METHOD: LoadPicture	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E155	entry	7874	METHOD: SetFocus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E156	entry	7908	METHOD: Cut	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E157	entry	7920	METHOD: Copy	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E158	entry	7932	METHOD: Paste	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E159	entry	7944	METHOD: SelectAll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E160	entry	7956	METHOD: GotoLine	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E161	entry	7969	METHOD: ScrollToCaret	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E162	entry	8012	METHOD: Refresh	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E163	entry	8046	METHOD: Show	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E164	entry	8087	METHOD: ShowModal	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E165	entry	8146	METHOD: Activate	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E166	entry	8182	METHOD: Hide	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E167	entry	8222	METHOD: Minimize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E168	entry	8281	METHOD: Maximize	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E169	entry	8337	METHOD: Restore	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E170	entry	8389	METHOD: ZOrder	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E171	entry	8402	METHOD: Move	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E172	entry	8460	METHOD: Cascade	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E173	entry	8496	METHOD: Tile	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E174	entry	8532	METHOD: CloseActive	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E175	entry	8568	METHOD: CloseAll	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E176	entry	8604	METHOD: PlayMus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E177	entry	8614	METHOD: PauseMus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E178	entry	8624	METHOD: StopMus	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E179	entry	8635	METHOD: PlayFX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E180	entry	8661	METHOD: StopFX	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E181	entry	8694	STATEMENT: Assignment	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E182	entry	8721	STATEMENT: BEEP	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E183	entry	8739	STATEMENT: SOUND	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E184	entry	8766	STATEMENT: PLAY	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
-E185	entry	8797	STATEMENT: REDIM	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
+E106	entry	6310	PROPERTY: Control.BackColor / Control.ForeColor	PASS	PASS	LONG color tokens, inherited default and nonvisual/BUTTON exclusions consistent.
+E107	entry	6342	PROPERTY: Control.Border	PASS	PASS	PANEL-only Boolean border, default false and declaration-only access.
+E108	entry	6382	PROPERTY: Control.Caption	PASS	PASS	STRING caption expressions; MENUITEM mutable and SUBMENU immutable explicitly resolve earlier ambiguity.
+E109	entry	6421	PROPERTY: Control.Icon	PASS	AMBIGUOUS	Resource ID representation must match LoadIcon; missing button icon leaves text.
+E110	entry	6457	PROPERTY: Control.Icons	PASS	PASS	Fixed pipe-separated glyph IDs, nonzero clickable IDs and separator zero.
+E111	entry	6493	PROPERTY: Control.Text	PASS	FAIL	Text applicability omits ENHTEXT and TREE despite their family contracts.
+E112	entry	6531	PROPERTY: Control.Items	PASS	PASS	Declaration seed rows and runtime collection methods distinguished.
+E113	entry	6560	PROPERTY: Control.Path	PASS	AMBIGUOUS	DIRLIST CURDIR side effect remains unspecified across hosts.
+E114	entry	6599	PROPERTY: Control.Pattern	PASS	PASS	Native wildcard STRING, rebuild on assignment.
+E115	entry	6637	PROPERTY: Control.Drive	PASS	AMBIGUOUS	Unavailable drive assignment behavior not specified.
+E116	entry	6673	PROPERTY: Control.MaxLength	PASS	AMBIGUOUS	LONG mutable limit and failure preservation clear; ENHTEXT default needs reconciliation.
+E117	entry	6705	PROPERTY: Control.Multiline	PASS	FAIL	Runtime read/write directly contradicts cannot read or change after creation.
+E118	entry	6736	PROPERTY: Control.VScroll	PASS	FAIL	Runtime read/write directly contradicts runtime access prohibition.
+E119	entry	6767	PROPERTY: Control.HScroll	PASS	PASS	Multiline-only horizontal scrollbar, nonwrapping dependency, fixed ENHTEXT setting.
+E120	entry	6784	PROPERTY: Control.WordWrap	PASS	FAIL	Declaration-only conflicts with approved runtime mutability; HScroll dependency must remain enforced.
+E121	entry	6801	PROPERTY: Control.AcceptTab	PASS	FAIL	Declaration-only conflicts with approved runtime mutability.
+E122	entry	6820	PROPERTY: Control.TabWidth	PASS	FAIL	INTEGER declaration-only contradicts runtime read/write description and LONG spacing.
+E123	entry	6840	PROPERTY: Control.SelStart	PASS	FAIL	LONG selection position shown with INTEGER receiving variable; ENHTEXT applicability missing.
+E124	entry	6857	PROPERTY: Control.SelLength	PASS	FAIL	LONG selection length shown with INTEGER receiving variable; ENHTEXT applicability missing.
+E125	entry	6874	PROPERTY: Control.SelText$	PASS	AMBIGUOUS	Selection copy truncation explicit; ENHTEXT applicability requires reconciliation.
+E126	entry	6890	PROPERTY: Control.Modified	PASS	AMBIGUOUS	Dirty flag and successful load/save reset defined; ENHTEXT applicability missing.
+E127	entry	6909	PROPERTY: Control.LineCount	PASS	AMBIGUOUS	LONG line count clear; native EDIT line semantics and ENHTEXT applicability need clarification.
+E128	entry	6924	PROPERTY: Control.CurrentLine	PASS	AMBIGUOUS	One-based line containing SelStart; ENHTEXT and wrapped-line interpretation need clarification.
+E129	entry	6939	PROPERTY: Control.CurrentColumn	PASS	AMBIGUOUS	One-based column containing SelStart; ENHTEXT and wrapped-line interpretation need clarification.
+E130	entry	6954	PROPERTY: Control.Left	PASS	FAIL	LONG coordinate syntax shows INTEGER receiver; shared geometry contradiction.
+E131	entry	6986	PROPERTY: Control.Top	PASS	FAIL	LONG coordinate syntax shows INTEGER receiver; shared geometry contradiction.
+E132	entry	7020	PROPERTY: Control.Width	PASS	FAIL	LONG positive width syntax shows INTEGER receiver; shared geometry contradiction.
+E133	entry	7053	PROPERTY: Control.Height	PASS	FAIL	LONG positive height syntax shows INTEGER receiver; shared geometry contradiction.
+E134	entry	7086	PROPERTY: Control.TabStop	PASS	FAIL	PICTUREBOX fixed false TabStop conflicts with generic runtime writable contract.
+E135	entry	7128	PROPERTY: Control.Enabled	PASS	PASS	Boolean enabled semantics including timer, audio and menu distinctions.
+E136	entry	7175	PROPERTY: Control.Visible	PASS	PASS	Boolean visibility and descendant restoration; nonvisual exclusions.
+E137	entry	7219	PROPERTY: Control.Value	PASS	FAIL	INTEGER list/scroll positions contradict LONG contract; TREE omitted.
+E138	entry	7263	PROPERTY: Control.Maximum	PASS	PASS	LONG nonnegative scrollbar upper bound, runtime read/write.
+E139	entry	7317	PROPERTY: Control.LargeChange	PASS	PASS	LONG page increment, unchanged current value; family conflict tracked E35.
+E140	entry	7348	PROPERTY: Control.Orientation	PASS	PASS	Declaration-only orientation enumeration.
+E141	entry	7379	PROPERTY: Control.Group	PASS	PASS	LONG group and selected radio joining new group preserves mutual exclusion.
+E142	entry	7411	PROPERTY: Control.Interval	PASS	PASS	Positive LONG milliseconds and INTEGER/LONG runtime inputs.
+E143	entry	7451	PROPERTY: Control.WindowList	PASS	PASS	Unique MDIPARENT WindowList submenu, declaration-only Boolean.
+E144	entry	7482	PROPERTY: Control.BlitMode	PASS	AMBIGUOUS	BUTTON applicability not explained by PICTUREBOX-only syntax and destination behavior.
+E145	entry	7534	PROPERTY: Control.Picture	PASS	FAIL	PICTUREBOX-only applicability contradicts explicit BUTTON bitmap initializer.
+E146	entry	7569	PROPERTY: Control.PictureMode	PASS	PASS	Explicit INTEGER picture mode enumeration, runtime read/write.
+E147	entry	7610	PROPERTY: Control.FXFile	PASS	PASS	Required compile-time NFX dependency embedded, no runtime access.
+E148	entry	7642	PROPERTY: Control.MusFile	PASS	PASS	CTN sidecar opened on playback; declaration-only per ADLIB family.
+E149	entry	7656	PROPERTY: Control.FXVol / MusVol	PASS	PASS	Defined volume scalar domain 0..10, mute and authored level endpoints.
+E150	entry	7674	METHOD: App.Close	PASS	PASS	Explicit shutdown alias Exit(0), no Closing cancellation.
+E151	entry	7702	METHOD: App.Exit	PASS	PASS	INTEGER exit code evaluated before explicit shutdown.
+E152	entry	7731	METHOD: Close	PASS	PASS	Asynchronous close, cancellation, startup exit and auxiliary retention.
+E153	entry	7786	METHOD: LoadIcon	PASS	FAIL	BUTTON omitted despite documented Button.LoadIcon; INTEGER resource type needs reconciliation.
+E154	entry	7828	METHOD: LoadPicture	PASS	FAIL	Dangling former built-in clause; INTEGER resource type needs reconciliation.
+E155	entry	7874	METHOD: SetFocus	PASS	AMBIGUOUS	No-argument focus operation; eligible controls and failure behavior require cross-reference.
+E156	entry	7908	METHOD: Cut	PASS	AMBIGUOUS	TEXTBOX-only applicability excludes ENHTEXT; CF_TEXT is host-specific terminology.
+E157	entry	7920	METHOD: Copy	PASS	AMBIGUOUS	Selection clipboard copy clear; ENHTEXT applicability missing.
+E158	entry	7932	METHOD: Paste	PASS	AMBIGUOUS	Paste bounded by MaxLength; ENHTEXT and ReadOnly interaction need clarification.
+E159	entry	7944	METHOD: SelectAll	PASS	AMBIGUOUS	Select all clear; ENHTEXT applicability and host-specific EDIT terminology.
+E160	entry	7956	METHOD: GotoLine	PASS	AMBIGUOUS	One-based line and upper clamp clear; lower invalid input and ENHTEXT applicability unspecified.
+E161	entry	7969	METHOD: ScrollToCaret	PASS	AMBIGUOUS	Caret visibility clear; ENHTEXT applicability missing.
+E162	entry	8012	METHOD: Refresh	PASS	PASS	Filesystem list refresh, no arguments and host-dependent contents.
+E163	entry	8046	METHOD: Show	PASS	PASS	Lazy creation, once-only Load, DIALOG owner disable and MDI activation.
+E164	entry	8087	METHOD: ShowModal	PASS	PASS	Modal eligibility, blocking, cancellation, fallback owner and retained result state.
+E165	entry	8146	METHOD: Activate	PASS	PASS	Show/activate equivalence and MDI active child selection.
+E166	entry	8182	METHOD: Hide	PASS	PASS	Retained state and owner/MDI updates on hide.
+E167	entry	8222	METHOD: Minimize	PASS	PASS	Programmatic minimize independent of chrome; CHILD excluded.
+E168	entry	8281	METHOD: Maximize	PASS	PASS	Programmatic maximize independent of chrome; CHILD excluded.
+E169	entry	8337	METHOD: Restore	PASS	PASS	Restore normal state; CHILD excluded.
+E170	entry	8389	METHOD: ZOrder	PASS	PASS	Sibling stacking only, 0/1 domain and explicit errors.
+E171	entry	8402	METHOD: Move	PASS	PASS	INTEGER/LONG rectangle arguments, positive dimensions, coordinate origins and actual geometry.
+E172	entry	8460	METHOD: Cascade	PASS	PASS	MDI cascade, no arguments and host-dependent layout.
+E173	entry	8496	METHOD: Tile	PASS	PASS	MDI tile, no arguments and host-dependent layout.
+E174	entry	8532	METHOD: CloseActive	PASS	AMBIGUOUS	CloseActive should explicitly inherit Closing cancellation and asynchronous close semantics.
+E175	entry	8568	METHOD: CloseAll	PASS	AMBIGUOUS	CloseAll cancellation and iteration behavior not specified.
+E176	entry	8604	METHOD: PlayMus	PASS	PASS	Cooperative CTN playback and same-instance resume.
+E177	entry	8614	METHOD: PauseMus	PASS	PASS	Pause owned music without affecting effects.
+E178	entry	8624	METHOD: StopMus	PASS	PASS	Stop/reset owned music without affecting effects.
+E179	entry	8635	METHOD: PlayFX	PASS	AMBIGUOUS	16-effect bank domain may be format-defined; valid index and invalid index behavior need verification.
+E180	entry	8661	METHOD: StopFX	PASS	PASS	No-argument effect stop, separate music transport.
+E181	entry	8694	STATEMENT: Assignment	PASS	FAIL	Assignment expression description restricts indexed arrays to INTEGER despite LONG/SINGLE/STRING arrays.
+E182	entry	8721	STATEMENT: BEEP	PASS	AMBIGUOUS	PC-speaker-specific wording should describe portable tone behavior and unsupported operation.
+E183	entry	8739	STATEMENT: SOUND	PASS	PASS	Positive INTEGER/LONG frequency and ticks, nonpositive no-op, synchronous and error445.
+E184	entry	8766	STATEMENT: PLAY	PASS	AMBIGUOUS	Macro grammar defined; PC-speaker-specific output and unsupported operation need reconciliation.
+E185	entry	8797	STATEMENT: REDIM	PASS	PASS	Dynamic resize, preserve overlap, typed initialization, fixed BYREF error9 and allocation error10.
 E186	entry	8838	STATEMENT: ERASE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E187	entry	8871	STATEMENT: IF / ELSEIF / ELSE	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
 E188	entry	8892	STATEMENT: FOR / NEXT	PASS	UNREVIEWED	Index membership verified; semantic assessment pending
