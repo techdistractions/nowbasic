@@ -2685,7 +2685,9 @@ Properties
 
     TabHeight accepts positive whole number pixels; TabWidth accepts positive whole number pixels. A page set
     whose fixed items cannot fit the panel's Width/Height is invalid. No
-    font-driven autosizing occurs.
+    font-driven autosizing occurs. Runtime changes to panel or tab geometry
+    that would violate the fixed-item fit rule raise error 5 and preserve
+    the previous geometry and selected page.
 
     TabAlignment is declaration and runtime read/write and accepts LEFT, CENTER or RIGHT. It aligns
     each caption line horizontally inside the tab face; CENTER/RIGHT use the
@@ -3165,7 +3167,10 @@ Events
 Notes
     Logical node ids remain stable while visible rows are only a projection.
     Multiple TREE controls have independent state. One level or many levels of
-    logical hierarchy may be represented within the bounded TREE storage.
+    logical hierarchy may be represented subject to available storage. Count and
+    node IDs are LONG. Invalid node IDs raise error 9 without changing state.
+    Collapsing a node containing the selected descendant selects the collapsed
+    node and raises Change if the selection changes.
 
 Example
 ' Illustrative fragment: Controls TREE
@@ -3355,7 +3360,8 @@ CONTROL: DRIVELIST
 ------------------
 
 Purpose
-    Lists drive letters available to the process.
+    Lists target-native volume identifiers available to the process, including
+    drive letters on targets using them.
 
 Syntax
     DRIVELIST ControlName
@@ -3415,8 +3421,8 @@ CONTROL: DIRLIST
 ----------------
 
 Purpose
-    Lists directories under a path. Changing Path may also change the
-    process current directory; applications should not assume it is unchanged.
+    Lists directories under a path. Changing Path follows Control.Path,
+    including its current-directory and failure rules.
 
 Syntax
     DIRLIST ControlName
@@ -3636,7 +3642,8 @@ Events
         X, Y
             Signed pixel coordinates relative to the PICTUREBOX client area.
             During captured movement outside the control they may be negative
-            or greater than Width/Height.
+            or greater than Width/Height. Coordinates outside the INTEGER range are
+            saturated to the nearest representable INTEGER value.
 
         The four parameters are required and must be INTEGER values in the
         order shown. Existing global MOUSEX, MOUSEY and MOUSEBUTTONS values
@@ -3839,7 +3846,9 @@ Properties
 
     Changing Rows or Columns preserves overlapping cells, initializes new cells
     to empty strings and releases removed cells. Allocation failure preserves
-    the previous grid. Rows and columns are 1-based. Column headers follow A through Z, AA, AB and so on; row headers are
+    the previous grid. A selection outside the resized grid is clamped to the
+    nearest surviving cell. Invalid row or column arguments to cell methods
+    raise error 9 without changing state. Rows and columns are 1-based. Column headers follow A through Z, AA, AB and so on; row headers are
     decimal numbers from 1 through Rows. These headers are always displayed in GRID.
 
 Events
@@ -6591,8 +6600,9 @@ Syntax
 
 Description
     Selects or returns the current directory used by a DIRLIST or FILELIST.
-    Relative paths resolve from CURDIR. DIRLIST path changes may also update the
-    process current directory; programs should not assume CURDIR is unchanged.
+    Relative paths resolve from CURDIR. A successful DIRLIST Path assignment
+    also changes CURDIR to that directory; FILELIST Path assignment does not.
+    An unavailable directory raises error 5 and preserves Path and CURDIR.
 
 Properties
     STRING, declaration and run-time read/write. Assigning Path rebuilds the
@@ -6667,7 +6677,9 @@ Syntax
     StringVariable = DriveListName.Drive
 
 Description
-    Selects or returns the current drive represented by DRIVELIST.
+    Selects or returns the current target-native volume identifier represented
+    by DRIVELIST. Assigning an unavailable identifier raises error 5 and
+    preserves the previous selection.
 
 Properties
     STRING, declaration and run-time read/write. Assigning Drive updates the
@@ -7912,7 +7924,9 @@ Syntax
     ControlName.SetFocus()
 
 Description
-    Moves keyboard focus to a control.
+    Moves keyboard focus to a control supporting SetFocus. A hidden or disabled
+    control does not receive focus; the previous focus is retained. TabStop
+    does not prevent explicit focus.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -7950,7 +7964,7 @@ Syntax
 
 Description
     Copies the selected text to the text clipboard and removes it from the control.
-    On a read-only TEXTBOX, Cut does not modify the text.
+    On a read-only TEXTBOX, Cut leaves both text and clipboard unchanged.
 
 METHOD: Copy
 ------------
@@ -8612,7 +8626,9 @@ Syntax
 
 Description
     Requests closure of every MDI child, subject to each child's Form.Closing cancellation.
-    A request does not imply synchronous completion.
+    A request does not imply synchronous completion. Each child present when
+    the request is made is considered once; cancellation of one does not
+    cancel the other requests. Order is unspecified.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -9896,7 +9912,7 @@ Syntax
     text = Date$
 
 Description
-    Returns the current date as runtime text.
+    Returns the current local date as YYYY-MM-DD using decimal digits.
 
 Example
 ' Illustrative fragment: Functions Date
@@ -9913,7 +9929,7 @@ Syntax
     text = Time$
 
 Description
-    Returns the current time as runtime text.
+    Returns the current local time as HH:MM:SS using a 24-hour clock.
 
 Example
 ' Illustrative fragment: Functions Time
@@ -11538,7 +11554,7 @@ Syntax
     value = ScreenDepth
 
 Description
-    Reported display depth.
+    Returns the reported display depth as INTEGER bits per pixel.
 
 Example
 ' Illustrative fragment: System Values Screendepth
@@ -11574,7 +11590,8 @@ Syntax
     value = MouseX
 
 Description
-    Last recorded mouse X coordinate.
+    Returns the last recorded mouse X coordinate as INTEGER, relative to the
+    screen origin. Values outside INTEGER range are saturated.
 
 Example
 ' Illustrative fragment: System Values Mousex
@@ -11592,7 +11609,8 @@ Syntax
     value = MouseY
 
 Description
-    Last recorded mouse Y coordinate.
+    Returns the last recorded mouse Y coordinate as INTEGER, relative to the
+    screen origin. Values outside INTEGER range are saturated.
 
 Example
 ' Illustrative fragment: System Values Mousey
