@@ -13,3 +13,7 @@ Complete normative entries inspected, including intervening shared colour and ge
 ## Fourth tranche E106–E161
 
 Complete normative entries inspected. {"PASS":71,"REVIEW":90,"PENDING":175}. E137 resolves initial BUTTONSTRIP Value and TABBEDPANEL setter questions; E141 resolves RADIO group migration; E136 resolves child visibility restoration. Earlier REVIEW rows retained pending full reconciliation because other questions may remain. No master changes. Next E162 onward.
+
+## Q6A.5 E162–E336
+
+All remaining normative entries inspected. {"PASS":156,"REVIEW":180}. Shared sections also inspected; REVIEW requires reconciliation, not automatic changes. Master unchanged. Next Q6A.6: reconcile flagged entries and shared sections, correct confirmed defects and requalify affected contracts. No compiler-specific authority used.

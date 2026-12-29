@@ -160,178 +160,178 @@ E158	7983	METHOD: Paste	REVIEW	MaxLength truncation and read-only ENHTEXT behavi
 E159	7996	METHOD: SelectAll	PASS	SelectAll selects all current text.
 E160	8008	METHOD: GotoLine	PASS	GotoLine clamps both ends and follows LineCount.
 E161	8022	METHOD: ScrollToCaret	PASS	Caret visibility request explicit.
-E162	8067	METHOD: Refresh	PENDING	Independent review pending.
-E163	8101	METHOD: Show	PENDING	Independent review pending.
-E164	8142	METHOD: ShowModal	PENDING	Independent review pending.
-E165	8201	METHOD: Activate	PENDING	Independent review pending.
-E166	8237	METHOD: Hide	PENDING	Independent review pending.
-E167	8277	METHOD: Minimize	PENDING	Independent review pending.
-E168	8336	METHOD: Maximize	PENDING	Independent review pending.
-E169	8392	METHOD: Restore	PENDING	Independent review pending.
-E170	8444	METHOD: ZOrder	PENDING	Independent review pending.
-E171	8457	METHOD: Move	PENDING	Independent review pending.
-E172	8515	METHOD: Cascade	PENDING	Independent review pending.
-E173	8551	METHOD: Tile	PENDING	Independent review pending.
-E174	8587	METHOD: CloseActive	PENDING	Independent review pending.
-E175	8625	METHOD: CloseAll	PENDING	Independent review pending.
-E176	8664	METHOD: PlayMus	PENDING	Independent review pending.
-E177	8674	METHOD: PauseMus	PENDING	Independent review pending.
-E178	8684	METHOD: StopMus	PENDING	Independent review pending.
-E179	8695	METHOD: PlayFX	PENDING	Independent review pending.
-E180	8724	METHOD: StopFX	PENDING	Independent review pending.
-E181	8758	STATEMENT: Assignment	PENDING	Independent review pending.
-E182	8785	STATEMENT: BEEP	PENDING	Independent review pending.
-E183	8804	STATEMENT: SOUND	PENDING	Independent review pending.
-E184	8831	STATEMENT: PLAY	PENDING	Independent review pending.
-E185	8863	STATEMENT: REDIM	PENDING	Independent review pending.
-E186	8904	STATEMENT: ERASE	PENDING	Independent review pending.
-E187	8937	STATEMENT: IF / ELSEIF / ELSE	PENDING	Independent review pending.
-E188	8958	STATEMENT: FOR / NEXT	PENDING	Independent review pending.
-E189	9012	STATEMENT: DO / LOOP	PENDING	Independent review pending.
-E190	9038	STATEMENT: EXIT FOR	PENDING	Independent review pending.
-E191	9061	STATEMENT: EXIT DO	PENDING	Independent review pending.
-E192	9086	STATEMENT: SELECT CASE	PENDING	Independent review pending.
-E193	9112	STATEMENT: GOTO and labels	PENDING	Independent review pending.
-E194	9128	STATEMENT: ON ERROR GOTO	PENDING	Independent review pending.
-E195	9185	STATEMENT: ERROR	PENDING	Independent review pending.
-E196	9222	STATEMENT: RESUME	PENDING	Independent review pending.
-E197	9292	STATEMENT: EXIT SUB	PENDING	Independent review pending.
-E198	9310	STATEMENT: EXIT FUNCTION	PENDING	Independent review pending.
-E199	9337	STATEMENT: Procedure and function calls	PENDING	Independent review pending.
-E200	9376	STATEMENT: SPLIT statement	PENDING	Independent review pending.
-E201	9399	STATEMENT: RANDOMIZE	PENDING	Independent review pending.
-E202	9423	STATEMENT: Shell	PENDING	Independent review pending.
-E203	9436	STATEMENT: Shell Wait	PENDING	Independent review pending.
-E204	9465	STATEMENT: MSGBOX call statement	PENDING	Independent review pending.
-E205	9495	STATEMENT: END	PENDING	Independent review pending.
-E206	9511	STATEMENT: App.Close	PENDING	Independent review pending.
-E207	9529	STATEMENT: USESUBMENU	PENDING	Independent review pending.
-E208	9564	STATEMENT: OPEN	PENDING	Independent review pending.
-E209	9599	STATEMENT: CLOSE	PENDING	Independent review pending.
-E210	9615	STATEMENT: PRINT #	PENDING	Independent review pending.
-E211	9658	STATEMENT: INPUT #	PENDING	Independent review pending.
-E212	9688	STATEMENT: LINE INPUT #	PENDING	Independent review pending.
-E213	9710	STATEMENT: GET #	PENDING	Independent review pending.
-E214	9735	STATEMENT: PUT #	PENDING	Independent review pending.
-E215	9761	STATEMENT: SEEK #	PENDING	Independent review pending.
-E216	9788	FUNCTION: UBOUND / LBOUND	PENDING	Independent review pending.
-E217	9818	FUNCTION: MsgBox	PENDING	Independent review pending.
-E218	9850	FUNCTION: InputBox$	PENDING	Independent review pending.
-E219	9868	FUNCTION: OpenFileDialog$	PENDING	Independent review pending.
-E220	9897	FUNCTION: SaveFileDialog$	PENDING	Independent review pending.
-E221	9929	FUNCTION: Date$	PENDING	Independent review pending.
-E222	9946	FUNCTION: Time$	PENDING	Independent review pending.
-E223	9963	FUNCTION: Command$	PENDING	Independent review pending.
-E224	9993	FUNCTION: RuntimeInfo$	PENDING	Independent review pending.
-E225	10010	FUNCTION: Str$	PENDING	Independent review pending.
-E226	10043	FUNCTION: CSNG	PENDING	Independent review pending.
-E227	10075	FUNCTION: CINT	PENDING	Independent review pending.
-E228	10105	FUNCTION: CLNG	PENDING	Independent review pending.
-E229	10136	FUNCTION: Val	PENDING	Independent review pending.
-E230	10158	FUNCTION: Len	PENDING	Independent review pending.
-E231	10177	FUNCTION: Asc	PENDING	Independent review pending.
-E232	10197	FUNCTION: Chr$	PENDING	Independent review pending.
-E233	10215	FUNCTION: Hex$	PENDING	Independent review pending.
-E234	10236	FUNCTION: Bin$	PENDING	Independent review pending.
-E235	10257	FUNCTION: MKI$	PENDING	Independent review pending.
-E236	10276	FUNCTION: CVI	PENDING	Independent review pending.
-E237	10298	FUNCTION: MKL$	PENDING	Independent review pending.
-E238	10319	FUNCTION: CVL	PENDING	Independent review pending.
-E239	10341	FUNCTION: LoByte	PENDING	Independent review pending.
-E240	10360	FUNCTION: HiByte	PENDING	Independent review pending.
-E241	10379	FUNCTION: MakeWord	PENDING	Independent review pending.
-E242	10398	FUNCTION: LoWord	PENDING	Independent review pending.
-E243	10419	FUNCTION: HiWord	PENDING	Independent review pending.
-E244	10440	FUNCTION: MakeLong	PENDING	Independent review pending.
-E245	10459	FUNCTION: RGB	PENDING	Independent review pending.
-E246	10476	FUNCTION: TokenCount	PENDING	Independent review pending.
-E247	10496	FUNCTION: Token$	PENDING	Independent review pending.
-E248	10516	FUNCTION: Join$	PENDING	Independent review pending.
-E249	10533	FUNCTION: Replace$	PENDING	Independent review pending.
-E250	10552	FUNCTION: LTrim$	PENDING	Independent review pending.
-E251	10569	FUNCTION: RTrim$	PENDING	Independent review pending.
-E252	10586	FUNCTION: Trim$	PENDING	Independent review pending.
-E253	10603	FUNCTION: UCase$	PENDING	Independent review pending.
-E254	10620	FUNCTION: LCase$	PENDING	Independent review pending.
-E255	10637	FUNCTION: Left$	PENDING	Independent review pending.
-E256	10656	FUNCTION: Right$	PENDING	Independent review pending.
-E257	10675	FUNCTION: Mid$	PENDING	Independent review pending.
-E258	10696	FUNCTION: InStr	PENDING	Independent review pending.
-E259	10716	FUNCTION: Space$	PENDING	Independent review pending.
-E260	10734	FUNCTION: String$	PENDING	Independent review pending.
-E261	10754	FUNCTION: Abs	PENDING	Independent review pending.
-E262	10774	FUNCTION: Sqr	PENDING	Independent review pending.
-E263	10801	FUNCTION: Sgn	PENDING	Independent review pending.
-E264	10822	FUNCTION: Int / Fix	PENDING	Independent review pending.
-E265	10844	FUNCTION: Min	PENDING	Independent review pending.
-E266	10869	FUNCTION: Max	PENDING	Independent review pending.
-E267	10894	FUNCTION: Rnd	PENDING	Independent review pending.
-E268	10918	FUNCTION: Key	PENDING	Independent review pending.
-E269	10951	FUNCTION: KeyDown	PENDING	Independent review pending.
-E270	10964	FUNCTION: Dir$	PENDING	Independent review pending.
-E271	10989	FUNCTION: FileExists	PENDING	Independent review pending.
-E272	11020	FUNCTION: FileCopy	PENDING	Independent review pending.
-E273	11042	FUNCTION: FileKill	PENDING	Independent review pending.
-E274	11063	FUNCTION: FileRename	PENDING	Independent review pending.
-E275	11084	FUNCTION: ChDir	PENDING	Independent review pending.
-E276	11104	FUNCTION: MkDir	PENDING	Independent review pending.
-E277	11125	FUNCTION: CurDir$	PENDING	Independent review pending.
-E278	11149	FUNCTION: RmDir	PENDING	Independent review pending.
-E279	11177	FUNCTION: INPUT$	PENDING	Independent review pending.
-E280	11212	FUNCTION: EOF	PENDING	Independent review pending.
-E281	11238	FUNCTION: LOF	PENDING	Independent review pending.
-E282	11260	FUNCTION: LOC	PENDING	Independent review pending.
-E283	11285	METHOD: TextBox.LoadText	PENDING	Independent review pending.
-E284	11332	METHOD: TextBox.SaveText	PENDING	Independent review pending.
-E285	11375	PROPERTY: System.Windows execution mode and CPU class	PENDING	Independent review pending.
-E286	11444	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PENDING	Independent review pending.
-E287	11480	PROPERTY: System.FontCount	PENDING	Independent review pending.
-E288	11489	FUNCTION: System.FontName$	PENDING	Independent review pending.
-E289	11501	PROPERTY: System.NOWVER	PENDING	Independent review pending.
-E290	11522	PROPERTY: System.WINVER	PENDING	Independent review pending.
-E291	11543	PROPERTY: System.ScreenWidth	PENDING	Independent review pending.
-E292	11561	PROPERTY: System.ScreenHeight	PENDING	Independent review pending.
-E293	11579	PROPERTY: System.ScreenDepth	PENDING	Independent review pending.
-E294	11597	PROPERTY: System.FreeMem	PENDING	Independent review pending.
-E295	11615	PROPERTY: System.MouseX	PENDING	Independent review pending.
-E296	11634	PROPERTY: System.MouseY	PENDING	Independent review pending.
-E297	11653	PROPERTY: System.MouseButtons	PENDING	Independent review pending.
-E298	11671	PROPERTY: System.LastKey	PENDING	Independent review pending.
-E299	11689	PROPERTY: System.LastChar	PENDING	Independent review pending.
-E300	11728	PROPERTY: System.ERR	PENDING	Independent review pending.
-E301	11775	EVENT: App.Error	PENDING	Independent review pending.
-E302	11787	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PENDING	Independent review pending.
-E303	12065	CONSTANT: USER-DEFINED CONST	PENDING	Independent review pending.
-E304	12101	CONSTANT: Boolean and dialog results	PENDING	Independent review pending.
-E305	12126	CONSTANT: Message-box styles	PENDING	Independent review pending.
-E306	12151	CONSTANT: Keyboard constants	PENDING	Independent review pending.
-E307	12191	CONSTANT: Mouse button constants	PENDING	Independent review pending.
-E308	12213	CONSTANT: Mouse pointer names	PENDING	Independent review pending.
-E309	12242	CONSTANT: Picture modes	PENDING	Independent review pending.
-E310	12308	DIRECTIVE: APPID	PENDING	Independent review pending.
-E311	12340	METHOD: Clipboard.Clear	PENDING	Independent review pending.
-E312	12364	METHOD: Clipboard.SetText	PENDING	Independent review pending.
-E313	12390	FUNCTION: Clipboard.GetText$	PENDING	Independent review pending.
-E314	12416	FUNCTION: Clipboard.HasText	PENDING	Independent review pending.
-E315	12438	FUNCTION: AppRunning	PENDING	Independent review pending.
-E316	12464	FUNCTION: AppActivate	PENDING	Independent review pending.
-E317	12502	FUNCTION: AppSend	PENDING	Independent review pending.
-E318	12554	EVENT: AppMessage	PENDING	Independent review pending.
-E319	12862	METHOD: SetPixel	PENDING	Independent review pending.
-E320	12868	FUNCTION: GetPixel	PENDING	Independent review pending.
-E321	12875	METHOD: DrawLine	PENDING	Independent review pending.
-E322	12881	METHOD: DrawRectangle / FillRectangle	PENDING	Independent review pending.
-E323	12889	METHOD: DrawEllipse / FillEllipse	PENDING	Independent review pending.
-E324	12896	METHOD: DrawText	PENDING	Independent review pending.
-E325	12903	FUNCTION: TextWidth / TextHeight	PENDING	Independent review pending.
-E326	12910	PROPERTY: FontAscent / FontDescent	PENDING	Independent review pending.
-E327	12917	EVENT: Paint	PENDING	Independent review pending.
-E328	12927	METHOD: Invalidate	PENDING	Independent review pending.
-E329	12933	METHOD: CopyImage	PENDING	Independent review pending.
-E330	12942	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PENDING	Independent review pending.
-E331	12957	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PENDING	Independent review pending.
-E332	12969	FUNCTION: FileAttributes / SetFileAttributes	PENDING	Independent review pending.
-E333	12979	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PENDING	Independent review pending.
-E334	12992	FUNCTION: PaletteCount / PaletteColor	PENDING	Independent review pending.
-E335	13000	METHOD: SetPaletteColor	PENDING	Independent review pending.
-E336	13007	FUNCTION: ElapsedTime	PENDING	Independent review pending.
+E162	8067	METHOD: Refresh	REVIEW	Refresh selection and failure preservation requires reconciliation.
+E163	8101	METHOD: Show	REVIEW	DIALOG owner state and slot lifetime requires reconciliation.
+E164	8142	METHOD: ShowModal	REVIEW	Nested modal owner restoration requires reconciliation.
+E165	8201	METHOD: Activate	REVIEW	Opcode terminology and activation versus Show requires reconciliation.
+E166	8237	METHOD: Hide	REVIEW	Owner restoration and unloaded forms requires reconciliation.
+E167	8277	METHOD: Minimize	REVIEW	Hidden form and minimized geometry requires reconciliation.
+E168	8336	METHOD: Maximize	REVIEW	Hidden form and maximized geometry requires reconciliation.
+E169	8392	METHOD: Restore	REVIEW	Hidden form restoration requires reconciliation.
+E170	8444	METHOD: ZOrder	PASS	Sibling stack, no reparenting and errors explicit; entry-level inspection.
+E171	8457	METHOD: Move	PASS	Client geometry, origins and atomic rectangle explicit; entry-level inspection.
+E172	8515	METHOD: Cascade	REVIEW	Cascade eligible children requires reconciliation.
+E173	8551	METHOD: Tile	REVIEW	Tile eligible children requires reconciliation.
+E174	8587	METHOD: CloseActive	PASS	No active child, cancellation and asynchronous request explicit; entry-level inspection.
+E175	8625	METHOD: CloseAll	PASS	Snapshot, independent cancellation and order explicit; entry-level inspection.
+E176	8664	METHOD: PlayMus	REVIEW	Missing music file and stream ownership requires reconciliation.
+E177	8674	METHOD: PauseMus	REVIEW	Channel allocation and inactive stream requires reconciliation.
+E178	8684	METHOD: StopMus	REVIEW	Inactive stream and reset requires reconciliation.
+E179	8695	METHOD: PlayFX	REVIEW	Effect count versus media format requires reconciliation.
+E180	8724	METHOD: StopFX	REVIEW	Instance ownership of effects requires reconciliation.
+E181	8758	STATEMENT: Assignment	PASS	Assignment destinations and compatible operands explicit; entry-level inspection.
+E182	8785	STATEMENT: BEEP	PASS	Synchronous tone and unavailable error; entry-level inspection.
+E183	8804	STATEMENT: SOUND	PASS	Units, no-op and error explicit; entry-level inspection.
+E184	8831	STATEMENT: PLAY	REVIEW	Macro octave boundaries and invalid token behavior requires reconciliation.
+E185	8863	STATEMENT: REDIM	PASS	Resize preservation and allocation errors explicit; entry-level inspection.
+E186	8904	STATEMENT: ERASE	PASS	Erase bounds and fixed rejection explicit; entry-level inspection.
+E187	8937	STATEMENT: IF / ELSEIF / ELSE	PASS	Integer truth and branch selection; entry-level inspection.
+E188	8958	STATEMENT: FOR / NEXT	PASS	Evaluation order, overflow and zero step explicit; entry-level inspection.
+E189	9012	STATEMENT: DO / LOOP	PASS	Pre/post test exclusivity; entry-level inspection.
+E190	9038	STATEMENT: EXIT FOR	PASS	Nearest FOR exit; entry-level inspection.
+E191	9061	STATEMENT: EXIT DO	PASS	Nearest DO exit; entry-level inspection.
+E192	9086	STATEMENT: SELECT CASE	REVIEW	CASE ELSE placement and case type rules requires reconciliation.
+E193	9112	STATEMENT: GOTO and labels	REVIEW	Jump into structured blocks requires reconciliation.
+E194	9128	STATEMENT: ON ERROR GOTO	REVIEW	Handler exit and operation boundaries requires reconciliation.
+E195	9185	STATEMENT: ERROR	REVIEW	Invalid ERROR operand requires reconciliation.
+E196	9222	STATEMENT: RESUME	REVIEW	RESUME without active error requires reconciliation.
+E197	9292	STATEMENT: EXIT SUB	PASS	Immediate SUB return; entry-level inspection.
+E198	9310	STATEMENT: EXIT FUNCTION	PASS	Preserved function result; entry-level inspection.
+E199	9337	STATEMENT: Procedure and function calls	PASS	Call grammar and left-to-right arguments; entry-level inspection.
+E200	9376	STATEMENT: SPLIT statement	REVIEW	Multibyte delimiter and aliasing requires reconciliation.
+E201	9399	STATEMENT: RANDOMIZE	PASS	Seed types and reproducibility; entry-level inspection.
+E202	9423	STATEMENT: Shell	REVIEW	Launch failure and quoted tokens requires reconciliation.
+E203	9436	STATEMENT: Shell Wait	REVIEW	Quoted tokens and cooperative wait reentry requires reconciliation.
+E204	9465	STATEMENT: MSGBOX call statement	PASS	Statement grammar and defaults; entry-level inspection.
+E205	9495	STATEMENT: END	REVIEW	Deferred shutdown versus App.Exit requires reconciliation.
+E206	9511	STATEMENT: App.Close	PASS	Zero exit alias; entry-level inspection.
+E207	9529	STATEMENT: USESUBMENU	PASS	Submenu resolution and cycles; entry-level inspection.
+E208	9564	STATEMENT: OPEN	REVIEW	APPEND position, channel reuse and device naming requires reconciliation.
+E209	9599	STATEMENT: CLOSE	REVIEW	Invalid channel close requires reconciliation.
+E210	9615	STATEMENT: PRINT #	REVIEW	Numeric formatting and permitted modes requires reconciliation.
+E211	9658	STATEMENT: INPUT #	REVIEW	Numeric grammar versus CSNG requires reconciliation.
+E212	9688	STATEMENT: LINE INPUT #	REVIEW	EOF and terminator alignment requires reconciliation.
+E213	9710	STATEMENT: GET #	REVIEW	Raw device STRING versus prefixed file records requires reconciliation.
+E214	9735	STATEMENT: PUT #	REVIEW	Allowed modes and partial writes requires reconciliation.
+E215	9761	STATEMENT: SEEK #	REVIEW	Beyond-end gap and device restrictions requires reconciliation.
+E216	9788	FUNCTION: UBOUND / LBOUND	PASS	LONG bounds and BYREF identity; entry-level inspection.
+E217	9818	FUNCTION: MsgBox	REVIEW	Dialog close behavior and default title requires reconciliation.
+E218	9850	FUNCTION: InputBox$	PASS	Cancel empty and capacity rules; entry-level inspection.
+E219	9868	FUNCTION: OpenFileDialog$	REVIEW	CURDIR side effects requires reconciliation.
+E220	9897	FUNCTION: SaveFileDialog$	REVIEW	CURDIR side effects requires reconciliation.
+E221	9929	FUNCTION: Date$	PASS	Local date format; entry-level inspection.
+E222	9946	FUNCTION: Time$	PASS	Local time format; entry-level inspection.
+E223	9963	FUNCTION: Command$	REVIEW	Output wording versus stripped launcher requires reconciliation.
+E224	9993	FUNCTION: RuntimeInfo$	PASS	Implementation-defined string; entry-level inspection.
+E225	10010	FUNCTION: Str$	PASS	Decimal rounding and notation; entry-level inspection.
+E226	10043	FUNCTION: CSNG	REVIEW	Invalid text, overflow and binary32 rounding requires reconciliation.
+E227	10075	FUNCTION: CINT	REVIEW	Nonfinite conversion requires reconciliation.
+E228	10105	FUNCTION: CLNG	REVIEW	Nonfinite conversion requires reconciliation.
+E229	10136	FUNCTION: Val	PASS	Leading spaces, sign and overflow; entry-level inspection.
+E230	10158	FUNCTION: Len	PASS	LONG length; entry-level inspection.
+E231	10177	FUNCTION: Asc	PASS	First byte and empty error; entry-level inspection.
+E232	10197	FUNCTION: Chr$	PASS	Byte range and error; entry-level inspection.
+E233	10215	FUNCTION: Hex$	PASS	Hex width and zero; entry-level inspection.
+E234	10236	FUNCTION: Bin$	PASS	Binary width and zero; entry-level inspection.
+E235	10257	FUNCTION: MKI$	REVIEW	Insufficient capacity error requires reconciliation.
+E236	10276	FUNCTION: CVI	PASS	Signed unpack and short input error; entry-level inspection.
+E237	10298	FUNCTION: MKL$	REVIEW	Insufficient capacity error requires reconciliation.
+E238	10319	FUNCTION: CVL	PASS	Signed unpack and short input error; entry-level inspection.
+E239	10341	FUNCTION: LoByte	PASS	Low byte extraction; entry-level inspection.
+E240	10360	FUNCTION: HiByte	PASS	High byte extraction; entry-level inspection.
+E241	10379	FUNCTION: MakeWord	REVIEW	Out-of-range byte operands requires reconciliation.
+E242	10398	FUNCTION: LoWord	PASS	Low word extraction; entry-level inspection.
+E243	10419	FUNCTION: HiWord	PASS	High word extraction; entry-level inspection.
+E244	10440	FUNCTION: MakeLong	REVIEW	Signed word inputs and bit patterns requires reconciliation.
+E245	10459	FUNCTION: RGB	REVIEW	Invalid RGB channel error requires reconciliation.
+E246	10476	FUNCTION: TokenCount	REVIEW	Empty source and multibyte delimiter requires reconciliation.
+E247	10496	FUNCTION: Token$	REVIEW	Empty source and multibyte delimiter requires reconciliation.
+E248	10516	FUNCTION: Join$	PASS	One or more strings joined; entry-level inspection.
+E249	10533	FUNCTION: Replace$	PASS	Nonoverlap and empty search; entry-level inspection.
+E250	10552	FUNCTION: LTrim$	REVIEW	Space byte versus whitespace requires reconciliation.
+E251	10569	FUNCTION: RTrim$	REVIEW	Space byte versus whitespace requires reconciliation.
+E252	10586	FUNCTION: Trim$	REVIEW	Space byte versus whitespace requires reconciliation.
+E253	10603	FUNCTION: UCase$	PASS	ASCII upper mapping; entry-level inspection.
+E254	10620	FUNCTION: LCase$	PASS	ASCII lower mapping; entry-level inspection.
+E255	10637	FUNCTION: Left$	PASS	Left count boundaries; entry-level inspection.
+E256	10656	FUNCTION: Right$	PASS	Right count boundaries; entry-level inspection.
+E257	10675	FUNCTION: Mid$	PASS	Mid boundaries; entry-level inspection.
+E258	10696	FUNCTION: InStr	REVIEW	Empty find and start boundaries requires reconciliation.
+E259	10716	FUNCTION: Space$	PASS	Space count and error; entry-level inspection.
+E260	10734	FUNCTION: String$	PASS	Repeat byte and count validation; entry-level inspection.
+E261	10754	FUNCTION: Abs	PASS	Type preservation and overflow; entry-level inspection.
+E262	10774	FUNCTION: Sqr	REVIEW	Rounding and nonfinite operands requires reconciliation.
+E263	10801	FUNCTION: Sgn	PASS	Sign mapping; entry-level inspection.
+E264	10822	FUNCTION: Int / Fix	PASS	Floor and truncation type preservation; entry-level inspection.
+E265	10844	FUNCTION: Min	PASS	Promotion and result type; entry-level inspection.
+E266	10869	FUNCTION: Max	PASS	Promotion and result type; entry-level inspection.
+E267	10894	FUNCTION: Rnd	PASS	Range and seed cross-reference; entry-level inspection.
+E268	10918	FUNCTION: Key	REVIEW	Unknown key behavior requires reconciliation.
+E269	10951	FUNCTION: KeyDown	REVIEW	Unknown key behavior requires reconciliation.
+E270	10964	FUNCTION: Dir$	REVIEW	Empty pattern and returned name versus path requires reconciliation.
+E271	10989	FUNCTION: FileExists	PASS	Regular file predicate and enumeration preservation; entry-level inspection.
+E272	11020	FUNCTION: FileCopy	REVIEW	Partial destination on failed copy requires reconciliation.
+E273	11042	FUNCTION: FileKill	PASS	Missing file false; entry-level inspection.
+E274	11063	FUNCTION: FileRename	PASS	Existing destination preservation; entry-level inspection.
+E275	11084	FUNCTION: ChDir	PASS	Failed change preserves directory; entry-level inspection.
+E276	11104	FUNCTION: MkDir	PASS	Existing directory false; entry-level inspection.
+E277	11125	FUNCTION: CurDir$	PASS	Native path without mutation; entry-level inspection.
+E278	11149	FUNCTION: RmDir	PASS	Empty directory removal status; entry-level inspection.
+E279	11177	FUNCTION: INPUT$	REVIEW	Allocation failure and consumed bytes requires reconciliation.
+E280	11212	FUNCTION: EOF	REVIEW	CRLF wording narrower than INPUT # requires reconciliation.
+E281	11238	FUNCTION: LOF	REVIEW	Length overflow and invalid channel requires reconciliation.
+E282	11260	FUNCTION: LOC	REVIEW	Initially zero conflicts with APPEND requires reconciliation.
+E283	11285	METHOD: TextBox.LoadText	REVIEW	Empty file page count and failure preservation requires reconciliation.
+E284	11332	METHOD: TextBox.SaveText	REVIEW	Side-file mechanism unnecessarily prescribed requires reconciliation.
+E285	11375	PROPERTY: System.Windows execution mode and CPU class	REVIEW	WINFLAGS width and WINMODE text requires reconciliation.
+E286	11444	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PASS	Host identity independent of target; entry-level inspection.
+E287	11480	PROPERTY: System.FontCount	PASS	LONG count and optional failure; entry-level inspection.
+E288	11489	FUNCTION: System.FontName$	PASS	Stable enumeration and invalid index; entry-level inspection.
+E289	11501	PROPERTY: System.NOWVER	REVIEW	Version component bounds requires reconciliation.
+E290	11522	PROPERTY: System.WINVER	PASS	Version byte layout and sentinel; entry-level inspection.
+E291	11543	PROPERTY: System.ScreenWidth	REVIEW	Multi-display selection and type requires reconciliation.
+E292	11561	PROPERTY: System.ScreenHeight	REVIEW	Multi-display selection and type requires reconciliation.
+E293	11579	PROPERTY: System.ScreenDepth	PASS	INTEGER display depth; entry-level inspection.
+E294	11597	PROPERTY: System.FreeMem	REVIEW	Overflow and unavailable sentinel requires reconciliation.
+E295	11615	PROPERTY: System.MouseX	PASS	Screen coordinate saturation; entry-level inspection.
+E296	11634	PROPERTY: System.MouseY	PASS	Screen coordinate saturation; entry-level inspection.
+E297	11653	PROPERTY: System.MouseButtons	REVIEW	Mask type and initial state requires reconciliation.
+E298	11671	PROPERTY: System.LastKey	REVIEW	Initial logical key value requires reconciliation.
+E299	11689	PROPERTY: System.LastChar	REVIEW	Initial byte and missing error 62 summary requires reconciliation.
+E300	11728	PROPERTY: System.ERR	PASS	ERR alias and common errors; entry-level inspection.
+E301	11775	EVENT: App.Error	REVIEW	App.Error failure and resume behavior requires reconciliation.
+E302	11787	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	REVIEW	General expressions narrow operands; SINGLE rounding and nonfinite handling requires reconciliation.
+E303	12065	CONSTANT: USER-DEFINED CONST	REVIEW	Typed CONST conversion and overflow requires reconciliation.
+E304	12101	CONSTANT: Boolean and dialog results	PASS	Fixed Boolean and dialog mappings; entry-level inspection.
+E305	12126	CONSTANT: Message-box styles	PASS	Contextual style tokens; entry-level inspection.
+E306	12151	CONSTANT: Keyboard constants	PASS	Fixed logical key mapping; entry-level inspection.
+E307	12191	CONSTANT: Mouse button constants	REVIEW	Numeric mappings only stated elsewhere requires reconciliation.
+E308	12213	CONSTANT: Mouse pointer names	PASS	Pointer mappings and contextual DEFAULT; entry-level inspection.
+E309	12242	CONSTANT: Picture modes	REVIEW	Standalone constant type and mappings requires reconciliation.
+E310	12308	DIRECTIVE: APPID	REVIEW	APPID ceiling and duplicate identity requires reconciliation.
+E311	12340	METHOD: Clipboard.Clear	REVIEW	Native clipboard mechanism and failure preservation requires reconciliation.
+E312	12364	METHOD: Clipboard.SetText	REVIEW	Failure may destroy previous clipboard requires reconciliation.
+E313	12390	FUNCTION: Clipboard.GetText$	REVIEW	Nested capacity requires reconciliation.
+E314	12416	FUNCTION: Clipboard.HasText	PASS	Compatible text availability; entry-level inspection.
+E315	12438	FUNCTION: AppRunning	PASS	Identity lookup and missing false; entry-level inspection.
+E316	12464	FUNCTION: AppActivate	PASS	Asynchronous acceptance; entry-level inspection.
+E317	12502	FUNCTION: AppSend	PASS	Numeric payload and acceptance; entry-level inspection.
+E318	12554	EVENT: AppMessage	REVIEW	Runtime slot event identity and parameter name restrictions requires reconciliation.
+E319	12862	METHOD: SetPixel	PASS	Shared clipping and explicit colour; entry-level inspection.
+E320	12868	FUNCTION: GetPixel	PASS	Bounds error and quantized readback; entry-level inspection.
+E321	12875	METHOD: DrawLine	PASS	Endpoints and clipping; entry-level inspection.
+E322	12881	METHOD: DrawRectangle / FillRectangle	REVIEW	Dimension overflow and invalid argument error requires reconciliation.
+E323	12889	METHOD: DrawEllipse / FillEllipse	REVIEW	Degenerate ellipse bounds requires reconciliation.
+E324	12896	METHOD: DrawText	REVIEW	Background fill and multiline text requires reconciliation.
+E325	12903	FUNCTION: TextWidth / TextHeight	REVIEW	Empty/multiline extents and overflow requires reconciliation.
+E326	12910	PROPERTY: FontAscent / FontDescent	PASS	Read-only LONG baseline distances; entry-level inspection.
+E327	12917	EVENT: Paint	REVIEW	Paint recursion and persistent surface requires reconciliation.
+E328	12927	METHOD: Invalidate	PASS	Subsequent repaint and coalescing; entry-level inspection.
+E329	12933	METHOD: CopyImage	REVIEW	Transparency and destination clipping requires reconciliation.
+E330	12942	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	REVIEW	Enumeration order and scalable size semantics requires reconciliation.
+E331	12957	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	REVIEW	Button mask beyond 32 buttons requires reconciliation.
+E332	12969	FUNCTION: FileAttributes / SetFileAttributes	REVIEW	Unknown bits and directory flag setter requires reconciliation.
+E333	12979	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PASS	LONG KiB rounding and overflow; entry-level inspection.
+E334	12992	FUNCTION: PaletteCount / PaletteColor	PASS	Count, index and colour type; entry-level inspection.
+E335	13000	METHOD: SetPaletteColor	REVIEW	Colour validation and update effects requires reconciliation.
+E336	13007	FUNCTION: ElapsedTime	PASS	Monotonic modulo time; entry-level inspection.
