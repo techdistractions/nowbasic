@@ -1151,15 +1151,18 @@ END SUB
 SUB ResizeArray(BYREF Items() AS INTEGER)
     REDIM PRESERVE Items(3)
 END SUB
-REDIM DynamicValues(1)
-ForwardArray(FixedValues)
-ForwardArray(DynamicValues)
-ResizeArray(DynamicValues)
-' Both first elements are 42; dynamic upper bound is 3.
-ON ERROR RESUME NEXT
-ResizeArray(FixedValues)
-' ERR is 9; fixed array is unchanged.
-ON ERROR GOTO 0
+STARTUP SUB Main
+SUB Main()
+    REDIM DynamicValues(1)
+    ForwardArray(FixedValues)
+    ForwardArray(DynamicValues)
+    ResizeArray(DynamicValues)
+    ' Both first elements are 42; dynamic upper bound is 3.
+    ON ERROR RESUME NEXT
+    ResizeArray(FixedValues)
+    ' ERR is 9; fixed array is unchanged.
+    ON ERROR GOTO 0
+END SUB
 ' End of example
 
 STATEMENT: LOCAL
@@ -8707,7 +8710,7 @@ Syntax
 
 Description
     Stores a value in a scalar, array element, function result or writable
-    object property. Compatible readable control properties, indexed INTEGER
+    object property. Compatible readable control properties, indexed compatible typed
     array elements and user FUNCTION results may be used inside expressions. A
     STRING assignment may join run-time string values with plus.
 
@@ -9106,12 +9109,15 @@ GLOBAL Result AS INTEGER
 GLOBAL MessageText AS STRING * 64
 
 
-ON ERROR RESUME NEXT
-Result = Values(0)
-IF ERR <> 0 THEN
-    MessageText = "Runtime error " + Str$(ERR)
-END IF
-ON ERROR GOTO 0
+STARTUP SUB Main
+SUB Main()
+    ON ERROR RESUME NEXT
+    Result = Values(0)
+    IF ERR <> 0 THEN
+        MessageText = "Runtime error " + Str$(ERR)
+    END IF
+    ON ERROR GOTO 0
+END SUB
 ' End of example
 
 STATEMENT: ERROR
@@ -9138,12 +9144,17 @@ Example
 GLOBAL Result AS INTEGER
 
 
-ON ERROR GOTO Handler
-ERROR 42
-EXIT SUB
-Handler:
-Result = ERR
-RESUME NEXT
+STARTUP SUB Main
+SUB Main()
+    ON ERROR GOTO Handler
+    ERROR 42
+    EXIT SUB
+    Handler:
+    Result = ERR
+    RESUME Done
+    Done:
+    EXIT SUB
+END SUB
 ' End of example
 
 STATEMENT: RESUME
@@ -9228,7 +9239,10 @@ Description
 
 Example
 ' Illustrative fragment: Statements And Control Flow Exit Sub
-EXIT SUB
+STARTUP SUB Main
+SUB Main()
+    EXIT SUB
+END SUB
 ' End of example
 
 STATEMENT: EXIT FUNCTION
@@ -9413,10 +9427,11 @@ STATEMENT: END
 --------------
 
 Syntax
-    END
+    END [integerExpression]
 
 Description
-    Language alias for App.Exit(0). Requests deferred, clean application shutdown
+    END is an alias for App.Exit(0); END integerExpression is an alias for
+    App.Exit(integerExpression). Requests deferred, clean application shutdown
     after the current event returns.
 
 Example
@@ -9940,12 +9955,12 @@ Syntax
 
 Description
     Converts an INTEGER or LONG expression to SINGLE. Passing a SINGLE value
-    preserves it. A quoted decimal STRING or STRING scalar is interpreted
+    preserves it. A STRING expression is interpreted
     using the documented SINGLE decimal syntax.
 
 Inputs
-    The argument may be an INTEGER, LONG or SINGLE expression, or a quoted
-    decimal STRING/STRING scalar. Decimal text accepts an optional sign,
+    The argument may be an INTEGER, LONG or SINGLE expression, or a
+    STRING expression. Decimal text accepts an optional sign,
     decimal point, exponent and trailing ! suffix. 
 
 Output
@@ -10357,15 +10372,15 @@ FUNCTION: TokenCount
 --------------------
 
 Syntax
-    integer = TokenCount(text, delimiter)
+    longValue = TokenCount(text, delimiter)
 
 Description
-    Returns the number of separated fields.
+    Returns the number of separated fields as LONG.
 
 Example
 ' Illustrative fragment: Functions Tokencount
 GLOBAL DocText AS STRING * 127
-GLOBAL Number AS INTEGER
+GLOBAL Number AS LONG
 
 
 Number = TokenCount("A,B,C", ",")
@@ -10379,7 +10394,8 @@ Syntax
     text = Token$(source, index [, delimiter])
 
 Description
-    Returns a one-based token. The default delimiter is comma.
+    Returns a one-based token. The index accepts INTEGER or LONG expressions.
+    The default delimiter is comma.
 
 Example
 ' Illustrative fragment: Functions Token
@@ -10515,7 +10531,7 @@ Syntax
     text = Left$(text, count)
 
 Description
-    Returns characters from the left.
+    Returns characters from the left. Count accepts INTEGER or LONG expressions.
 
 Example
 ' Illustrative fragment: Functions Left
@@ -10532,7 +10548,7 @@ Syntax
     text = Right$(text, count)
 
 Description
-    Returns characters from the right.
+    Returns characters from the right. Count accepts INTEGER or LONG expressions.
 
 Example
 ' Illustrative fragment: Functions Right
@@ -10549,7 +10565,8 @@ Syntax
     text = Mid$(text, start [, count])
 
 Description
-    Returns a substring using a one-based start position.
+    Returns a substring using a one-based start position. Start and count accept
+    INTEGER or LONG expressions.
 
 Example
 ' Illustrative fragment: Functions Mid
@@ -10563,15 +10580,16 @@ FUNCTION: InStr
 ---------------
 
 Syntax
-    integer = InStr([start,] text, find)
+    longValue = InStr([start,] text, find)
 
 Description
-    Returns the one-based location of find, or zero.
+    Returns the one-based location of find, or zero, as LONG.
+    The optional start accepts an INTEGER or LONG expression.
 
 Example
 ' Illustrative fragment: Functions Instr
 GLOBAL DocText AS STRING * 127
-GLOBAL Number AS INTEGER
+GLOBAL Number AS LONG
 
 
 Number = InStr(2, "BANANA", "NA")
@@ -10585,7 +10603,7 @@ Syntax
     text = Space$(count)
 
 Description
-    Returns count spaces.
+    Returns count spaces. Count accepts INTEGER or LONG expressions.
 
 Example
 ' Illustrative fragment: Functions Space
@@ -10603,6 +10621,7 @@ Syntax
 
 Description
     Repeats the first character of text or the supplied byte value.
+    Count accepts INTEGER or LONG expressions.
 
 Example
 ' Illustrative fragment: Functions String
@@ -11591,14 +11610,18 @@ GLOBAL ErrorNumber AS INTEGER
 GLOBAL ErrorText AS STRING * 32
 
 
-ON ERROR GOTO Handler
-ErrorNumber = Values(0)
-EXIT SUB
-Handler:
-ErrorNumber = ERR
-ErrorText = Str$(ErrorNumber)
-RESUME Done
-Done:
+STARTUP SUB Main
+SUB Main()
+    ON ERROR GOTO Handler
+    ErrorNumber = Values(0)
+    EXIT SUB
+    Handler:
+    ErrorNumber = ERR
+    ErrorText = Str$(ErrorNumber)
+    RESUME Done
+    Done:
+    EXIT SUB
+END SUB
 ' End of example
 
 EVENT: App.Error
@@ -11714,14 +11737,17 @@ Example
 ' Illustrative fragment: Mixed Numeric Promotion
 GLOBAL Wide AS LONG
 GLOBAL RealValue AS SINGLE
-Wide = 40000 / 200
-Wide = Wide * 200
-RealValue = Wide + 0.5
-' Expected: Wide = 40000, RealValue = 40000.5.
-ON ERROR RESUME NEXT
-Wide = 200 * 200
-' ERR is 6; destination type does not widen the expression.
-ON ERROR GOTO 0
+STARTUP SUB Main
+SUB Main()
+    Wide = 200
+    Wide = Wide * 200
+    RealValue = Wide + 0.5
+    ' Expected: Wide = 40000, RealValue = 40000.5.
+    ON ERROR RESUME NEXT
+    Wide = 200 * 200
+    ' ERR is 6; destination type does not widen the expression.
+    ON ERROR GOTO 0
+END SUB
 ' End of example
 
 SINGLE expressions

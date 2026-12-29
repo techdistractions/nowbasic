@@ -6,6 +6,6 @@ Official compiler profiles may implement subsets of the master but may not exten
 
 Status: working pre-release specification; compiler conformance is assessed separately.
 
-`LANGREF_SHA256`: `b5bb45ec188563e0dcedc2aa003276c5da46cb16255a7132fb94d6bad437737e`.
+`LANGREF_SHA256`: `e10706bb736241a9433ce3f2a1779e62d1584a1423e0a79825dd49cef523941e`.
 
 Changes require the specification owner's explicit approval. No MAKE or AUDIT step may edit the master. Previous specifications remain available through Git history.
