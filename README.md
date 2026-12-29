@@ -6,7 +6,7 @@ Originally developed for the earliest versions of Microsoft Windows, NowBasic ha
 
 Its design emphasises compact applications, efficient execution, accessible programming and the ability to develop software directly on classic hardware.
 
-**Project status:** Experimental, pre-release. The language specification is available; compiler implementations vary in maturity and coverage.
+**Project status:** Initial release. The language specification is evolving, and compiler implementations vary in maturity and coverage.
 
 ## The language
 
@@ -56,7 +56,7 @@ The master is the authoritative definition of NowBasic syntax, types, properties
 
 Official implementations may support subsets of the master, but may not introduce language surface absent from it. Compiler-specific capabilities, target identifiers and restrictions belong in implementation documentation.
 
-See [Core level 1](LANGREF/CORE.md) for the approved portable subset and minimum capacities, and [specification metadata and governance](LANGREF/README.md) for the frozen R026 specification status. Core conformance requires target-specific testing; compiler projects are not automatically certified.
+See [Core level 1](LANGREF/CORE.md) for the approved portable subset and minimum capacities, and [specification metadata and governance](LANGREF/README.md) for specification guidance. Core conformance requires target-specific testing; compiler projects are not automatically certified.
 
 ## Compilers and development environments
 

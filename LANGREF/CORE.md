@@ -1,6 +1,6 @@
 # NowBasic Core — level 1
 
-Owner-approved conformance contract (R025). The master LANGREF defines syntax and semantics; Core defines a minimum portable subset and workload, not a dialect. Official subset profiles need not claim Core; no existing compiler is certified by this document.
+Core conformance contract. The master LANGREF defines syntax and semantics; Core defines a minimum portable subset and workload, not a dialect. Official subset profiles need not claim Core; no existing compiler is certified by this document.
 
 ## Required facilities
 
