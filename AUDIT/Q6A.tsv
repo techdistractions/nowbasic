@@ -60,50 +60,50 @@ E58	4823	EVENT: Click	PASS	Click family list and BUTTONSTRIP signature consisten
 E59	4869	EVENT: Hover	PASS	Hover reset and logical numbering explicit.
 E60	4892	EVENT: Change	REVIEW	Synchronous text changes may recurse; family-specific programmatic notification scope needs cross-check.
 E61	4939	EVENT: Secondary form and interactive-control events	REVIEW	ENHTEXT focus events excluded despite shared editor contract; lifecycle suppression cross-check.
-E62	5036	EVENT: Tick	PENDING	Independent review pending.
-E63	5173	PROPERTY: Form.BackColor / Form.ForeColor	PENDING	Independent review pending.
-E64	5196	PROPERTY: Form.Caption	PENDING	Independent review pending.
-E65	5230	PROPERTY: Form.Style	PENDING	Independent review pending.
-E66	5257	PROPERTY: Form.Owner	PENDING	Independent review pending.
-E67	5294	PROPERTY: Form.WindowState	PENDING	Independent review pending.
-E68	5306	PROPERTY: Form.Left	PENDING	Independent review pending.
-E69	5360	PROPERTY: Form.Top	PENDING	Independent review pending.
-E70	5411	PROPERTY: Form.Width	PENDING	Independent review pending.
-E71	5464	PROPERTY: Form.Height	PENDING	Independent review pending.
-E72	5516	PROPERTY: Form.ClientWidth	PENDING	Independent review pending.
-E73	5552	PROPERTY: Form.ClientHeight	PENDING	Independent review pending.
-E74	5588	PROPERTY: Form.Enabled	PENDING	Independent review pending.
-E75	5624	PROPERTY: Form.Visible	PENDING	Independent review pending.
-E76	5672	PROPERTY: Form.Resizable	PENDING	Independent review pending.
-E77	5711	PROPERTY: Form.SystemMenu	PENDING	Independent review pending.
-E78	5751	PROPERTY: Form.MinButton	PENDING	Independent review pending.
-E79	5783	PROPERTY: Form.MaxButton	PENDING	Independent review pending.
-E80	5813	PROPERTY: Form.KeyControl	PENDING	Independent review pending.
-E81	5840	PROPERTY: Form.ScrollBars	PENDING	Independent review pending.
-E82	5865	PROPERTY: Form.MousePointer	PENDING	Independent review pending.
-E83	5902	PROPERTY: Form.Icon	PENDING	Independent review pending.
-E84	5933	PROPERTY: Form.Picture	PENDING	Independent review pending.
-E85	5964	PROPERTY: Form.PictureMode	PENDING	Independent review pending.
-E86	6003	PROPERTY: Form.Font / Control.Font	PENDING	Independent review pending.
-E87	6041	PROPERTY: Form.FontName / Control.FontName	PENDING	Independent review pending.
-E88	6055	PROPERTY: Form.FontSize / Control.FontSize	PENDING	Independent review pending.
-E89	6071	PROPERTY: Form.FontBold / Control.FontBold	PENDING	Independent review pending.
-E90	6086	PROPERTY: Form.FontItalic / Control.FontItalic	PENDING	Independent review pending.
-E91	6101	PROPERTY: Form.FontUnderline / Control.FontUnderline	PENDING	Independent review pending.
-E92	6116	PROPERTY: Form.FontStrikeout / Control.FontStrikeout	PENDING	Independent review pending.
-E93	6137	PROPERTY: Form.ActiveControl	PENDING	Independent review pending.
-E94	6167	PROPERTY: Control.TabOrder	PENDING	Independent review pending.
-E95	6182	PROPERTY: Control.Parent	PENDING	Independent review pending.
-E96	6193	PROPERTY: Control.TextAlign	PENDING	Independent review pending.
-E97	6207	PROPERTY: Control.AutoSize	PENDING	Independent review pending.
-E98	6223	PROPERTY: Control.WordWrap (LABEL)	PENDING	Independent review pending.
-E99	6240	PROPERTY: Control.Default / Control.Cancel	PENDING	Independent review pending.
-E100	6263	PROPERTY: Control.BackStyle	PENDING	Independent review pending.
-E101	6277	PROPERTY: Control.SmallChange	PENDING	Independent review pending.
-E102	6288	PROPERTY: Control.TopIndex	PENDING	Independent review pending.
-E103	6300	PROPERTY: Control.ReadOnly / Control.Masked	PENDING	Independent review pending.
-E104	6313	PROPERTY: Control.PictureWidth / Control.PictureHeight	PENDING	Independent review pending.
-E105	6324	PROPERTY: Control.SelectedPath	PENDING	Independent review pending.
+E62	5036	EVENT: Tick	REVIEW	Tick delay documented but missed-tick coalescing and recursive delivery unspecified; reconcile TIMER.
+E63	5173	PROPERTY: Form.BackColor / Form.ForeColor	REVIEW	Colour section says explicit system overrides remain in effect and follow scheme changes; distinguish stored token from effective colour; reconcile inherited defaults.
+E64	5196	PROPERTY: Form.Caption	REVIEW	Syntax lists literal and variable but description accepts any STRING expression; align syntax.
+E65	5230	PROPERTY: Form.Style	PASS	Closed style selector, default and declaration-only restriction explicit.
+E66	5257	PROPERTY: Form.Owner	PASS	Earlier owner and allowed style restrictions explicit.
+E67	5294	PROPERTY: Form.WindowState	REVIEW	Host maximized style flag prescribes implementation detail; define observable state.
+E68	5306	PROPERTY: Form.Left	PASS	Signed LONG coordinate and style-specific origin; actual readback explicit.
+E69	5360	PROPERTY: Form.Top	PASS	Vertical origin cross-reference and actual readback explicit.
+E70	5411	PROPERTY: Form.Width	PASS	Client width excludes chrome; positive LONG and actual readback agree with ClientWidth.
+E71	5464	PROPERTY: Form.Height	PASS	Client height excludes chrome; positive LONG and actual readback agree with ClientHeight.
+E72	5516	PROPERTY: Form.ClientWidth	PASS	Read-only LONG client width agrees with Width.
+E73	5552	PROPERTY: Form.ClientHeight	PASS	Read-only LONG client height agrees with Height.
+E74	5588	PROPERTY: Form.Enabled	REVIEW	No event claim may conflict with focus/activation notifications on disable; distinguish direct and indirect events.
+E75	5624	PROPERTY: Form.Visible	REVIEW	Visibility defaults and creation explicit; modal and runtime slot behavior need reconciliation.
+E76	5672	PROPERTY: Form.Resizable	PASS	Style restrictions and default sizing frame explicit.
+E77	5711	PROPERTY: Form.SystemMenu	REVIEW	SystemMenu FALSE with omitted MinButton/MaxButton conflicts with TRUE defaults on WINDOW/MDI styles.
+E78	5751	PROPERTY: Form.MinButton	REVIEW	SystemMenu must be TRUE wording appears to apply even when MinButton FALSE; reconcile default dependency.
+E79	5783	PROPERTY: Form.MaxButton	REVIEW	Same SystemMenu dependency issue as MinButton.
+E80	5813	PROPERTY: Form.KeyControl	PASS	MDI routing option and declaration-only default explicit.
+E81	5840	PROPERTY: Form.ScrollBars	PASS	MDI-only scrollbars and default explicit.
+E82	5865	PROPERTY: Form.MousePointer	REVIEW	Dynamic property error number unspecified; reconcile pointer constants and error policy.
+E83	5902	PROPERTY: Form.Icon	REVIEW	Duplicate resourceID/wholeNumberExpression syntax; declaration-time expression eligibility and missing resource behavior cross-check.
+E84	5933	PROPERTY: Form.Picture	REVIEW	Packaged module resource allowance differs from Icon resourcepack-only rule; reconcile resource policy.
+E85	5964	PROPERTY: Form.PictureMode	PASS	Four INTEGER mappings, default and repaint behavior explicit.
+E86	6003	PROPERTY: Form.Font / Control.Font	REVIEW	Font stock tokens and inheritance explicit but ENHTEXT fixed font and TABBEDPANEL family restrictions need reconciliation.
+E87	6041	PROPERTY: Form.FontName / Control.FontName	PASS	Empty family selection, fallback and effective readback explicit.
+E88	6055	PROPERTY: Form.FontSize / Control.FontSize	REVIEW	Rounded LONG effective point size lacks tie rule for fractional readback; distinguish stock zero request from effective result.
+E89	6071	PROPERTY: Form.FontBold / Control.FontBold	PASS	Bold request and effective Boolean fallback explicit.
+E90	6086	PROPERTY: Form.FontItalic / Control.FontItalic	PASS	Italic request and effective Boolean fallback explicit.
+E91	6101	PROPERTY: Form.FontUnderline / Control.FontUnderline	PASS	Underline request and effective Boolean fallback explicit.
+E92	6116	PROPERTY: Form.FontStrikeout / Control.FontStrikeout	PASS	Strikeout and shared unsupported-operation policy explicit.
+E93	6137	PROPERTY: Form.ActiveControl	REVIEW	Runtime array control identity string ambiguity; shared geometry contract cross-check.
+E94	6167	PROPERTY: Control.TabOrder	PASS	Nonnegative LONG order, stable ties and active-page traversal explicit.
+E95	6182	PROPERTY: Control.Parent	REVIEW	Runtime parent slot identity ambiguity; inferred and explicit containment cross-check.
+E96	6193	PROPERTY: Control.TextAlign	REVIEW	TEXTBOX alignment eligibility and unsupported native operation need family reconciliation.
+E97	6207	PROPERTY: Control.AutoSize	REVIEW	Enabling AutoSize implies measurement; WordWrap toggling and geometry remeasurement triggers not fully specified.
+E98	6223	PROPERTY: Control.WordWrap (LABEL)	PASS	Label-only wrap, long-word behavior and AutoSize interaction explicit.
+E99	6240	PROPERTY: Control.Default / Control.Cancel	PASS	Default/Cancel exclusivity and key consumption rules explicit.
+E100	6263	PROPERTY: Control.BackStyle	PASS	Label-only transparency, default and invalidation explicit.
+E101	6277	PROPERTY: Control.SmallChange	PASS	Positive LONG increment, clamping and error 5 explicit.
+E102	6288	PROPERTY: Control.TopIndex	REVIEW	Empty-list assignment behavior not specified despite -1 readback.
+E103	6300	PROPERTY: Control.ReadOnly / Control.Masked	REVIEW	ReadOnly user editing vs programmatic Cut/Paste and ENHTEXT applicability cross-check.
+E104	6313	PROPERTY: Control.PictureWidth / Control.PictureHeight	PASS	Intrinsic image dimensions independent of canvas, zero without picture.
+E105	6324	PROPERTY: Control.SelectedPath	PASS	Native selected path, empty sentinel and no CURDIR mutation explicit.
 E106	6338	PROPERTY: Control.BackColor / Control.ForeColor	PENDING	Independent review pending.
 E107	6370	PROPERTY: Control.Border	PENDING	Independent review pending.
 E108	6410	PROPERTY: Control.Caption	PENDING	Independent review pending.

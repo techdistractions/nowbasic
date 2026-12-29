@@ -5,3 +5,7 @@ Baseline 54dbf42a35c9cf03bd53f1daccf189875796e829. Scope 336 canonical entries; 
 ## Second tranche E25–E61
 
 Read complete normative entries excluding illustrative fragments. {"PASS":28,"REVIEW":33,"PENDING":275}. REVIEW denotes cross-reference question or potential defect, not confirmed failure. No master changes. Next E62 onward.
+
+## Third tranche E62–E105
+
+Complete normative entries inspected, including intervening shared colour and geometry contracts. {"PASS":52,"REVIEW":53,"PENDING":231}. No master changes. Next E106 onward.
