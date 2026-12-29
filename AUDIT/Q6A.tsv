@@ -23,43 +23,43 @@ E21	1966	PROPERTY: Form.Style = POPUP	REVIEW	POPUP modal owner restoration unspe
 E22	2057	PROPERTY: Form.Style = CHILD	PASS	CHILD ownership and excluded methods explicit.
 E23	2144	PROPERTY: Form.Style = MDIPARENT	PASS	MDIPARENT startup and ownership explicit.
 E24	2219	PROPERTY: Form.Style = MDICHILD	PASS	MDICHILD ownership and state constraints explicit.
-E25	2340	CONTROL: LABEL	PENDING	Independent review pending.
-E26	2395	CONTROL: BUTTON	PENDING	Independent review pending.
-E27	2459	CONTROL: CONSOLE	PENDING	Independent review pending.
-E28	2520	CONTROL: BUTTONSTRIP	PENDING	Independent review pending.
-E29	2645	CONTROL: TABBEDPANEL	PENDING	Independent review pending.
-E30	2809	CONTROL: TEXTBOX	PENDING	Independent review pending.
-E31	2919	CONTROL: ENHTEXT	PENDING	Independent review pending.
-E32	3012	CONTROL: LISTBOX	PENDING	Independent review pending.
-E33	3118	CONTROL: TREE	PENDING	Independent review pending.
-E34	3217	CONTROL: COMBOBOX	PENDING	Independent review pending.
-E35	3289	CONTROL: SCROLLBAR	PENDING	Independent review pending.
-E36	3359	CONTROL: DRIVELIST	PENDING	Independent review pending.
-E37	3420	CONTROL: DIRLIST	PENDING	Independent review pending.
-E38	3480	CONTROL: FILELIST	PENDING	Independent review pending.
-E39	3543	CONTROL: PICTUREBOX	PENDING	Independent review pending.
-E40	3799	CONTROL: GRID	PENDING	Independent review pending.
-E41	3942	CONTROL: ADLIB	PENDING	Independent review pending.
-E42	3995	CONTROL: CHECKBOX	PENDING	Independent review pending.
-E43	4056	CONTROL: RADIO	PENDING	Independent review pending.
-E44	4131	CONTROL: FRAME	PENDING	Independent review pending.
-E45	4197	CONTROL: PANEL	PENDING	Independent review pending.
-E46	4265	CONTROL: TIMER	PENDING	Independent review pending.
-E47	4310	CONTROL: MENU	PENDING	Independent review pending.
-E48	4358	CONTROL: CONTEXTMENU	PENDING	Independent review pending.
-E49	4410	CONTROL: SUBMENU	PENDING	Independent review pending.
-E50	4438	CONTROL: MENUITEM	PENDING	Independent review pending.
-E51	4470	CONTROL: SEPARATOR	PENDING	Independent review pending.
-E52	4502	EVENT: Form.Load	PENDING	Independent review pending.
-E53	4550	EVENT: Form.Resize	PENDING	Independent review pending.
-E54	4596	EVENT: Form.Closing	PENDING	Independent review pending.
-E55	4653	EVENT: Form.KeyDown	PENDING	Independent review pending.
-E56	4723	EVENT: Form.KeyPress	PENDING	Independent review pending.
-E57	4777	EVENT: Form.KeyUp	PENDING	Independent review pending.
-E58	4823	EVENT: Click	PENDING	Independent review pending.
-E59	4869	EVENT: Hover	PENDING	Independent review pending.
-E60	4892	EVENT: Change	PENDING	Independent review pending.
-E61	4939	EVENT: Secondary form and interactive-control events	PENDING	Independent review pending.
+E25	2340	CONTROL: LABEL	PASS	Noneditable label, Click and focus exclusion consistent.
+E26	2395	CONTROL: BUTTON	REVIEW	Icon and Picture simultaneous declaration precedence unspecified.
+E27	2459	CONTROL: CONSOLE	REVIEW	Comma print-zone boundary and trailing comma behavior not fully specified.
+E28	2520	CONTROL: BUTTONSTRIP	REVIEW	Initial Value before first click unspecified; missing icon interaction needs cross-reference.
+E29	2645	CONTROL: TABBEDPANEL	REVIEW	Value setter not explicit; empty page focus may remain on hidden child; nesting ceiling needs justification.
+E30	2809	CONTROL: TEXTBOX	REVIEW	WordWrap and HScroll interaction and writable geometry readback require reconciliation.
+E31	2919	CONTROL: ENHTEXT	REVIEW	Fixed CR/LF and OEM font wording, shared focus events and read-only applicability need reconciliation.
+E32	3012	CONTROL: LISTBOX	REVIEW	MultiSelect Value/Text selection and mutation behavior need common property cross-check.
+E33	3118	CONTROL: TREE	REVIEW	Value=-1 exception to invalid ID rule; ID allocation and hidden-node selection unspecified; LISTBOX implementation prescription.
+E34	3217	CONTROL: COMBOBOX	REVIEW	RemoveItem selection rule may change selection when removing unrelated row; invalid index contract cross-check.
+E35	3289	CONTROL: SCROLLBAR	PASS	Positive step values, clamp and user Change explicit; common range contract cross-check pending.
+E36	3359	CONTROL: DRIVELIST	REVIEW	Refresh selection preservation and native volume default cross-check.
+E37	3420	CONTROL: DIRLIST	REVIEW	Refresh selection and CURDIR side effects need cross-check.
+E38	3480	CONTROL: FILELIST	REVIEW	Pattern assignment and refresh selection need cross-check.
+E39	3543	CONTROL: PICTUREBOX	REVIEW	Resize initializes white rather than BackColor; unsupported rotation/scale and non-1bpp blit behavior need cross-check.
+E40	3799	CONTROL: GRID	REVIEW	Initial selection and TAB at final cell unspecified; native EDIT child is implementation prescription.
+E41	3942	CONTROL: ADLIB	REVIEW	ADLIB channel allocation and Enabled playback behavior require review for abstraction.
+E42	3995	CONTROL: CHECKBOX	PASS	Boolean values agree with canonical constants; independent option and Click explicit.
+E43	4056	CONTROL: RADIO	REVIEW	Moving selected radio to another group does not explicitly resolve existing TRUE member.
+E44	4131	CONTROL: FRAME	REVIEW	Geometry-based containment ambiguity for overlapping containers; explicit nesting cross-check.
+E45	4197	CONTROL: PANEL	REVIEW	Same containment ambiguity as FRAME; effective visibility vs stored property needs cross-check.
+E46	4265	CONTROL: TIMER	REVIEW	Timer initial Enabled and interval changes while running unspecified.
+E47	4310	CONTROL: MENU	PASS	Menu grammar and event ownership explicit.
+E48	4358	CONTROL: CONTEXTMENU	REVIEW	Show coordinate origin and runtime conditional mnemonic clashes unspecified.
+E49	4410	CONTROL: SUBMENU	PASS	Sibling mnemonic scope and shared Enabled state explicit.
+E50	4438	CONTROL: MENUITEM	REVIEW	Runtime Caption assignment can introduce mnemonic conflicts; validation unspecified.
+E51	4470	CONTROL: SEPARATOR	REVIEW	SEPARATOR described only in SUBMENU although CONTEXTMENU permits direct separator.
+E52	4502	EVENT: Form.Load	REVIEW	Load once for retained static form; runtime slot reload lifetime cross-check needed.
+E53	4550	EVENT: Form.Resize	PASS	Resize signature, current dimensions and recursion suppression explicit.
+E54	4596	EVENT: Form.Closing	PASS	Cancel writeback, explicit shutdown and reentry explicit.
+E55	4653	EVENT: Form.KeyDown	PASS	Logical key codes, modifiers and observational timing explicit.
+E56	4723	EVENT: Form.KeyPress	REVIEW	Duplicated word character; byte encoding relationship needs cross-check.
+E57	4777	EVENT: Form.KeyUp	PASS	Key release observational semantics and LastKey retention explicit.
+E58	4823	EVENT: Click	PASS	Click family list and BUTTONSTRIP signature consistent.
+E59	4869	EVENT: Hover	PASS	Hover reset and logical numbering explicit.
+E60	4892	EVENT: Change	REVIEW	Synchronous text changes may recurse; family-specific programmatic notification scope needs cross-check.
+E61	4939	EVENT: Secondary form and interactive-control events	REVIEW	ENHTEXT focus events excluded despite shared editor contract; lifecycle suppression cross-check.
 E62	5036	EVENT: Tick	PENDING	Independent review pending.
 E63	5173	PROPERTY: Form.BackColor / Form.ForeColor	PENDING	Independent review pending.
 E64	5196	PROPERTY: Form.Caption	PENDING	Independent review pending.
