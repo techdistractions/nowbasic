@@ -684,8 +684,7 @@ Description
 
 
 Inputs
-    The source operand is a literal resource-pack filename. Names must already
-    be declared and values must satisfy the documented resource contract.
+    The source operand is a literal resource-pack filename.
 
 Notes
     An application requires access to its declared resource pack at run time.
@@ -2430,8 +2429,7 @@ Events
 
 Methods
     SetFocus(), Move(), LoadIcon() and LoadPicture(). LoadIcon accepts icon
-    resource IDs or ICO filenames. LoadPicture accepts bitmap resource IDs,
-    INTEGER resource IDs and BMP filenames.
+    resource IDs or ICO filenames. LoadPicture accepts bitmap resource IDs and BMP filenames.
 
 Example
 ' Illustrative fragment: Controls Button
@@ -2539,7 +2537,7 @@ Properties
     defines a separator; a separate Separators declaration is not required.
 
     Optional declaration-only:
-        ToolTips, BtnBackColor, Separators, Left, Top, Width, Height, TabStop.
+        ToolTips, BtnBackColor, Separators.
 
         ToolTips is positional with Icons. A blank entry suppresses the tooltip
         for that physical cell.
@@ -2553,13 +2551,13 @@ Properties
         every listed zero-based physical cell must also have icon ID 0. New
         source should use icon ID 0 alone.
 
-    Declaration-only:
+    Declaration and run-time read/write:
         BackColor. This is the background of the toolbar/strip itself. DEFAULT
         uses the classic light-gray toolbar face; RGB() and supported
         system-colour tokens select a custom strip background.
 
     Declaration and run-time read/write:
-        Enabled, Visible.
+        Enabled, Visible, Left, Top, Width, Height, TabStop.
 
     Read-only:
         ButtonCount (RO). Number of clickable buttons. Separators are excluded.
@@ -2828,7 +2826,7 @@ Properties
         BackColor, ForeColor.
 
     Declaration and run-time read/write:
-        Text, SelStart, SelLength, Modified.
+        Text, SelStart, SelLength, Modified, MaxLength, WordWrap, AcceptTab.
 
     Run-time read-only:
         SelText$ (RO), LineCount (RO), CurrentLine (RO),
@@ -2841,7 +2839,7 @@ Properties
         Left, Top, Width, Height.
 
     Declaration-only:
-        MaxLength, Multiline, VScroll, HScroll, WordWrap, AcceptTab.
+        Multiline, VScroll, HScroll.
 
     ReadOnly and Masked are declaration and run-time read/write Boolean
     properties; Masked is limited to single-line TEXTBOX. TabStop follows the
@@ -3033,10 +3031,10 @@ Properties
 
     Run-time read/write:
         Item$(index). Zero-based indexed row text. The index accepts a compatible
-        INTEGER expression.
+        INTEGER or LONG expression.
         Selected(index). For a LISTBOX declared MultiSelect = TRUE, reads or sets
-        the selected state of one zero-based row. Index and setter value accept
-        compatible INTEGER expressions; reads return canonical TRUE/FALSE.
+        the selected state of one zero-based row. The index accepts INTEGER or LONG expressions; the setter accepts
+        compatible INTEGER Boolean expressions; reads return canonical TRUE/FALSE.
 
     Declaration and run-time read/write:
         Enabled, Visible.
@@ -3302,10 +3300,10 @@ Properties
         Value.
 
     Declaration and run-time read/write:
-        Maximum, Enabled, Visible.
+        Maximum, LargeChange, Enabled, Visible.
 
     Declaration-only:
-        Orientation, LargeChange.
+        Orientation.
     Common declaration and run-time read/write:
         Left, Top, Width, Height, TabStop.
 
@@ -3560,6 +3558,8 @@ Properties
 
     Declaration-only:
         Picture
+
+    Declaration and run-time read/write:
         Left
         Top
         Width
@@ -3700,7 +3700,7 @@ Methods
         Optional Scale is 1 or 2 and defaults to 1; Scale = 2 performs the same
         fixed 2x presentation as BlitTile2X after quarter-turn selection, so
         rotation and 2x scaling compose without duplicate artwork. The selected
-        tile must be square and no larger than 32x32 pixels. Rotation 0 uses the
+        tile must be square. Rotation 0 uses the
         normal tile path; 90/180/270 rotate the selected monochrome image and
         apply the destination PictureBox BlitMode, ForeColor and BackColor.
 
@@ -4875,7 +4875,7 @@ Syntax
 
 Description
     Runs when a TEXTBOX, ENHTEXT, editable COMBOBOX, LISTBOX, SCROLLBAR,
-    DRIVELIST, DIRLIST or FILELIST changes. Target-specific notification
+    DRIVELIST, DIRLIST, FILELIST, TREE, GRID or TABBEDPANEL changes. Target-specific notification
     mechanisms must preserve the documented event behaviour.
 
 Properties
@@ -4890,7 +4890,7 @@ Events
 Example
 ' Illustrative fragment: Events Change
 GLOBAL DocText AS STRING * 127
-GLOBAL Selected AS INTEGER
+GLOBAL Selected AS LONG
 
 
 FORM MainForm
@@ -4925,6 +4925,7 @@ Syntax
     SUB ComboBoxName.LostFocus() ... END SUB
     SUB ComboBoxName.DropDown() ... END SUB
     SUB ListBoxName.DoubleClick() ... END SUB
+    SUB TreeName.DoubleClick() ... END SUB
 
 Description
     Activate and Deactivate observe native form activation transitions. Move
@@ -4935,7 +4936,7 @@ Description
 Properties
     These event procedures accept no parameters and return no value. Event
     ownership is strict: form events must name a declared FORM, focus events
-    must name a declared TEXTBOX, and DoubleClick must name a declared LISTBOX.
+    must name a declared TEXTBOX or COMBOBOX, and DoubleClick must name a declared LISTBOX or TREE.
     A mismatched owner or a parameterised handler is a compile-time error.
 
 Events
@@ -5957,12 +5958,13 @@ Events
 
 Example
 ' Illustrative fragment: Form Properties Picturemode
+' Requires DEMO.BMP in the current directory.
 GLOBAL ModeValue AS INTEGER
 
 
 FORM MainForm
     Caption = "Picture mode"
-    Picture = LoadPicture(200)
+    Picture = LoadPicture("DEMO.BMP")
     PictureMode = CENTER
 END FORM
 
@@ -6124,7 +6126,7 @@ Shared property contract
     The entries below supplement family-specific lists in CONTROLS. A visual
     control supports read/write Left, Top, Width and Height, including after
     creation, unless a family explicitly has no runtime geometry. Width and
-    Height are positive INTEGER pixel sizes. Left and Top are signed INTEGER
+    Height are positive LONG pixel sizes. Left and Top are signed LONG
     pixels; explicitly nested controls use their container's client origin.
     Legacy FRAME/PANEL inferred children declared at FORM level retain their
     form-relative source coordinates for compatibility; moving the parent
@@ -6264,7 +6266,7 @@ Applies to
     LISTBOX only.
 
 Description
-    Run-time read/write INTEGER first visible zero-based item, -1 when empty.
+    Run-time read/write LONG first visible zero-based item, -1 when empty.
     A nonempty list clamps assignments to a valid item and scrolls as far as
     the native list permits. Readback returns the actual first visible row.
     Assigning TopIndex does not select a row or synthesize Change.
@@ -6466,7 +6468,7 @@ Syntax
 Description
     Supplies one or more NBR bitmap-glyph resource IDs for fixed BUTTONSTRIP
     cells. Entries are separated by `|`. Every clickable cell requires a nonzero
-    ID. A zero ID is reserved for a cell listed in Separators.
+    ID. A zero ID defines a separator; Separators is optional and validates zero-ID cells.
 
 Properties
     Required declaration-only. Icons cannot be read, inserted, removed or
@@ -6499,14 +6501,14 @@ Syntax
     StringVariable = ControlName.Text
 
 Description
-    Represents editable text for TEXTBOX/COMBOBOX DROPDOWN and the current
+    Represents editable text for TEXTBOX/ENHTEXT/COMBOBOX DROPDOWN and the current
     displayed selection text for LISTBOX, COMBOBOX DROPDOWNLIST, DRIVELIST,
-    DIRLIST and FILELIST.
+    DIRLIST, FILELIST and TREE.
 
 Properties
-    TEXTBOX: declaration and run-time read/write.
+    TEXTBOX and ENHTEXT: declaration and run-time read/write.
     COMBOBOX DROPDOWN: run-time read/write. COMBOBOX DROPDOWNLIST: Text (RO).
-    LISTBOX, DRIVELIST, DIRLIST and FILELIST: Text (RO), run-time read-only.
+    LISTBOX, DRIVELIST, DIRLIST, FILELIST and TREE: Text (RO), run-time read-only.
     The list controls derive Text from their current Value; assigning their
     Text property is rejected.
 
@@ -6681,7 +6683,7 @@ Syntax
 
 Description
     Limits the number of editable characters accepted by the TEXTBOX. The
-    default is 127. Insufficient resources must be reported explicitly.
+    default is 127 for TEXTBOX and 32700 for ENHTEXT. Insufficient resources must be reported explicitly.
     MaxLength specifies an editing limit, not an allocation strategy.
 
 Properties
@@ -6716,7 +6718,7 @@ Description
     The default is FALSE. ENHTEXT fixes this behavior to TRUE.
 
 Properties
-    BOOLEAN, declaration and runtime read/write. Multiline cannot be read or changed after the
+    BOOLEAN, declaration-only. Multiline cannot be read or changed after the
     TEXTBOX has been created.
 
 Example
@@ -6747,7 +6749,7 @@ Description
     Set Multiline = TRUE when using VScroll. ENHTEXT fixes VScroll to TRUE.
 
 Properties
-    BOOLEAN, declaration and runtime read/write. VScroll cannot be read or changed at run time.
+    BOOLEAN, declaration-only. VScroll cannot be read or changed at run time.
 
 Example
 ' Illustrative fragment: Control Properties Vscroll
@@ -6796,7 +6798,7 @@ Description
     ENHTEXT fixes WordWrap to FALSE.
 
 Properties
-    BOOLEAN, declaration-only.
+    BOOLEAN, declaration and run-time read/write.
 
 PROPERTY: Control.AcceptTab
 ---------------------------
@@ -6814,7 +6816,7 @@ Description
     TabWidth. Default FALSE.
 
 Properties
-    BOOLEAN, declaration-only.
+    BOOLEAN, declaration and run-time read/write.
 
 
 PROPERTY: Control.TabWidth
@@ -6835,17 +6837,17 @@ Description
     does not expand tab characters loaded from a file.
 
 Properties
-    INTEGER, declaration-only.
+    LONG, declaration and run-time read/write.
 
 PROPERTY: Control.SelStart
 --------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.SelStart = wholeNumberExpression
-    integerVariable = TextBoxName.SelStart
+    longVariable = TextBoxName.SelStart
 
 Description
     Sets or returns the zero-based character position at the beginning of the
@@ -6858,11 +6860,11 @@ PROPERTY: Control.SelLength
 ---------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.SelLength = wholeNumberExpression
-    integerVariable = TextBoxName.SelLength
+    longVariable = TextBoxName.SelLength
 
 Description
     Sets or returns the number of selected characters. Values are clamped to
@@ -6875,7 +6877,7 @@ PROPERTY: Control.SelText$
 --------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     stringVariable = TextBoxName.SelText$
@@ -6891,14 +6893,14 @@ PROPERTY: Control.Modified
 --------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.Modified = integerExpression | TRUE | FALSE
     integerVariable = TextBoxName.Modified
 
 Description
-    Returns the native EDIT dirty flag. Assign FALSE after a successful load or
+    Returns the editor dirty flag. Assign FALSE after a successful load or
     save, or TRUE when application logic must force a pending-save state.
     LoadText and SaveText clear the flag after success.
 
@@ -6910,7 +6912,7 @@ PROPERTY: Control.LineCount
 ---------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     longVariable = TextBoxName.LineCount
@@ -6925,7 +6927,7 @@ PROPERTY: Control.CurrentLine
 -----------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     longVariable = TextBoxName.CurrentLine
@@ -6940,7 +6942,7 @@ PROPERTY: Control.CurrentColumn
 -------------------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     longVariable = TextBoxName.CurrentColumn
@@ -6958,9 +6960,9 @@ Applies to
     Visual controls only.
 
 Syntax
-    Left = signedInteger
+    Left = signedWholeNumber
     ControlName.Left = wholeNumberExpression
-    integerVariable = ControlName.Left
+    longVariable = ControlName.Left
 
 Description
     Sets the control's initial horizontal position in pixels relative to its
@@ -6990,9 +6992,9 @@ Applies to
     Visual controls only.
 
 Syntax
-    Top = signedInteger
+    Top = signedWholeNumber
     ControlName.Top = wholeNumberExpression
-    integerVariable = ControlName.Top
+    longVariable = ControlName.Top
 
 Description
     Sets the control's initial vertical position in pixels relative to its form
@@ -7024,9 +7026,9 @@ Applies to
     Visual controls only.
 
 Syntax
-    Width = positiveInteger
+    Width = positiveWholeNumber
     ControlName.Width = wholeNumberExpression
-    integerVariable = ControlName.Width
+    longVariable = ControlName.Width
 
 Description
     Sets the control's initial width in pixels.
@@ -7057,9 +7059,9 @@ Applies to
     Visual controls only.
 
 Syntax
-    Height = positiveInteger
+    Height = positiveWholeNumber
     ControlName.Height = wholeNumberExpression
-    integerVariable = ControlName.Height
+    longVariable = ControlName.Height
 
 Description
     Sets the control's initial height in pixels.
@@ -7087,14 +7089,14 @@ PROPERTY: Control.TabStop
 -------------------------
 
 Applies to
-    Windowed controls except PANEL.
+    Windowed controls except PANEL and PICTUREBOX.
 
 Syntax
     TabStop = TRUE | FALSE
 
 Description
     Selects whether keyboard Tab navigation may stop on the control. Input
-    controls default to TRUE; LABEL, FRAME and PICTUREBOX default to FALSE.
+    controls default to TRUE; LABEL and FRAME default to FALSE. PICTUREBOX has fixed FALSE TabStop.
     PANEL, TIMER and ADLIB do not support TabStop.
 
 Properties
@@ -7220,17 +7222,18 @@ PROPERTY: Control.Value
 -----------------------
 
 Syntax
-    Value = integer | TRUE | FALSE
-    ControlName.Value = integerExpression | TRUE | FALSE
-    IntegerVariable = ControlName.Value
+    Value = wholeNumber | TRUE | FALSE
+    ControlName.Value = wholeNumberExpression | TRUE | FALSE
+    WholeNumberVariable = ControlName.Value
 
 Description
     Represents selection or position for LISTBOX, SCROLLBAR, DRIVELIST,
-    DIRLIST and FILELIST, and Boolean state for CHECKBOX and RADIO.
+    DIRLIST, FILELIST and TREE, and Boolean state for CHECKBOX and RADIO.
 
 Properties
     LISTBOX, SCROLLBAR, DRIVELIST, DIRLIST and FILELIST: declaration and
-    run-time read/write INTEGER.
+    run-time read/write LONG.
+    TREE: run-time read/write LONG logical node ID; -1 means no selection.
     CHECKBOX and RADIO: declaration and run-time read/write Boolean/INTEGER.
     BUTTONSTRIP: Value (RO), run-time read-only; -1 before selection and then
     the zero-based selected cell.
@@ -7305,6 +7308,11 @@ Example
 ' Illustrative fragment: Expanded Scrollbar Capacity
 FORM MainForm
     SCROLLBAR PositionBar
+        Orientation = HORIZONTAL
+        Left = 10
+        Top = 10
+        Width = 180
+        Height = 20
         Maximum = 100
     END SCROLLBAR
 END FORM
@@ -7535,7 +7543,7 @@ PROPERTY: Control.Picture
 -------------------------
 
 Applies to
-    PICTUREBOX only in this control section.
+    PICTUREBOX and BUTTON (bitmap initializer only for BUTTON).
 
 Syntax
     Picture = LoadPicture(resourceID | "file.bmp")
@@ -7787,15 +7795,15 @@ METHOD: LoadIcon
 ----------------
 
 Syntax
-    FormOrPictureBox.LoadIcon(integerExpression | stringExpression)
+    FormOrButtonOrPictureBox.LoadIcon(wholeNumberExpression | stringExpression)
 
 Description
-    Loads an application-supplied resource icon into a form or PICTUREBOX.
+    Loads an application-supplied resource icon into a form, BUTTON or PICTUREBOX.
     Numbered built-in application icons are not provided. Missing IDs preserve
-    the form core icon or leave a PICTUREBOX empty. ICO filenames are also accepted.
+    the form core icon or leave a PICTUREBOX empty or BUTTON text-only. ICO filenames are also accepted.
 
 Inputs
-    The argument is one compatible INTEGER resource expression or STRING
+    The argument is one compatible INTEGER or LONG resource expression or STRING
     filename expression. It is evaluated once before the image load.
 
 Example
@@ -7829,18 +7837,18 @@ METHOD: LoadPicture
 -------------------
 
 Syntax
-    FormOrButtonOrPictureBox.LoadPicture(integerExpression | stringExpression)
+    FormOrButtonOrPictureBox.LoadPicture(wholeNumberExpression | stringExpression)
 
 Description
     Loads an application-supplied bitmap resource or BMP file into a form, BUTTON
     or PICTUREBOX. BUTTON uses the same compact image-button painter as LoadIcon;
     the bitmap is drawn at native size and clipped to the button. NowBasic supplies
-    no built-in bitmap, and the former built-in
+    no built-in bitmap.
     A missing ID safely produces no image. Relative
     filenames are resolved from the process current directory.
 
 Inputs
-    The argument is one compatible INTEGER resource expression or STRING
+    The argument is one compatible INTEGER or LONG resource expression or STRING
     filename expression. It is evaluated once before the image load.
 
 Example
@@ -7909,19 +7917,19 @@ METHOD: Cut
 -----------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.Cut()
 
 Description
-    Copies the selected text as CF_TEXT and removes it from the control.
+    Copies the selected text to the text clipboard and removes it from the control.
 
 METHOD: Copy
 ------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.Copy()
@@ -7933,7 +7941,7 @@ METHOD: Paste
 -------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.Paste()
@@ -7945,19 +7953,19 @@ METHOD: SelectAll
 -----------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.SelectAll()
 
 Description
-    Selects all current text using the native EDIT selection message.
+    Selects all current text.
 
 METHOD: GotoLine
 ----------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.GotoLine(oneBasedLineExpression)
@@ -7970,13 +7978,13 @@ METHOD: ScrollToCaret
 ---------------------
 
 Applies to
-    TEXTBOX only.
+    TEXTBOX and ENHTEXT.
 
 Syntax
     TextBoxName.ScrollToCaret()
 
 Description
-    Requests native EDIT scrolling so the current caret or selection is
+    Requests editor scrolling so the current caret or selection is
     visible.
 
 Example
@@ -8536,7 +8544,7 @@ Syntax
     MDIParent.CloseActive()
 
 Description
-    Closes the active MDI child.
+    Requests closure of the active MDI child, subject to Form.Closing cancellation.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -8572,7 +8580,7 @@ Syntax
     MDIParent.CloseAll()
 
 Description
-    Closes every MDI child.
+    Requests closure of every MDI child, subject to each child's Form.Closing cancellation.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
