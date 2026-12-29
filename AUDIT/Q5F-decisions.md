@@ -1,0 +1,3 @@
+# Q5F behavioural decisions
+
+The owner authorised audit corrections. This tranche explicitly selects previously underspecified boundary rules: error 5 for negative counts, invalid byte values, empty Asc input, short CVI/CVL input; zero counts return empty strings; substring requests clip to available text. CINT/CLNG range checks follow truncation. DO has at most one test; SELECT evaluates once and takes first match. MKI/MKL and CVI/CVL use little-endian signed representations. These are specification decisions, not evidence of existing compiler behaviour. Verify implementation compatibility separately. INPUT$ nested expression capacity, GET/PUT representation, file status and other unresolved contracts remain open.

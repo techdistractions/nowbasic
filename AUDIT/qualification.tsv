@@ -187,154 +187,154 @@ E185	entry	8826	STATEMENT: REDIM	PASS	PASS	Dynamic resize, preserve overlap, typ
 E186	entry	8867	STATEMENT: ERASE	PASS	PASS	Dynamic storage release, BYREF identity, fixed error9 and unallocated bounds consistent.
 E187	entry	8900	STATEMENT: IF / ELSEIF / ELSE	PASS	PASS	INTEGER/LONG truth and exclusive branch selection.
 E188	entry	8921	STATEMENT: FOR / NEXT	PASS	PASS	Checked entry conversion, once-only evaluation, signed step, terminal overflow and recursive state defined.
-E189	entry	8975	STATEMENT: DO / LOOP	PASS	AMBIGUOUS	Pre/post condition grammar permits both tests; clarify exclusivity and condition types.
-E190	entry	8997	STATEMENT: EXIT FOR	PASS	PASS	Nearest active FOR exit.
-E191	entry	9020	STATEMENT: EXIT DO	PASS	PASS	Nearest active DO exit.
-E192	entry	9045	STATEMENT: SELECT CASE	PASS	AMBIGUOUS	INTEGER/LONG inclusive ranges clear; first matching branch and expression evaluation frequency unspecified here.
-E193	entry	9068	STATEMENT: GOTO and labels	PASS	PASS	Procedure-local label transfer.
-E194	entry	9084	STATEMENT: ON ERROR GOTO	PASS	PASS	Invocation-local handlers, outward propagation, active-handler exclusion and automatic continuation defined.
-E195	entry	9141	STATEMENT: ERROR	PASS	PASS	Positive INTEGER error and common propagation path.
-E196	entry	9178	STATEMENT: RESUME	PASS	PASS	Retry/next/label boundaries and clearing active error defined.
-E197	entry	9248	STATEMENT: EXIT SUB	PASS	PASS	Immediate SUB return; RETURN excluded.
-E198	entry	9266	STATEMENT: EXIT FUNCTION	PASS	PASS	Immediate FUNCTION return retaining result.
-E199	entry	9293	STATEMENT: Procedure and function calls	PASS	PASS	Statement/expression parentheses and left-to-right evaluation defined.
-E200	entry	9332	STATEMENT: SPLIT statement	PASS	AMBIGUOUS	Missing destination handling, excess tokens and empty delimiter semantics need cross-reference.
-E201	entry	9352	STATEMENT: RANDOMIZE	PASS	AMBIGUOUS	Seed type and reproducibility contract unspecified here.
-E202	entry	9372	STATEMENT: Shell	PASS	PASS	Asynchronous launch, quoted token handling and launch failure.
-E203	entry	9385	STATEMENT: Shell Wait	PASS	PASS	Wait until termination, cooperative responsiveness and quoted executable token.
-E204	entry	9414	STATEMENT: MSGBOX call statement	PASS	PASS	Mandatory STRING text, button enum, optional title and discarded result.
-E205	entry	9444	STATEMENT: END	PASS	PASS	Q5B: END optional exit expression agrees with App.Exit contract. Specification inspection only.
-E206	entry	9460	STATEMENT: App.Close	PASS	PASS	Explicit zero exit alias consistent.
-E207	entry	9478	STATEMENT: USESUBMENU	PASS	PASS	Existing submenu reference, cycle rejection and display-time materialization.
-E208	entry	9513	STATEMENT: OPEN	PASS	PASS	Q5C: Removed fixed raw device-number ceilings. Specification inspection only.
-E209	entry	9548	STATEMENT: CLOSE	PASS	PASS	Single channel or all channels close.
-E210	entry	9564	STATEMENT: PRINT #	PASS	PASS	Typed text output, CRLF, semicolon suppression and positive whole channel.
-E211	entry	9607	STATEMENT: INPUT #	PASS	AMBIGUOUS	DOS CRLF wording should specify portable record handling; EOF behavior defined for final value. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-E212	entry	9633	STATEMENT: LINE INPUT #	PASS	AMBIGUOUS	Line terminator consumption and capacity behavior require cross-reference.
-E213	entry	9653	STATEMENT: GET #	PASS	AMBIGUOUS	Binary scalar representation and short-read behavior require cross-reference.
-E214	entry	9674	STATEMENT: PUT #	PASS	PASS	Binary typed output and device STRING no-prefix exception.
-E215	entry	9697	STATEMENT: SEEK #	PASS	AMBIGUOUS	Position origin, negative and beyond-end behavior unspecified here.
-E216	entry	9721	FUNCTION: UBOUND / LBOUND	PASS	PASS	LONG bounds, unallocated -1, BYREF identity and no mutation.
-E217	entry	9751	FUNCTION: MsgBox	PASS	PASS	INTEGER result and optional button/title arguments.
-E218	entry	9783	FUNCTION: InputBox$	PASS	AMBIGUOUS	Cancel result and receiving capacity unspecified here.
-E219	entry	9800	FUNCTION: OpenFileDialog$	PASS	AMBIGUOUS	Existing-file selection and cancel clear; receiving capacity in nested expressions needs clarification.
-E220	entry	9828	FUNCTION: SaveFileDialog$	PASS	AMBIGUOUS	No overwrite/create side effect clear; receiving capacity in nested expressions needs clarification.
-E221	entry	9859	FUNCTION: Date$	PASS	AMBIGUOUS	Date text format unspecified here.
-E222	entry	9876	FUNCTION: Time$	PASS	AMBIGUOUS	Time text format unspecified here.
-E223	entry	9893	FUNCTION: Command$	PASS	PASS	Q5D: Host launch arguments without bootstrap assumptions. Specification inspection only.
-E224	entry	9923	FUNCTION: RuntimeInfo$	PASS	PASS	Explicitly implementation-defined descriptive string.
-E225	entry	9940	FUNCTION: Str$	PASS	AMBIGUOUS	SINGLE notation thresholds and rounding not precise enough for deterministic text qualification.
-E226	entry	9969	FUNCTION: CSNG	PASS	PASS	Q5B: STRING expressions accepted consistently. Specification inspection only.
-E227	entry	10001	FUNCTION: CINT	PASS	AMBIGUOUS	Truncation versus pre-truncation range check ambiguous at fractional boundary.
-E228	entry	10031	FUNCTION: CLNG	PASS	AMBIGUOUS	Truncation versus pre-truncation range check ambiguous at fractional boundary.
-E229	entry	10062	FUNCTION: Val	PASS	AMBIGUOUS	Explicit INTEGER result retained; malformed text and overflow behavior unspecified here.
-E230	entry	10081	FUNCTION: Len	PASS	PASS	LONG current string length.
-E231	entry	10100	FUNCTION: Asc	PASS	AMBIGUOUS	Byte result clear; empty string behavior unspecified here.
-E232	entry	10119	FUNCTION: Chr$	PASS	AMBIGUOUS	Byte domain clear; invalid argument behavior unspecified here.
-E233	entry	10136	FUNCTION: Hex$	PASS	AMBIGUOUS	INTEGER/LONG hexadecimal result; negative representation and padding unspecified here.
-E234	entry	10155	FUNCTION: Bin$	PASS	AMBIGUOUS	INTEGER/LONG binary result; negative representation and padding unspecified here.
-E235	entry	10174	FUNCTION: MKI$	PASS	AMBIGUOUS	Two-byte packing clear; byte order needs explicit cross-reference.
-E236	entry	10193	FUNCTION: CVI	PASS	AMBIGUOUS	Two-byte unpacking; byte order and short string behavior need cross-reference.
-E237	entry	10214	FUNCTION: MKL$	PASS	AMBIGUOUS	Four-byte packing clear; byte order needs explicit cross-reference.
-E238	entry	10235	FUNCTION: CVL	PASS	AMBIGUOUS	Four-byte unpacking; byte order and short string behavior need cross-reference.
-E239	entry	10256	FUNCTION: LoByte	PASS	PASS	Low eight bits of INTEGER.
-E240	entry	10275	FUNCTION: HiByte	PASS	PASS	High eight bits of INTEGER.
-E241	entry	10294	FUNCTION: MakeWord	PASS	PASS	Combines two byte fields into INTEGER.
-E242	entry	10313	FUNCTION: LoWord	PASS	PASS	Low sixteen bits of LONG as INTEGER.
-E243	entry	10334	FUNCTION: HiWord	PASS	PASS	High sixteen bits of LONG as INTEGER.
-E244	entry	10355	FUNCTION: MakeLong	PASS	PASS	Combines two sixteen-bit words into LONG.
-E245	entry	10374	FUNCTION: RGB	PASS	PASS	LONG 00BBGGRR representation and explicit channel domain.
-E246	entry	10391	FUNCTION: TokenCount	PASS	PASS	Q5B: LONG count explicitly specified. Specification inspection only.
-E247	entry	10410	FUNCTION: Token$	PASS	AMBIGUOUS	One-based token and comma default clear; index type and missing token behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
-E248	entry	10428	FUNCTION: Join$	PASS	PASS	One or more strings, no historical argument ceiling.
-E249	entry	10445	FUNCTION: Replace$	PASS	AMBIGUOUS	Empty search and overlap handling unspecified here.
-E250	entry	10462	FUNCTION: LTrim$	PASS	PASS	Leading spaces removed.
-E251	entry	10479	FUNCTION: RTrim$	PASS	PASS	Trailing spaces removed.
-E252	entry	10496	FUNCTION: Trim$	PASS	PASS	Both leading and trailing spaces removed.
-E253	entry	10513	FUNCTION: UCase$	PASS	AMBIGUOUS	Case mapping character domain unspecified here.
-E254	entry	10530	FUNCTION: LCase$	PASS	AMBIGUOUS	Case mapping character domain unspecified here.
-E255	entry	10547	FUNCTION: Left$	PASS	AMBIGUOUS	Count type and out-of-range behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
-E256	entry	10564	FUNCTION: Right$	PASS	AMBIGUOUS	Count type and out-of-range behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
-E257	entry	10581	FUNCTION: Mid$	PASS	AMBIGUOUS	One-based start clear; count type and boundary behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
-E258	entry	10599	FUNCTION: InStr	PASS	PASS	Q5B: LONG result and whole-number start specified. Specification inspection only.
-E259	entry	10619	FUNCTION: Space$	PASS	AMBIGUOUS	Count type and negative count behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
-E260	entry	10636	FUNCTION: String$	PASS	AMBIGUOUS	Count type, empty character text and invalid byte behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
-E261	entry	10654	FUNCTION: Abs	PASS	PASS	Preserves numeric type and magnitude overflow error6.
-E262	entry	10674	FUNCTION: Sqr	PASS	PASS	SINGLE result, numeric promotion and negative error5.
-E263	entry	10701	FUNCTION: Sgn	PASS	PASS	Explicit INTEGER sign enumeration.
-E264	entry	10722	FUNCTION: Int / Fix	PASS	PASS	Whole type preservation and SINGLE floor/truncation distinguished.
-E265	entry	10744	FUNCTION: Min	PASS	PASS	Promoted numeric minimum result defined.
-E266	entry	10769	FUNCTION: Max	PASS	PASS	Numeric maximum uses promoted result type.
-E267	entry	10794	FUNCTION: Rnd	PASS	AMBIGUOUS	INTEGER random result; output range and seed reproducibility need cross-reference.
-E268	entry	10817	FUNCTION: Key	PASS	PASS	Logical key query distinguishes lock toggle state and deprecated down-only alias.
-E269	entry	10850	FUNCTION: KeyDown	PASS	PASS	Deprecated physical-down query consistent with Key.
-E270	entry	10863	FUNCTION: Dir$	PASS	AMBIGUOUS	Enumeration restart, exhaustion and wildcard semantics require cross-reference.
-E271	entry	10884	FUNCTION: FileExists	PASS	PASS	Q5C: Target-native relative or absolute paths. Specification inspection only.
-E272	entry	10915	FUNCTION: FileCopy	PASS	AMBIGUOUS	Status mapping, overwrite and failure preservation need cross-reference.
-E273	entry	10935	FUNCTION: FileKill	PASS	AMBIGUOUS	Status mapping and failure behavior need cross-reference.
-E274	entry	10955	FUNCTION: FileRename	PASS	AMBIGUOUS	Status mapping and existing destination behavior need cross-reference.
-E275	entry	10975	FUNCTION: ChDir	PASS	AMBIGUOUS	Status mapping and failed directory change preservation need cross-reference.
-E276	entry	10994	FUNCTION: MkDir	PASS	AMBIGUOUS	Status mapping and existing directory behavior need cross-reference.
-E277	entry	11014	FUNCTION: CurDir$	PASS	PASS	Q5C: Native directory representation. Specification inspection only.
-E278	entry	11038	FUNCTION: RmDir	PASS	PASS	Empty directory removal Boolean success/failure.
-E279	entry	11066	FUNCTION: INPUT$	PASS	AMBIGUOUS	Whole count and channel types clear; negative count and nested expression capacity need clarification.
-E280	entry	11099	FUNCTION: EOF	PASS	PASS	Disk position EOF and device nonterminal behavior.
-E281	entry	11125	FUNCTION: LOF	PASS	PASS	LONG disk length and zero device result.
-E282	entry	11147	FUNCTION: LOC	PASS	PASS	LONG disk position or nonblocking serial buffered count, zero LPT.
-E283	entry	11172	METHOD: TextBox.LoadText	PASS	PASS	Q5E: Current MaxLength, whole-number page index and LONG page count. Specification inspection only.
-E284	entry	11219	METHOD: TextBox.SaveText	PASS	AMBIGUOUS	Temporary replacement and Modified reset clear; result status and failure preservation need cross-reference.
-E285	entry	11261	PROPERTY: System.Windows execution mode and CPU class	PASS	AMBIGUOUS	Windows mode fallback clear; CPUCLASS for modern/non-x86 hosts unspecified.
-E286	entry	11328	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PASS	PASS	Actual host STRING information independent of TARGET, empty unknown.
-E287	entry	11364	PROPERTY: System.FontCount	PASS	PASS	Optional LONG family count, zero and unsupported error445.
-E288	entry	11373	FUNCTION: System.FontName$	PASS	PASS	Whole zero-based index, stable host ordering and error5.
-E289	entry	11385	PROPERTY: System.NOWVER	PASS	PASS	Read-only LONG version encoding independent of compiler.
-E290	entry	11406	PROPERTY: System.WINVER	PASS	AMBIGUOUS	Host Windows version code representation and non-Windows sentinel unspecified.
-E291	entry	11426	PROPERTY: System.ScreenWidth	PASS	PASS	Screen pixel width governed by general LONG dimension rule.
-E292	entry	11444	PROPERTY: System.ScreenHeight	PASS	PASS	Screen pixel height governed by general LONG dimension rule.
-E293	entry	11462	PROPERTY: System.ScreenDepth	PASS	AMBIGUOUS	Depth unit and type need cross-reference.
-E294	entry	11480	PROPERTY: System.FreeMem	PASS	PASS	LONG available memory estimate in KiB.
-E295	entry	11498	PROPERTY: System.MouseX	PASS	AMBIGUOUS	Recorded coordinate origin and type need cross-reference.
-E296	entry	11516	PROPERTY: System.MouseY	PASS	AMBIGUOUS	Recorded coordinate origin and type need cross-reference.
-E297	entry	11534	PROPERTY: System.MouseButtons	PASS	PASS	Recorded mouse bit mask, named constants.
-E298	entry	11552	PROPERTY: System.LastKey	PASS	PASS	Last key code consistent with key event contract.
-E299	entry	11570	PROPERTY: System.LastChar	PASS	PASS	Last character byte consistent with KeyPress.
-E300	entry	11609	PROPERTY: System.ERR	PASS	PASS	INTEGER error alias, reset and common error codes.
-E301	entry	11656	EVENT: App.Error	PASS	PASS	Unhandled error fallback, writable handled flag, nonrecursive dispatch.
-E302	entry	11668	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PASS	PASS	Read-only error metadata, LONG line, writable flag only in App.Error and reset.
-E303	entry	11946	CONSTANT: USER-DEFINED CONST	PASS	PASS	Immutable typed compile-time constants, earlier references and no runtime dependency.
-E304	entry	11982	CONSTANT: Boolean and dialog results	PASS	AMBIGUOUS	Dialog result numeric values need cross-reference; Boolean values defined elsewhere.
-E305	entry	12005	CONSTANT: Message-box styles	PASS	PASS	Context-specific message-box style tokens, not standalone operands.
-E306	entry	12030	CONSTANT: Keyboard constants	PASS	AMBIGUOUS	Fixed logical key values but numeric mapping and legacy bank scope need cross-reference.
-E307	entry	12064	CONSTANT: Mouse button constants	PASS	PASS	Mouse button masks defined by Click contract.
-E308	entry	12086	CONSTANT: Mouse pointer names	PASS	AMBIGUOUS	DEFAULT numeric zero conflicts potentially with special color default token; verify contextual interpretation.
-E309	entry	12114	CONSTANT: Picture modes	PASS	PASS	Picture mode tokens and numeric mapping defined by properties.
-E310	entry	12180	DIRECTIVE: APPID	PASS	PASS	APPID grammar, uniqueness, case-insensitive matching and event dependency.
-E311	entry	12212	METHOD: Clipboard.Clear	PASS	PASS	Clipboard clear, no return, harmless contention failure.
-E312	entry	12236	METHOD: Clipboard.SetText	PASS	PASS	STRING replacement and harmless failure contract.
-E313	entry	12262	FUNCTION: Clipboard.GetText$	PASS	PASS	Q5D: Native clipboard representation removed; empty result on unavailable text. Specification inspection only.
-E314	entry	12288	FUNCTION: Clipboard.HasText	PASS	PASS	Q5D: Compatible text availability independent of native format. Specification inspection only.
-E315	entry	12310	FUNCTION: AppRunning	PASS	PASS	Case-insensitive APPID presence query and profile-specific discovery.
-E316	entry	12336	FUNCTION: AppActivate	PASS	PASS	Q5D: Asynchronous activation without native identity window requirement. Specification inspection only.
-E317	entry	12374	FUNCTION: AppSend	PASS	PASS	Asynchronous INTEGER message and LONG payload, Boolean delivery acceptance.
-E318	entry	12426	EVENT: AppMessage	PASS	PASS	Exact event signature, APPID dependency and asynchronous dispatch.
-E319	entry	12734	METHOD: SetPixel	PASS	PASS	Q5D: Shared optional portable facilities specify clipping and logical colour; out-of-clip drawing has no effect. Specification inspection only.
-E320	entry	12740	FUNCTION: GetPixel	PASS	PASS	Logical color readback, outside-client error5 and quantization.
-E321	entry	12747	METHOD: DrawLine	PASS	PASS	Line includes both endpoints; shared surface contract to cross-check.
-E322	entry	12753	METHOD: DrawRectangle / FillRectangle	PASS	PASS	Positive rectangle dimensions and inclusive far edge.
-E323	entry	12761	METHOD: DrawEllipse / FillEllipse	PASS	PASS	Ellipse uses same rectangle bounds.
-E324	entry	12768	METHOD: DrawText	PASS	PASS	Top-left text cell, selected font and clipping.
-E325	entry	12775	FUNCTION: TextWidth / TextHeight	PASS	PASS	Q5D: LONG text extents. Specification inspection only.
-E326	entry	12782	PROPERTY: FontAscent / FontDescent	PASS	PASS	Q5D: LONG baseline distances. Specification inspection only.
-E327	entry	12789	EVENT: Paint	PASS	PASS	Paint callback and persistent PICTUREBOX versus FORM distinction.
-E328	entry	12799	METHOD: Invalidate	PASS	PASS	Deferred Paint request and coalescing.
-E329	entry	12805	METHOD: CopyImage	PASS	PASS	Unscaled copy, overlap snapshot, transparency and invalid source bounds.
-E330	entry	12814	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PASS	PASS	Q5D: LONG sizes and count, whole-number indexes; masks preserved. Specification inspection only.
-E331	entry	12829	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PASS	PASS	Q5D: LONG count and whole-number indexes; masks preserved. Specification inspection only.
-E332	entry	12841	FUNCTION: FileAttributes / SetFileAttributes	PASS	PASS	Attribute masks, immutable directory bit, error5/445/53 and native paths.
-E333	entry	12851	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PASS	PASS	Q5D: LONG count and whole-number indexes. Specification inspection only.
-E334	entry	12864	FUNCTION: PaletteCount / PaletteColor	PASS	PASS	Q5D: LONG count and whole-number indexes. Specification inspection only.
-E335	entry	12872	METHOD: SetPaletteColor	PASS	PASS	Palette mutation, invalid index and unavailable error.
-E336	entry	12879	FUNCTION: ElapsedTime	PASS	PASS	LONG monotonic milliseconds, explicit modulus and profile resolution.
+E189	entry	8975	STATEMENT: DO / LOOP	PASS	PASS	Q5F: Pre/post tests and condition semantics specified. Specification correction; native implementation not tested.
+E190	entry	9001	STATEMENT: EXIT FOR	PASS	PASS	Nearest active FOR exit.
+E191	entry	9024	STATEMENT: EXIT DO	PASS	PASS	Nearest active DO exit.
+E192	entry	9049	STATEMENT: SELECT CASE	PASS	PASS	Q5F: Single selector evaluation and first matching CASE specified. Specification correction; native implementation not tested.
+E193	entry	9075	STATEMENT: GOTO and labels	PASS	PASS	Procedure-local label transfer.
+E194	entry	9091	STATEMENT: ON ERROR GOTO	PASS	PASS	Invocation-local handlers, outward propagation, active-handler exclusion and automatic continuation defined.
+E195	entry	9148	STATEMENT: ERROR	PASS	PASS	Positive INTEGER error and common propagation path.
+E196	entry	9185	STATEMENT: RESUME	PASS	PASS	Retry/next/label boundaries and clearing active error defined.
+E197	entry	9255	STATEMENT: EXIT SUB	PASS	PASS	Immediate SUB return; RETURN excluded.
+E198	entry	9273	STATEMENT: EXIT FUNCTION	PASS	PASS	Immediate FUNCTION return retaining result.
+E199	entry	9300	STATEMENT: Procedure and function calls	PASS	PASS	Statement/expression parentheses and left-to-right evaluation defined.
+E200	entry	9339	STATEMENT: SPLIT statement	PASS	AMBIGUOUS	Missing destination handling, excess tokens and empty delimiter semantics need cross-reference.
+E201	entry	9359	STATEMENT: RANDOMIZE	PASS	AMBIGUOUS	Seed type and reproducibility contract unspecified here.
+E202	entry	9379	STATEMENT: Shell	PASS	PASS	Asynchronous launch, quoted token handling and launch failure.
+E203	entry	9392	STATEMENT: Shell Wait	PASS	PASS	Wait until termination, cooperative responsiveness and quoted executable token.
+E204	entry	9421	STATEMENT: MSGBOX call statement	PASS	PASS	Mandatory STRING text, button enum, optional title and discarded result.
+E205	entry	9451	STATEMENT: END	PASS	PASS	Q5B: END optional exit expression agrees with App.Exit contract. Specification inspection only.
+E206	entry	9467	STATEMENT: App.Close	PASS	PASS	Explicit zero exit alias consistent.
+E207	entry	9485	STATEMENT: USESUBMENU	PASS	PASS	Existing submenu reference, cycle rejection and display-time materialization.
+E208	entry	9520	STATEMENT: OPEN	PASS	PASS	Q5C: Removed fixed raw device-number ceilings. Specification inspection only.
+E209	entry	9555	STATEMENT: CLOSE	PASS	PASS	Single channel or all channels close.
+E210	entry	9571	STATEMENT: PRINT #	PASS	PASS	Typed text output, CRLF, semicolon suppression and positive whole channel.
+E211	entry	9614	STATEMENT: INPUT #	PASS	AMBIGUOUS	DOS CRLF wording should specify portable record handling; EOF behavior defined for final value. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+E212	entry	9640	STATEMENT: LINE INPUT #	PASS	AMBIGUOUS	Line terminator consumption and capacity behavior require cross-reference.
+E213	entry	9660	STATEMENT: GET #	PASS	AMBIGUOUS	Binary scalar representation and short-read behavior require cross-reference.
+E214	entry	9681	STATEMENT: PUT #	PASS	PASS	Binary typed output and device STRING no-prefix exception.
+E215	entry	9704	STATEMENT: SEEK #	PASS	AMBIGUOUS	Position origin, negative and beyond-end behavior unspecified here.
+E216	entry	9728	FUNCTION: UBOUND / LBOUND	PASS	PASS	LONG bounds, unallocated -1, BYREF identity and no mutation.
+E217	entry	9758	FUNCTION: MsgBox	PASS	PASS	INTEGER result and optional button/title arguments.
+E218	entry	9790	FUNCTION: InputBox$	PASS	AMBIGUOUS	Cancel result and receiving capacity unspecified here.
+E219	entry	9807	FUNCTION: OpenFileDialog$	PASS	AMBIGUOUS	Existing-file selection and cancel clear; receiving capacity in nested expressions needs clarification.
+E220	entry	9835	FUNCTION: SaveFileDialog$	PASS	AMBIGUOUS	No overwrite/create side effect clear; receiving capacity in nested expressions needs clarification.
+E221	entry	9866	FUNCTION: Date$	PASS	AMBIGUOUS	Date text format unspecified here.
+E222	entry	9883	FUNCTION: Time$	PASS	AMBIGUOUS	Time text format unspecified here.
+E223	entry	9900	FUNCTION: Command$	PASS	PASS	Q5D: Host launch arguments without bootstrap assumptions. Specification inspection only.
+E224	entry	9930	FUNCTION: RuntimeInfo$	PASS	PASS	Explicitly implementation-defined descriptive string.
+E225	entry	9947	FUNCTION: Str$	PASS	AMBIGUOUS	SINGLE notation thresholds and rounding not precise enough for deterministic text qualification.
+E226	entry	9976	FUNCTION: CSNG	PASS	PASS	Q5B: STRING expressions accepted consistently. Specification inspection only.
+E227	entry	10008	FUNCTION: CINT	PASS	PASS	Q5F: Range checked after truncation. Specification correction; native implementation not tested.
+E228	entry	10038	FUNCTION: CLNG	PASS	PASS	Q5F: Range checked after truncation. Specification correction; native implementation not tested.
+E229	entry	10069	FUNCTION: Val	PASS	AMBIGUOUS	Explicit INTEGER result retained; malformed text and overflow behavior unspecified here.
+E230	entry	10088	FUNCTION: Len	PASS	PASS	LONG current string length.
+E231	entry	10107	FUNCTION: Asc	PASS	PASS	Q5F: Empty string and byte range specified. Specification correction; native implementation not tested.
+E232	entry	10127	FUNCTION: Chr$	PASS	PASS	Q5F: Invalid byte range specified. Specification correction; native implementation not tested.
+E233	entry	10145	FUNCTION: Hex$	PASS	AMBIGUOUS	INTEGER/LONG hexadecimal result; negative representation and padding unspecified here.
+E234	entry	10164	FUNCTION: Bin$	PASS	AMBIGUOUS	INTEGER/LONG binary result; negative representation and padding unspecified here.
+E235	entry	10183	FUNCTION: MKI$	PASS	PASS	Q5F: Little-endian signed packing specified. Specification correction; native implementation not tested.
+E236	entry	10202	FUNCTION: CVI	PASS	PASS	Q5F: Little-endian signed unpacking and short input specified. Specification correction; native implementation not tested.
+E237	entry	10224	FUNCTION: MKL$	PASS	PASS	Q5F: Little-endian signed packing specified. Specification correction; native implementation not tested.
+E238	entry	10245	FUNCTION: CVL	PASS	PASS	Q5F: Little-endian signed unpacking and short input specified. Specification correction; native implementation not tested.
+E239	entry	10267	FUNCTION: LoByte	PASS	PASS	Low eight bits of INTEGER.
+E240	entry	10286	FUNCTION: HiByte	PASS	PASS	High eight bits of INTEGER.
+E241	entry	10305	FUNCTION: MakeWord	PASS	PASS	Combines two byte fields into INTEGER.
+E242	entry	10324	FUNCTION: LoWord	PASS	PASS	Low sixteen bits of LONG as INTEGER.
+E243	entry	10345	FUNCTION: HiWord	PASS	PASS	High sixteen bits of LONG as INTEGER.
+E244	entry	10366	FUNCTION: MakeLong	PASS	PASS	Combines two sixteen-bit words into LONG.
+E245	entry	10385	FUNCTION: RGB	PASS	PASS	LONG 00BBGGRR representation and explicit channel domain.
+E246	entry	10402	FUNCTION: TokenCount	PASS	PASS	Q5B: LONG count explicitly specified. Specification inspection only.
+E247	entry	10421	FUNCTION: Token$	PASS	AMBIGUOUS	One-based token and comma default clear; index type and missing token behavior unspecified here. Q5B whole-number operand types clarified; boundary behavior remains open.
+E248	entry	10439	FUNCTION: Join$	PASS	PASS	One or more strings, no historical argument ceiling.
+E249	entry	10456	FUNCTION: Replace$	PASS	AMBIGUOUS	Empty search and overlap handling unspecified here.
+E250	entry	10473	FUNCTION: LTrim$	PASS	PASS	Leading spaces removed.
+E251	entry	10490	FUNCTION: RTrim$	PASS	PASS	Trailing spaces removed.
+E252	entry	10507	FUNCTION: Trim$	PASS	PASS	Both leading and trailing spaces removed.
+E253	entry	10524	FUNCTION: UCase$	PASS	AMBIGUOUS	Case mapping character domain unspecified here.
+E254	entry	10541	FUNCTION: LCase$	PASS	AMBIGUOUS	Case mapping character domain unspecified here.
+E255	entry	10558	FUNCTION: Left$	PASS	PASS	Q5F: Count boundary semantics specified. Specification correction; native implementation not tested.
+E256	entry	10577	FUNCTION: Right$	PASS	PASS	Q5F: Count boundary semantics specified. Specification correction; native implementation not tested.
+E257	entry	10596	FUNCTION: Mid$	PASS	PASS	Q5F: Start and count boundary semantics specified. Specification correction; native implementation not tested.
+E258	entry	10617	FUNCTION: InStr	PASS	PASS	Q5B: LONG result and whole-number start specified. Specification inspection only.
+E259	entry	10637	FUNCTION: Space$	PASS	PASS	Q5F: Zero and negative count specified. Specification correction; native implementation not tested.
+E260	entry	10655	FUNCTION: String$	PASS	PASS	Q5F: Count and byte boundaries specified. Specification correction; native implementation not tested.
+E261	entry	10675	FUNCTION: Abs	PASS	PASS	Preserves numeric type and magnitude overflow error6.
+E262	entry	10695	FUNCTION: Sqr	PASS	PASS	SINGLE result, numeric promotion and negative error5.
+E263	entry	10722	FUNCTION: Sgn	PASS	PASS	Explicit INTEGER sign enumeration.
+E264	entry	10743	FUNCTION: Int / Fix	PASS	PASS	Whole type preservation and SINGLE floor/truncation distinguished.
+E265	entry	10765	FUNCTION: Min	PASS	PASS	Promoted numeric minimum result defined.
+E266	entry	10790	FUNCTION: Max	PASS	PASS	Numeric maximum uses promoted result type.
+E267	entry	10815	FUNCTION: Rnd	PASS	AMBIGUOUS	INTEGER random result; output range and seed reproducibility need cross-reference.
+E268	entry	10838	FUNCTION: Key	PASS	PASS	Logical key query distinguishes lock toggle state and deprecated down-only alias.
+E269	entry	10871	FUNCTION: KeyDown	PASS	PASS	Deprecated physical-down query consistent with Key.
+E270	entry	10884	FUNCTION: Dir$	PASS	AMBIGUOUS	Enumeration restart, exhaustion and wildcard semantics require cross-reference.
+E271	entry	10905	FUNCTION: FileExists	PASS	PASS	Q5C: Target-native relative or absolute paths. Specification inspection only.
+E272	entry	10936	FUNCTION: FileCopy	PASS	AMBIGUOUS	Status mapping, overwrite and failure preservation need cross-reference.
+E273	entry	10956	FUNCTION: FileKill	PASS	AMBIGUOUS	Status mapping and failure behavior need cross-reference.
+E274	entry	10976	FUNCTION: FileRename	PASS	AMBIGUOUS	Status mapping and existing destination behavior need cross-reference.
+E275	entry	10996	FUNCTION: ChDir	PASS	AMBIGUOUS	Status mapping and failed directory change preservation need cross-reference.
+E276	entry	11015	FUNCTION: MkDir	PASS	AMBIGUOUS	Status mapping and existing directory behavior need cross-reference.
+E277	entry	11035	FUNCTION: CurDir$	PASS	PASS	Q5C: Native directory representation. Specification inspection only.
+E278	entry	11059	FUNCTION: RmDir	PASS	PASS	Empty directory removal Boolean success/failure.
+E279	entry	11087	FUNCTION: INPUT$	PASS	AMBIGUOUS	Whole count and channel types clear; negative count and nested expression capacity need clarification. Q5F negative/zero count specified; nested expression capacity remains open.
+E280	entry	11121	FUNCTION: EOF	PASS	PASS	Disk position EOF and device nonterminal behavior.
+E281	entry	11147	FUNCTION: LOF	PASS	PASS	LONG disk length and zero device result.
+E282	entry	11169	FUNCTION: LOC	PASS	PASS	LONG disk position or nonblocking serial buffered count, zero LPT.
+E283	entry	11194	METHOD: TextBox.LoadText	PASS	PASS	Q5E: Current MaxLength, whole-number page index and LONG page count. Specification inspection only.
+E284	entry	11241	METHOD: TextBox.SaveText	PASS	AMBIGUOUS	Temporary replacement and Modified reset clear; result status and failure preservation need cross-reference.
+E285	entry	11283	PROPERTY: System.Windows execution mode and CPU class	PASS	AMBIGUOUS	Windows mode fallback clear; CPUCLASS for modern/non-x86 hosts unspecified.
+E286	entry	11350	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PASS	PASS	Actual host STRING information independent of TARGET, empty unknown.
+E287	entry	11386	PROPERTY: System.FontCount	PASS	PASS	Optional LONG family count, zero and unsupported error445.
+E288	entry	11395	FUNCTION: System.FontName$	PASS	PASS	Whole zero-based index, stable host ordering and error5.
+E289	entry	11407	PROPERTY: System.NOWVER	PASS	PASS	Read-only LONG version encoding independent of compiler.
+E290	entry	11428	PROPERTY: System.WINVER	PASS	AMBIGUOUS	Host Windows version code representation and non-Windows sentinel unspecified.
+E291	entry	11448	PROPERTY: System.ScreenWidth	PASS	PASS	Screen pixel width governed by general LONG dimension rule.
+E292	entry	11466	PROPERTY: System.ScreenHeight	PASS	PASS	Screen pixel height governed by general LONG dimension rule.
+E293	entry	11484	PROPERTY: System.ScreenDepth	PASS	AMBIGUOUS	Depth unit and type need cross-reference.
+E294	entry	11502	PROPERTY: System.FreeMem	PASS	PASS	LONG available memory estimate in KiB.
+E295	entry	11520	PROPERTY: System.MouseX	PASS	AMBIGUOUS	Recorded coordinate origin and type need cross-reference.
+E296	entry	11538	PROPERTY: System.MouseY	PASS	AMBIGUOUS	Recorded coordinate origin and type need cross-reference.
+E297	entry	11556	PROPERTY: System.MouseButtons	PASS	PASS	Recorded mouse bit mask, named constants.
+E298	entry	11574	PROPERTY: System.LastKey	PASS	PASS	Last key code consistent with key event contract.
+E299	entry	11592	PROPERTY: System.LastChar	PASS	PASS	Last character byte consistent with KeyPress.
+E300	entry	11631	PROPERTY: System.ERR	PASS	PASS	INTEGER error alias, reset and common error codes.
+E301	entry	11678	EVENT: App.Error	PASS	PASS	Unhandled error fallback, writable handled flag, nonrecursive dispatch.
+E302	entry	11690	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PASS	PASS	Read-only error metadata, LONG line, writable flag only in App.Error and reset.
+E303	entry	11968	CONSTANT: USER-DEFINED CONST	PASS	PASS	Immutable typed compile-time constants, earlier references and no runtime dependency.
+E304	entry	12004	CONSTANT: Boolean and dialog results	PASS	AMBIGUOUS	Dialog result numeric values need cross-reference; Boolean values defined elsewhere.
+E305	entry	12027	CONSTANT: Message-box styles	PASS	PASS	Context-specific message-box style tokens, not standalone operands.
+E306	entry	12052	CONSTANT: Keyboard constants	PASS	AMBIGUOUS	Fixed logical key values but numeric mapping and legacy bank scope need cross-reference.
+E307	entry	12086	CONSTANT: Mouse button constants	PASS	PASS	Mouse button masks defined by Click contract.
+E308	entry	12108	CONSTANT: Mouse pointer names	PASS	AMBIGUOUS	DEFAULT numeric zero conflicts potentially with special color default token; verify contextual interpretation.
+E309	entry	12136	CONSTANT: Picture modes	PASS	PASS	Picture mode tokens and numeric mapping defined by properties.
+E310	entry	12202	DIRECTIVE: APPID	PASS	PASS	APPID grammar, uniqueness, case-insensitive matching and event dependency.
+E311	entry	12234	METHOD: Clipboard.Clear	PASS	PASS	Clipboard clear, no return, harmless contention failure.
+E312	entry	12258	METHOD: Clipboard.SetText	PASS	PASS	STRING replacement and harmless failure contract.
+E313	entry	12284	FUNCTION: Clipboard.GetText$	PASS	PASS	Q5D: Native clipboard representation removed; empty result on unavailable text. Specification inspection only.
+E314	entry	12310	FUNCTION: Clipboard.HasText	PASS	PASS	Q5D: Compatible text availability independent of native format. Specification inspection only.
+E315	entry	12332	FUNCTION: AppRunning	PASS	PASS	Case-insensitive APPID presence query and profile-specific discovery.
+E316	entry	12358	FUNCTION: AppActivate	PASS	PASS	Q5D: Asynchronous activation without native identity window requirement. Specification inspection only.
+E317	entry	12396	FUNCTION: AppSend	PASS	PASS	Asynchronous INTEGER message and LONG payload, Boolean delivery acceptance.
+E318	entry	12448	EVENT: AppMessage	PASS	PASS	Exact event signature, APPID dependency and asynchronous dispatch.
+E319	entry	12756	METHOD: SetPixel	PASS	PASS	Q5D: Shared optional portable facilities specify clipping and logical colour; out-of-clip drawing has no effect. Specification inspection only.
+E320	entry	12762	FUNCTION: GetPixel	PASS	PASS	Logical color readback, outside-client error5 and quantization.
+E321	entry	12769	METHOD: DrawLine	PASS	PASS	Line includes both endpoints; shared surface contract to cross-check.
+E322	entry	12775	METHOD: DrawRectangle / FillRectangle	PASS	PASS	Positive rectangle dimensions and inclusive far edge.
+E323	entry	12783	METHOD: DrawEllipse / FillEllipse	PASS	PASS	Ellipse uses same rectangle bounds.
+E324	entry	12790	METHOD: DrawText	PASS	PASS	Top-left text cell, selected font and clipping.
+E325	entry	12797	FUNCTION: TextWidth / TextHeight	PASS	PASS	Q5D: LONG text extents. Specification inspection only.
+E326	entry	12804	PROPERTY: FontAscent / FontDescent	PASS	PASS	Q5D: LONG baseline distances. Specification inspection only.
+E327	entry	12811	EVENT: Paint	PASS	PASS	Paint callback and persistent PICTUREBOX versus FORM distinction.
+E328	entry	12821	METHOD: Invalidate	PASS	PASS	Deferred Paint request and coalescing.
+E329	entry	12827	METHOD: CopyImage	PASS	PASS	Unscaled copy, overlap snapshot, transparency and invalid source bounds.
+E330	entry	12836	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PASS	PASS	Q5D: LONG sizes and count, whole-number indexes; masks preserved. Specification inspection only.
+E331	entry	12851	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PASS	PASS	Q5D: LONG count and whole-number indexes; masks preserved. Specification inspection only.
+E332	entry	12863	FUNCTION: FileAttributes / SetFileAttributes	PASS	PASS	Attribute masks, immutable directory bit, error5/445/53 and native paths.
+E333	entry	12873	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PASS	PASS	Q5D: LONG count and whole-number indexes. Specification inspection only.
+E334	entry	12886	FUNCTION: PaletteCount / PaletteColor	PASS	PASS	Q5D: LONG count and whole-number indexes. Specification inspection only.
+E335	entry	12894	METHOD: SetPaletteColor	PASS	PASS	Palette mutation, invalid index and unavailable error.
+E336	entry	12901	FUNCTION: ElapsedTime	PASS	PASS	LONG monotonic milliseconds, explicit modulus and profile resolution.
 X1	example	586	Program Structure Startup Sub	PASS	PASS	Explicit startup SUB Main and valid message statement.
 X2	example	605	Program Structure Startup Form	PASS	PASS	Explicit startup FORM MainForm with caption.
 X3	example	660	Program Structure StringSpaceKb	PASS	PASS	8 KiB string space; concatenation length2013, LONG Len formatted.
@@ -480,138 +480,138 @@ X142	example	8887	Statements And Control Flow Erase	PASS	PASS	ERASE unallocated 
 X143	example	8910	Statements And Control Flow If Elseif Else	PASS	PASS	Value5 selects ELSEIF branch; empty branches illustrative.
 X144	example	8942	Statements And Control Flow For Next	PASS	PASS	Ascending sum9 plus descending sum9=18.
 X145	example	8962	FOR NEXT Boundary Termination	PASS	PASS	Four iterations; terminal counters32767 and2147483647.
-X146	example	8985	Statements And Control Flow Do Loop	PASS	PASS	Pretest loop ends Count3.
-X147	example	9007	Statements And Control Flow Exit For	PASS	PASS	EXIT FOR leaves Index3.
-X148	example	9030	Statements And Control Flow Exit Do	PASS	PASS	EXIT DO leaves Count3.
-X149	example	9055	Statements And Control Flow Select Case	PASS	PASS	Value2 selects CASE2,3; empty branches illustrative.
-X150	example	9079	Statements And Control Flow Goto And Labels	PASS	PASS	Local forward label transfer.
-X151	example	9124	Statements And Control Flow On Error Goto	PASS	PASS	Q5B: Explicit startup SUB encloses automatic error handling. Specification inspection only.
-X152	example	9161	Statements And Control Flow Error	PASS	PASS	Q5B: Explicit startup SUB and RESUME Done prevent handler fallthrough. Specification inspection only.
-X153	example	9204	Statements And Control Flow Resume	PASS	PASS	Retry produces7, next8, label9; final result9.
-X154	example	9259	Statements And Control Flow Exit Sub	PASS	PASS	Q5B: EXIT SUB enclosed in explicit startup procedure. Specification inspection only.
-X155	example	9276	Statements And Control Flow Exit Function	PASS	PASS	FirstPositive(-1) returns0.
-X156	example	9316	Statements And Control Flow Procedure Call	PASS	PASS	SetValue7 then DoubleInt yields14.
-X157	example	9342	Statements And Control Flow Split Statement	PASS	PASS	Split yields ALPHA and BETA.
-X158	example	9362	Statements And Control Flow Randomize	PASS	PASS	Seed and random INTEGER formatting; no fixed result asserted.
-X159	example	9409	Statements And Control Flow Shell Wait	PASS	PASS	Q5C: External utility prerequisite already explicit; syntax qualified independently of utility availability. Specification inspection only.
-X160	example	9437	Statements And Control Flow Msgbox Statement	PASS	PASS	Three valid MsgBox statement argument forms.
-X161	example	9456	Statements And Control Flow End	PASS	PASS	END zero-code shutdown.
-X162	example	9474	Statements And Control Flow App Close	PASS	PASS	App.Close zero-code shutdown.
-X163	example	9494	Statements And Control Flow Usesubmenu	PASS	PASS	Shared submenu reference and Click.
-X164	example	9542	Statements And Control Flow Open	PASS	PASS	Output file contains NowBasic record; writable directory prerequisite.
-X165	example	9558	Statements And Control Flow Close	PASS	PASS	Close channel then all channels.
-X166	example	9594	Statements And Control Flow Print	PASS	PASS	Semicolon joins Value= and42; subsequent text and blank record.
-X167	example	9622	Statements And Control Flow Input	PASS	PASS	Explicit numeric fixture12.5 and SINGLE input.
-X168	example	9643	Statements And Control Flow Line Input	PASS	PASS	Explicit text fixture and bounded STRING input.
-X169	example	9663	Statements And Control Flow Get	PASS	PASS	Explicit SINGLE PUT fixture and matching GET type.
-X170	example	9687	Statements And Control Flow Put	PASS	PASS	SINGLE123 binary write.
-X171	example	9707	Statements And Control Flow Seek	PASS	AMBIGUOUS	Requires existing VALUE.BIN or defined create behavior; zero seek origin needs cross-reference. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-X172	example	9742	Functions Ubound Lbound	PASS	PASS	Bounds0..3.
-X173	example	9773	Functions Msgbox	PASS	PASS	YESNO result stored INTEGER and displayed.
-X174	example	9793	Functions Inputbox	PASS	PASS	InputBox default Ada, STRING receiver.
-X175	example	9818	OpenFileDialog	PASS	PASS	Open dialog result and empty cancellation check.
-X176	example	9849	SaveFileDialog	PASS	PASS	Save dialog result and empty cancellation check.
-X177	example	9869	Functions Date	PASS	PASS	Date text readback; no fixed format asserted.
-X178	example	9886	Functions Time	PASS	PASS	Time text readback; no fixed format asserted.
-X179	example	9913	Functions Command	PASS	PASS	Command text and empty check.
-X180	example	9933	Functions Runtimeinfo	PASS	PASS	Runtime description STRING.
-X181	example	9958	Functions Str	PASS	PASS	Formats -123 and SINGLE1.5 twice.
-X182	example	9990	Functions Csng	PASS	PASS	12.75+0.25=13 SINGLE.
-X183	example	10020	Functions Cint	PASS	PASS	Truncates -12.75 to -12.
-X184	example	10050	Functions Clng	PASS	PASS	Truncates123456.75 to123456 LONG.
-X185	example	10072	Functions Val	PASS	PASS	Val123 returns123.
-X186	example	10091	Functions Len	PASS	PASS	Len NowBasic=8 LONG.
-X187	example	10110	Functions Asc	PASS	PASS	Asc A=65.
-X188	example	10129	Functions Chr	PASS	PASS	Chr65=A.
-X189	example	10146	Functions Hex	PASS	PASS	305419896 hexadecimal12345678.
-X190	example	10165	Functions Bin	PASS	PASS	Binary10 is1010; padding unspecified.
-X191	example	10184	Functions Mki	PASS	PASS	MKI produces two bytes.
-X192	example	10203	Functions Cvi	PASS	PASS	MKI/CVI round trip1234.
-X193	example	10224	Functions Mkl	PASS	PASS	MKL produces four bytes.
-X194	example	10245	Functions Cvl	PASS	PASS	MKL/CVL round trip123456, hex1E240.
-X195	example	10266	Functions Lobyte	PASS	PASS	LoByte4660=52.
-X196	example	10285	Functions Hibyte	PASS	PASS	HiByte4660=18.
-X197	example	10304	Functions Makeword	PASS	PASS	MakeWord52,18=4660 hex1234.
-X198	example	10323	Functions Loword	PASS	PASS	LoWord305419896=22136 hex5678.
-X199	example	10344	Functions Hiword	PASS	PASS	HiWord305419896=4660 hex1234.
-X200	example	10365	Functions Makelong	PASS	PASS	MakeLong22136,4660=305419896 hex12345678.
-X201	example	10386	Functions RGB	PASS	PASS	LONG suffix and RGB10,20,30 yields1971210.
-X202	example	10401	Functions Tokencount	PASS	PASS	Q5B: LONG receiver matches TokenCount. Specification inspection only.
-X203	example	10421	Functions Token	PASS	PASS	Default comma delimiter and index2 yield B.
-X204	example	10438	Functions Join	PASS	PASS	A-B-C fits capacity.
-X205	example	10455	Functions Replace	PASS	PASS	1 TWO 1.
-X206	example	10472	Functions Ltrim	PASS	PASS	left.
-X207	example	10489	Functions Rtrim	PASS	PASS	right.
-X208	example	10506	Functions Trim	PASS	PASS	both.
-X209	example	10523	Functions Ucase	PASS	PASS	NOWBASIC.
-X210	example	10540	Functions Lcase	PASS	PASS	nowbasic.
-X211	example	10557	Functions Left	PASS	PASS	Now.
-X212	example	10574	Functions Right	PASS	PASS	Basic.
-X213	example	10592	Functions Mid	PASS	PASS	Bas.
-X214	example	10610	Functions Instr	PASS	PASS	Q5B: LONG receiver matches InStr. Specification inspection only.
-X215	example	10629	Functions Space	PASS	PASS	Five spaces enclosed in brackets.
-X216	example	10647	Functions String	PASS	PASS	Eight asterisks.
-X217	example	10665	Functions Abs	PASS	PASS	SINGLE12.5.
-X218	example	10692	Functions Sqr	PASS	PASS	SINGLE1.5.
-X219	example	10711	Functions Sgn	PASS	PASS	INTEGER -1.
-X220	example	10734	Functions Int	PASS	PASS	INT yields -13 then FIX yields -12; final text -12.
-X221	example	10760	Functions Min	PASS	PASS	INTEGER3.
-X222	example	10785	Functions Max	PASS	PASS	INTEGER7.
-X223	example	10807	Functions Rnd	PASS	PASS	Explicit seed123; no fixed random value asserted.
-X224	example	10839	Functions Key	PASS	PASS	Shift and caps-lock queries sum0..2.
-X225	example	10874	Functions Dir	PASS	AMBIGUOUS	Continuation only when initial search empty; exhaustion behavior needs clarification. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-X226	example	10903	Functions FileExists	PASS	PASS	Creates file, existence true, then removes; writable directory required.
-X227	example	10925	Functions Filecopy	PASS	AMBIGUOUS	Source fixture and destination overwrite behavior unspecified. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-X228	example	10945	Functions Filekill	PASS	PASS	Q5C: Disposable file prerequisite explicit. Specification inspection only.
-X229	example	10965	Functions Filerename	PASS	AMBIGUOUS	OLD.TXT fixture and NEW.TXT collision behavior unspecified. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-X230	example	10985	Functions Chdir	PASS	PASS	Changes to current directory; status formatted.
-X231	example	11004	Functions Mkdir	PASS	PASS	Q5C: Isolated directory and absent destination explicit. Specification inspection only.
-X232	example	11031	Functions CurDir	PASS	PASS	Current native path stored within capacity.
-X233	example	11055	Functions RmDir	PASS	PASS	Q5C: Isolated directory prevents deletion of unrelated directory. Specification inspection only.
-X234	example	11089	Functions Input Raw	PASS	PASS	Q5C: Three-byte input fixture specified. Specification inspection only.
-X235	example	11113	Functions Eof	PASS	PASS	Q5C: Nonempty file fixture specified. Specification inspection only.
-X236	example	11135	Functions Lof	PASS	PASS	Q5C: Exact three-byte file fixture specified. Specification inspection only.
-X237	example	11160	Functions Loc	PASS	AMBIGUOUS	VALUES.TXT fixture missing; initial position contract needs verification. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-X238	example	11196	Functions Textbox Loadtext	PASS	PASS	Q5E: Explicit fixture, page zero and LONG result receiver. Specification inspection only.
-X239	example	11235	Functions Textbox Savetext	PASS	PASS	Writes Text to save; status depends on writable destination.
-X240	example	11310	System Values Windows Execution Mode	PASS	PASS	Explicit INTEGER mode, CPU and flags; no fixed host result.
-X241	example	11353	System Values Host OS	PASS	PASS	Host strings read into bounded receivers.
-X242	example	11398	System Values Nowver	PASS	PASS	LONG NOWVER.
-X243	example	11418	System Values Winver	PASS	PASS	INTEGER WINVER representation.
-X244	example	11436	System Values Screenwidth	PASS	PASS	LONG screen width.
-X245	example	11454	System Values Screenheight	PASS	PASS	LONG screen height.
-X246	example	11472	System Values Screendepth	PASS	AMBIGUOUS	INTEGER depth receiver depends on explicit depth type contract.
-X247	example	11490	System Values Freemem	PASS	PASS	LONG free memory.
-X248	example	11508	System Values Mousex	PASS	AMBIGUOUS	INTEGER mouse coordinate receiver requires reconciliation with general position rule.
-X249	example	11526	System Values Mousey	PASS	AMBIGUOUS	INTEGER mouse coordinate receiver requires reconciliation with general position rule.
-X250	example	11544	System Values Mousebuttons	PASS	PASS	INTEGER mouse mask.
-X251	example	11562	System Values Lastkey	PASS	PASS	INTEGER key code.
-X252	example	11580	System Values Lastchar	PASS	PASS	INTEGER character code.
-X253	example	11636	System Values Err	PASS	PASS	Q5B: Explicit procedure and exit after resumed label. Specification inspection only.
-X254	example	11706	Expressions Integer Expressions	PASS	PASS	Arithmetic precedence and Boolean result1.
-X255	example	11747	Expressions Long Expressions	PASS	PASS	Counter -100000, UnderLimit true; hexadecimal representation per signed format.
-X256	example	11766	Mixed Numeric Promotion	PASS	PASS	Q5B: Explicit procedure; LONG multiplication uses widened operand. Specification inspection only.
-X257	example	11817	Expressions Single Expressions	PASS	PASS	Total7, sample1=3.5.
-X258	example	11881	Expressions General Operands And String Concatenation	PASS	AMBIGUOUS	Result72; initial C: path is host-specific and directory side effects unresolved. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
-X259	example	11967	Constants User Defined Const	PASS	PASS	Doubled20; CONST 20 text, typed constants.
-X260	example	11995	Constants Boolean And Dialog Results	PASS	PASS	YESNO dialog result compared with YES.
-X261	example	12026	Constants Message Box Styles	PASS	PASS	RETRYCANCEL style argument.
-X262	example	12053	Constants Keyboard Constants	PASS	PASS	Three logical key queries summed.
-X263	example	12077	Constants Mouse Button Constants	PASS	PASS	Mouse mask AND left bit.
-X264	example	12104	Constants Mouse Pointer Names	PASS	PASS	CROSS pointer.
-X265	example	12127	Constants Picture Modes	PASS	PASS	TILE picture mode.
-X266	example	12158	Files And Paths Dos Paths	PASS	PASS	Q5C: Explicit backslash-target example and isolated fixture. Specification inspection only.
-X267	example	12204	APPID	PASS	PASS	Case-insensitive APPID lookup; no fixed result asserted.
-X268	example	12230	Clipboard Clear	PASS	PASS	Clipboard clear and availability query; contention permitted.
-X269	example	12254	Clipboard SetText	PASS	PASS	Text round trip if clipboard available; failure permitted.
-X270	example	12280	Clipboard GetText	PASS	PASS	Text readback if clipboard available.
-X271	example	12304	Clipboard HasText	PASS	PASS	Text availability test; contention permitted.
-X272	example	12328	AppRunning	PASS	PASS	Case-insensitive running application lookup.
-X273	example	12356	AppActivate	PASS	PASS	Asynchronous self-activation request; acceptance not guaranteed.
-X274	example	12400	AppSend	PASS	PASS	Message10 and clipboard readback on asynchronous delivery.
-X275	example	12454	AppMessage	PASS	PASS	Message77 and LONG123456 on asynchronous delivery.
-X276	example	12581	Runtime-created controls	PASS	AMBIGUOUS	Runtime form/control template syntax, pre-load geometry and event ownership require cross-reference.
-X277	example	12604	Runtime Slot Index	PASS	AMBIGUOUS	Slot256 and LONG event index valid in principle; static-parent LOAD syntax needs verification.
-X278	example	12632	Expressions String Comparisons	PASS	PASS	Prefix NBR1 equals NBR1 and differs from NBT1; result true.
-X279	example	12644	String Ordering	PASS	PASS	Lexicographic prefix ordering A before AA.
-X280	example	12687	Program Structure Data Read Restore	PASS	PASS	READ record42,Ada; RESTORE then Again42.
+X146	example	8989	Statements And Control Flow Do Loop	PASS	PASS	Pretest loop ends Count3.
+X147	example	9011	Statements And Control Flow Exit For	PASS	PASS	EXIT FOR leaves Index3.
+X148	example	9034	Statements And Control Flow Exit Do	PASS	PASS	EXIT DO leaves Count3.
+X149	example	9062	Statements And Control Flow Select Case	PASS	PASS	Value2 selects CASE2,3; empty branches illustrative.
+X150	example	9086	Statements And Control Flow Goto And Labels	PASS	PASS	Local forward label transfer.
+X151	example	9131	Statements And Control Flow On Error Goto	PASS	PASS	Q5B: Explicit startup SUB encloses automatic error handling. Specification inspection only.
+X152	example	9168	Statements And Control Flow Error	PASS	PASS	Q5B: Explicit startup SUB and RESUME Done prevent handler fallthrough. Specification inspection only.
+X153	example	9211	Statements And Control Flow Resume	PASS	PASS	Retry produces7, next8, label9; final result9.
+X154	example	9266	Statements And Control Flow Exit Sub	PASS	PASS	Q5B: EXIT SUB enclosed in explicit startup procedure. Specification inspection only.
+X155	example	9283	Statements And Control Flow Exit Function	PASS	PASS	FirstPositive(-1) returns0.
+X156	example	9323	Statements And Control Flow Procedure Call	PASS	PASS	SetValue7 then DoubleInt yields14.
+X157	example	9349	Statements And Control Flow Split Statement	PASS	PASS	Split yields ALPHA and BETA.
+X158	example	9369	Statements And Control Flow Randomize	PASS	PASS	Seed and random INTEGER formatting; no fixed result asserted.
+X159	example	9416	Statements And Control Flow Shell Wait	PASS	PASS	Q5C: External utility prerequisite already explicit; syntax qualified independently of utility availability. Specification inspection only.
+X160	example	9444	Statements And Control Flow Msgbox Statement	PASS	PASS	Three valid MsgBox statement argument forms.
+X161	example	9463	Statements And Control Flow End	PASS	PASS	END zero-code shutdown.
+X162	example	9481	Statements And Control Flow App Close	PASS	PASS	App.Close zero-code shutdown.
+X163	example	9501	Statements And Control Flow Usesubmenu	PASS	PASS	Shared submenu reference and Click.
+X164	example	9549	Statements And Control Flow Open	PASS	PASS	Output file contains NowBasic record; writable directory prerequisite.
+X165	example	9565	Statements And Control Flow Close	PASS	PASS	Close channel then all channels.
+X166	example	9601	Statements And Control Flow Print	PASS	PASS	Semicolon joins Value= and42; subsequent text and blank record.
+X167	example	9629	Statements And Control Flow Input	PASS	PASS	Explicit numeric fixture12.5 and SINGLE input.
+X168	example	9650	Statements And Control Flow Line Input	PASS	PASS	Explicit text fixture and bounded STRING input.
+X169	example	9670	Statements And Control Flow Get	PASS	PASS	Explicit SINGLE PUT fixture and matching GET type.
+X170	example	9694	Statements And Control Flow Put	PASS	PASS	SINGLE123 binary write.
+X171	example	9714	Statements And Control Flow Seek	PASS	AMBIGUOUS	Requires existing VALUE.BIN or defined create behavior; zero seek origin needs cross-reference. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+X172	example	9749	Functions Ubound Lbound	PASS	PASS	Bounds0..3.
+X173	example	9780	Functions Msgbox	PASS	PASS	YESNO result stored INTEGER and displayed.
+X174	example	9800	Functions Inputbox	PASS	PASS	InputBox default Ada, STRING receiver.
+X175	example	9825	OpenFileDialog	PASS	PASS	Open dialog result and empty cancellation check.
+X176	example	9856	SaveFileDialog	PASS	PASS	Save dialog result and empty cancellation check.
+X177	example	9876	Functions Date	PASS	PASS	Date text readback; no fixed format asserted.
+X178	example	9893	Functions Time	PASS	PASS	Time text readback; no fixed format asserted.
+X179	example	9920	Functions Command	PASS	PASS	Command text and empty check.
+X180	example	9940	Functions Runtimeinfo	PASS	PASS	Runtime description STRING.
+X181	example	9965	Functions Str	PASS	PASS	Formats -123 and SINGLE1.5 twice.
+X182	example	9997	Functions Csng	PASS	PASS	12.75+0.25=13 SINGLE.
+X183	example	10027	Functions Cint	PASS	PASS	Truncates -12.75 to -12.
+X184	example	10057	Functions Clng	PASS	PASS	Truncates123456.75 to123456 LONG.
+X185	example	10079	Functions Val	PASS	PASS	Val123 returns123.
+X186	example	10098	Functions Len	PASS	PASS	Len NowBasic=8 LONG.
+X187	example	10118	Functions Asc	PASS	PASS	Asc A=65.
+X188	example	10138	Functions Chr	PASS	PASS	Chr65=A.
+X189	example	10155	Functions Hex	PASS	PASS	305419896 hexadecimal12345678.
+X190	example	10174	Functions Bin	PASS	PASS	Binary10 is1010; padding unspecified.
+X191	example	10193	Functions Mki	PASS	PASS	MKI produces two bytes.
+X192	example	10213	Functions Cvi	PASS	PASS	MKI/CVI round trip1234.
+X193	example	10234	Functions Mkl	PASS	PASS	MKL produces four bytes.
+X194	example	10256	Functions Cvl	PASS	PASS	MKL/CVL round trip123456, hex1E240.
+X195	example	10277	Functions Lobyte	PASS	PASS	LoByte4660=52.
+X196	example	10296	Functions Hibyte	PASS	PASS	HiByte4660=18.
+X197	example	10315	Functions Makeword	PASS	PASS	MakeWord52,18=4660 hex1234.
+X198	example	10334	Functions Loword	PASS	PASS	LoWord305419896=22136 hex5678.
+X199	example	10355	Functions Hiword	PASS	PASS	HiWord305419896=4660 hex1234.
+X200	example	10376	Functions Makelong	PASS	PASS	MakeLong22136,4660=305419896 hex12345678.
+X201	example	10397	Functions RGB	PASS	PASS	LONG suffix and RGB10,20,30 yields1971210.
+X202	example	10412	Functions Tokencount	PASS	PASS	Q5B: LONG receiver matches TokenCount. Specification inspection only.
+X203	example	10432	Functions Token	PASS	PASS	Default comma delimiter and index2 yield B.
+X204	example	10449	Functions Join	PASS	PASS	A-B-C fits capacity.
+X205	example	10466	Functions Replace	PASS	PASS	1 TWO 1.
+X206	example	10483	Functions Ltrim	PASS	PASS	left.
+X207	example	10500	Functions Rtrim	PASS	PASS	right.
+X208	example	10517	Functions Trim	PASS	PASS	both.
+X209	example	10534	Functions Ucase	PASS	PASS	NOWBASIC.
+X210	example	10551	Functions Lcase	PASS	PASS	nowbasic.
+X211	example	10570	Functions Left	PASS	PASS	Now.
+X212	example	10589	Functions Right	PASS	PASS	Basic.
+X213	example	10610	Functions Mid	PASS	PASS	Bas.
+X214	example	10628	Functions Instr	PASS	PASS	Q5B: LONG receiver matches InStr. Specification inspection only.
+X215	example	10648	Functions Space	PASS	PASS	Five spaces enclosed in brackets.
+X216	example	10668	Functions String	PASS	PASS	Eight asterisks.
+X217	example	10686	Functions Abs	PASS	PASS	SINGLE12.5.
+X218	example	10713	Functions Sqr	PASS	PASS	SINGLE1.5.
+X219	example	10732	Functions Sgn	PASS	PASS	INTEGER -1.
+X220	example	10755	Functions Int	PASS	PASS	INT yields -13 then FIX yields -12; final text -12.
+X221	example	10781	Functions Min	PASS	PASS	INTEGER3.
+X222	example	10806	Functions Max	PASS	PASS	INTEGER7.
+X223	example	10828	Functions Rnd	PASS	PASS	Explicit seed123; no fixed random value asserted.
+X224	example	10860	Functions Key	PASS	PASS	Shift and caps-lock queries sum0..2.
+X225	example	10895	Functions Dir	PASS	AMBIGUOUS	Continuation only when initial search empty; exhaustion behavior needs clarification. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+X226	example	10924	Functions FileExists	PASS	PASS	Creates file, existence true, then removes; writable directory required.
+X227	example	10946	Functions Filecopy	PASS	AMBIGUOUS	Source fixture and destination overwrite behavior unspecified. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+X228	example	10966	Functions Filekill	PASS	PASS	Q5C: Disposable file prerequisite explicit. Specification inspection only.
+X229	example	10986	Functions Filerename	PASS	AMBIGUOUS	OLD.TXT fixture and NEW.TXT collision behavior unspecified. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+X230	example	11006	Functions Chdir	PASS	PASS	Changes to current directory; status formatted.
+X231	example	11025	Functions Mkdir	PASS	PASS	Q5C: Isolated directory and absent destination explicit. Specification inspection only.
+X232	example	11052	Functions CurDir	PASS	PASS	Current native path stored within capacity.
+X233	example	11076	Functions RmDir	PASS	PASS	Q5C: Isolated directory prevents deletion of unrelated directory. Specification inspection only.
+X234	example	11111	Functions Input Raw	PASS	PASS	Q5C: Three-byte input fixture specified. Specification inspection only.
+X235	example	11135	Functions Eof	PASS	PASS	Q5C: Nonempty file fixture specified. Specification inspection only.
+X236	example	11157	Functions Lof	PASS	PASS	Q5C: Exact three-byte file fixture specified. Specification inspection only.
+X237	example	11182	Functions Loc	PASS	AMBIGUOUS	VALUES.TXT fixture missing; initial position contract needs verification. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+X238	example	11218	Functions Textbox Loadtext	PASS	PASS	Q5E: Explicit fixture, page zero and LONG result receiver. Specification inspection only.
+X239	example	11257	Functions Textbox Savetext	PASS	PASS	Writes Text to save; status depends on writable destination.
+X240	example	11332	System Values Windows Execution Mode	PASS	PASS	Explicit INTEGER mode, CPU and flags; no fixed host result.
+X241	example	11375	System Values Host OS	PASS	PASS	Host strings read into bounded receivers.
+X242	example	11420	System Values Nowver	PASS	PASS	LONG NOWVER.
+X243	example	11440	System Values Winver	PASS	PASS	INTEGER WINVER representation.
+X244	example	11458	System Values Screenwidth	PASS	PASS	LONG screen width.
+X245	example	11476	System Values Screenheight	PASS	PASS	LONG screen height.
+X246	example	11494	System Values Screendepth	PASS	AMBIGUOUS	INTEGER depth receiver depends on explicit depth type contract.
+X247	example	11512	System Values Freemem	PASS	PASS	LONG free memory.
+X248	example	11530	System Values Mousex	PASS	AMBIGUOUS	INTEGER mouse coordinate receiver requires reconciliation with general position rule.
+X249	example	11548	System Values Mousey	PASS	AMBIGUOUS	INTEGER mouse coordinate receiver requires reconciliation with general position rule.
+X250	example	11566	System Values Mousebuttons	PASS	PASS	INTEGER mouse mask.
+X251	example	11584	System Values Lastkey	PASS	PASS	INTEGER key code.
+X252	example	11602	System Values Lastchar	PASS	PASS	INTEGER character code.
+X253	example	11658	System Values Err	PASS	PASS	Q5B: Explicit procedure and exit after resumed label. Specification inspection only.
+X254	example	11728	Expressions Integer Expressions	PASS	PASS	Arithmetic precedence and Boolean result1.
+X255	example	11769	Expressions Long Expressions	PASS	PASS	Counter -100000, UnderLimit true; hexadecimal representation per signed format.
+X256	example	11788	Mixed Numeric Promotion	PASS	PASS	Q5B: Explicit procedure; LONG multiplication uses widened operand. Specification inspection only.
+X257	example	11839	Expressions Single Expressions	PASS	PASS	Total7, sample1=3.5.
+X258	example	11903	Expressions General Operands And String Concatenation	PASS	AMBIGUOUS	Result72; initial C: path is host-specific and directory side effects unresolved. Q5C portability or fixture correction applied; remaining semantic cross-reference open.
+X259	example	11989	Constants User Defined Const	PASS	PASS	Doubled20; CONST 20 text, typed constants.
+X260	example	12017	Constants Boolean And Dialog Results	PASS	PASS	YESNO dialog result compared with YES.
+X261	example	12048	Constants Message Box Styles	PASS	PASS	RETRYCANCEL style argument.
+X262	example	12075	Constants Keyboard Constants	PASS	PASS	Three logical key queries summed.
+X263	example	12099	Constants Mouse Button Constants	PASS	PASS	Mouse mask AND left bit.
+X264	example	12126	Constants Mouse Pointer Names	PASS	PASS	CROSS pointer.
+X265	example	12149	Constants Picture Modes	PASS	PASS	TILE picture mode.
+X266	example	12180	Files And Paths Dos Paths	PASS	PASS	Q5C: Explicit backslash-target example and isolated fixture. Specification inspection only.
+X267	example	12226	APPID	PASS	PASS	Case-insensitive APPID lookup; no fixed result asserted.
+X268	example	12252	Clipboard Clear	PASS	PASS	Clipboard clear and availability query; contention permitted.
+X269	example	12276	Clipboard SetText	PASS	PASS	Text round trip if clipboard available; failure permitted.
+X270	example	12302	Clipboard GetText	PASS	PASS	Text readback if clipboard available.
+X271	example	12326	Clipboard HasText	PASS	PASS	Text availability test; contention permitted.
+X272	example	12350	AppRunning	PASS	PASS	Case-insensitive running application lookup.
+X273	example	12378	AppActivate	PASS	PASS	Asynchronous self-activation request; acceptance not guaranteed.
+X274	example	12422	AppSend	PASS	PASS	Message10 and clipboard readback on asynchronous delivery.
+X275	example	12476	AppMessage	PASS	PASS	Message77 and LONG123456 on asynchronous delivery.
+X276	example	12603	Runtime-created controls	PASS	AMBIGUOUS	Runtime form/control template syntax, pre-load geometry and event ownership require cross-reference.
+X277	example	12626	Runtime Slot Index	PASS	AMBIGUOUS	Slot256 and LONG event index valid in principle; static-parent LOAD syntax needs verification.
+X278	example	12654	Expressions String Comparisons	PASS	PASS	Prefix NBR1 equals NBR1 and differs from NBT1; result true.
+X279	example	12666	String Ordering	PASS	PASS	Lexicographic prefix ordering A before AA.
+X280	example	12709	Program Structure Data Read Restore	PASS	PASS	READ record42,Ada; RESTORE then Again42.

@@ -8979,7 +8979,11 @@ Syntax
     DO [WHILE|UNTIL condition] ... LOOP [WHILE|UNTIL condition]
 
 Description
-    Repeats a block with an optional pre-test or post-test condition.
+    Repeats a block with an optional pre-test or post-test condition, not both.
+    A pre-test is evaluated before each iteration; a post-test is evaluated
+    after each iteration. WHILE continues when the condition is true; UNTIL
+    continues when it is false. Without a test, repetition continues until
+    control leaves the loop. Conditions follow the IF condition contract.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Do Loop
@@ -9049,7 +9053,10 @@ Syntax
     SELECT CASE expression ... CASE value[,value] | low TO high | ELSE ... END SELECT
 
 Description
-    Selects a branch by INTEGER or LONG value or inclusive range.
+    Evaluates the INTEGER or LONG selector once. CASE clauses are tested in
+    source order; the first matching value or inclusive range selects its
+    block. CASE ELSE is selected only if no preceding CASE matches. After
+    the selected block, execution continues after END SELECT.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Select Case
@@ -10011,7 +10018,7 @@ Description
 
 Inputs
     One SINGLE expression. Use CSNG(text) first when converting decimal STRING
-    input. Values outside -32768..32767 raise runtime error 6.
+    input. After truncation toward zero, results outside -32768..32767 raise runtime error 6.
 
 Output
     Returns an INTEGER operand suitable for direct assignment or argument passing.
@@ -10040,8 +10047,8 @@ Description
     SINGLE-to-LONG assignment conversion. 
 
 Inputs
-    One SINGLE expression. Values outside the signed 32-bit LONG range raise
-    runtime error 6.
+    One SINGLE expression. After truncation toward zero, results outside the signed 32-bit LONG range
+    raise runtime error 6.
 
 Output
     Returns a LONG operand suitable for direct assignment or argument passing.
@@ -10104,7 +10111,8 @@ Syntax
     integer = Asc(text)
 
 Description
-    Returns the byte value of the first character.
+    Returns the byte value (0..255) of the first character. An empty STRING
+    raises error 5.
 
 Example
 ' Illustrative fragment: Functions Asc
@@ -10123,7 +10131,8 @@ Syntax
     text = Chr$(integer)
 
 Description
-    Returns one character from a byte value.
+    Returns one character from a byte value in 0..255. A value outside that
+    range raises error 5.
 
 Example
 ' Illustrative fragment: Functions Chr
@@ -10178,7 +10187,7 @@ Syntax
     text = MKI$(integer)
 
 Description
-    Packs a 16-bit INTEGER into two binary bytes. The destination STRING capacity must be at least 2.
+    Packs a signed 16-bit INTEGER into two binary bytes, least significant byte first. The destination STRING capacity must be at least 2.
 
 Example
 ' Illustrative fragment: Functions Mki
@@ -10197,7 +10206,8 @@ Syntax
     integer = CVI(binaryText)
 
 Description
-    Unpacks the first two bytes of a string as a 16-bit INTEGER.
+    Unpacks the first two bytes of a STRING as a signed 16-bit INTEGER, least
+    significant byte first. Fewer than two bytes raises error 5.
 
 Example
 ' Illustrative fragment: Functions Cvi
@@ -10218,7 +10228,7 @@ Syntax
     text = MKL$(long)
 
 Description
-    Packs a 32-bit LONG into four binary bytes. The destination STRING capacity must be at least 4.
+    Packs a signed 32-bit LONG into four binary bytes, least significant byte first. The destination STRING capacity must be at least 4.
 
 Example
 ' Illustrative fragment: Functions Mkl
@@ -10239,7 +10249,8 @@ Syntax
     long = CVL(binaryText)
 
 Description
-    Unpacks the first four bytes of a string as a 32-bit LONG.
+    Unpacks the first four bytes of a STRING as a signed 32-bit LONG, least
+    significant byte first. Fewer than four bytes raises error 5.
 
 Example
 ' Illustrative fragment: Functions Cvl
@@ -10551,7 +10562,9 @@ Syntax
     text = Left$(text, count)
 
 Description
-    Returns characters from the left. Count accepts INTEGER or LONG expressions.
+    Returns up to count characters from the left. Count accepts INTEGER or LONG
+    expressions. Zero returns an empty STRING; a count exceeding the source
+    length returns the entire source. A negative count raises error 5.
 
 Example
 ' Illustrative fragment: Functions Left
@@ -10568,7 +10581,9 @@ Syntax
     text = Right$(text, count)
 
 Description
-    Returns characters from the right. Count accepts INTEGER or LONG expressions.
+    Returns up to count characters from the right. Count accepts INTEGER or LONG
+    expressions. Zero returns an empty STRING; a count exceeding the source
+    length returns the entire source. A negative count raises error 5.
 
 Example
 ' Illustrative fragment: Functions Right
@@ -10586,7 +10601,10 @@ Syntax
 
 Description
     Returns a substring using a one-based start position. Start and count accept
-    INTEGER or LONG expressions.
+    INTEGER or LONG expressions. A start below one or a negative count raises
+    error 5. A start beyond the source length or zero count returns an empty
+    STRING. An omitted count returns the remaining characters; an excessive
+    count is limited to the remaining characters.
 
 Example
 ' Illustrative fragment: Functions Mid
@@ -10623,7 +10641,8 @@ Syntax
     text = Space$(count)
 
 Description
-    Returns count spaces. Count accepts INTEGER or LONG expressions.
+    Returns count spaces. Count accepts INTEGER or LONG expressions. Zero returns
+    an empty STRING; a negative count raises error 5.
 
 Example
 ' Illustrative fragment: Functions Space
@@ -10641,7 +10660,9 @@ Syntax
 
 Description
     Repeats the first character of text or the supplied byte value.
-    Count accepts INTEGER or LONG expressions.
+    Count accepts INTEGER or LONG expressions. Zero returns an empty STRING;
+    a negative count raises error 5. For positive counts, an empty character
+    STRING or a numeric byte outside 0..255 raises error 5.
 
 Example
 ' Illustrative fragment: Functions String
@@ -11080,7 +11101,8 @@ Description
 
 Inputs
     count is an INTEGER or LONG expression and is clipped to the destination STRING
-    capacity. fileNumber is a positive INTEGER or LONG channel expression.
+    capacity. A negative count raises error 5; zero returns an empty STRING
+    without consuming input. fileNumber is a positive INTEGER or LONG channel expression.
 
 Output
     Returns the bytes actually read, which may be fewer than count.
