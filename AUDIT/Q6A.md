@@ -9,3 +9,7 @@ Read complete normative entries excluding illustrative fragments. {"PASS":28,"RE
 ## Third tranche E62–E105
 
 Complete normative entries inspected, including intervening shared colour and geometry contracts. {"PASS":52,"REVIEW":53,"PENDING":231}. No master changes. Next E106 onward.
+
+## Fourth tranche E106–E161
+
+Complete normative entries inspected. {"PASS":71,"REVIEW":90,"PENDING":175}. E137 resolves initial BUTTONSTRIP Value and TABBEDPANEL setter questions; E141 resolves RADIO group migration; E136 resolves child visibility restoration. Earlier REVIEW rows retained pending full reconciliation because other questions may remain. No master changes. Next E162 onward.

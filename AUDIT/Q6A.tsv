@@ -104,62 +104,62 @@ E102	6288	PROPERTY: Control.TopIndex	REVIEW	Empty-list assignment behavior not s
 E103	6300	PROPERTY: Control.ReadOnly / Control.Masked	REVIEW	ReadOnly user editing vs programmatic Cut/Paste and ENHTEXT applicability cross-check.
 E104	6313	PROPERTY: Control.PictureWidth / Control.PictureHeight	PASS	Intrinsic image dimensions independent of canvas, zero without picture.
 E105	6324	PROPERTY: Control.SelectedPath	PASS	Native selected path, empty sentinel and no CURDIR mutation explicit.
-E106	6338	PROPERTY: Control.BackColor / Control.ForeColor	PENDING	Independent review pending.
-E107	6370	PROPERTY: Control.Border	PENDING	Independent review pending.
-E108	6410	PROPERTY: Control.Caption	PENDING	Independent review pending.
-E109	6449	PROPERTY: Control.Icon	PENDING	Independent review pending.
-E110	6486	PROPERTY: Control.Icons	PENDING	Independent review pending.
-E111	6523	PROPERTY: Control.Text	PENDING	Independent review pending.
-E112	6561	PROPERTY: Control.Items	PENDING	Independent review pending.
-E113	6590	PROPERTY: Control.Path	PENDING	Independent review pending.
-E114	6630	PROPERTY: Control.Pattern	PENDING	Independent review pending.
-E115	6668	PROPERTY: Control.Drive	PENDING	Independent review pending.
-E116	6707	PROPERTY: Control.MaxLength	PENDING	Independent review pending.
-E117	6739	PROPERTY: Control.Multiline	PENDING	Independent review pending.
-E118	6770	PROPERTY: Control.VScroll	PENDING	Independent review pending.
-E119	6801	PROPERTY: Control.HScroll	PENDING	Independent review pending.
-E120	6818	PROPERTY: Control.WordWrap	PENDING	Independent review pending.
-E121	6835	PROPERTY: Control.AcceptTab	PENDING	Independent review pending.
-E122	6854	PROPERTY: Control.TabWidth	PENDING	Independent review pending.
-E123	6874	PROPERTY: Control.SelStart	PENDING	Independent review pending.
-E124	6891	PROPERTY: Control.SelLength	PENDING	Independent review pending.
-E125	6908	PROPERTY: Control.SelText$	PENDING	Independent review pending.
-E126	6924	PROPERTY: Control.Modified	PENDING	Independent review pending.
-E127	6943	PROPERTY: Control.LineCount	PENDING	Independent review pending.
-E128	6959	PROPERTY: Control.CurrentLine	PENDING	Independent review pending.
-E129	6975	PROPERTY: Control.CurrentColumn	PENDING	Independent review pending.
-E130	6991	PROPERTY: Control.Left	PENDING	Independent review pending.
-E131	7023	PROPERTY: Control.Top	PENDING	Independent review pending.
-E132	7057	PROPERTY: Control.Width	PENDING	Independent review pending.
-E133	7090	PROPERTY: Control.Height	PENDING	Independent review pending.
-E134	7123	PROPERTY: Control.TabStop	PENDING	Independent review pending.
-E135	7165	PROPERTY: Control.Enabled	PENDING	Independent review pending.
-E136	7212	PROPERTY: Control.Visible	PENDING	Independent review pending.
-E137	7256	PROPERTY: Control.Value	PENDING	Independent review pending.
-E138	7301	PROPERTY: Control.Maximum	PENDING	Independent review pending.
-E139	7360	PROPERTY: Control.LargeChange	PENDING	Independent review pending.
-E140	7391	PROPERTY: Control.Orientation	PENDING	Independent review pending.
-E141	7422	PROPERTY: Control.Group	PENDING	Independent review pending.
-E142	7454	PROPERTY: Control.Interval	PENDING	Independent review pending.
-E143	7494	PROPERTY: Control.WindowList	PENDING	Independent review pending.
-E144	7525	PROPERTY: Control.BlitMode	PENDING	Independent review pending.
-E145	7577	PROPERTY: Control.Picture	PENDING	Independent review pending.
-E146	7613	PROPERTY: Control.PictureMode	PENDING	Independent review pending.
-E147	7654	PROPERTY: Control.FXFile	PENDING	Independent review pending.
-E148	7687	PROPERTY: Control.MusFile	PENDING	Independent review pending.
-E149	7701	PROPERTY: Control.FXVol / MusVol	PENDING	Independent review pending.
-E150	7719	METHOD: App.Close	PENDING	Independent review pending.
-E151	7747	METHOD: App.Exit	PENDING	Independent review pending.
-E152	7776	METHOD: Close	PENDING	Independent review pending.
-E153	7831	METHOD: LoadIcon	PENDING	Independent review pending.
-E154	7874	METHOD: LoadPicture	PENDING	Independent review pending.
-E155	7922	METHOD: SetFocus	PENDING	Independent review pending.
-E156	7958	METHOD: Cut	PENDING	Independent review pending.
-E157	7971	METHOD: Copy	PENDING	Independent review pending.
-E158	7983	METHOD: Paste	PENDING	Independent review pending.
-E159	7996	METHOD: SelectAll	PENDING	Independent review pending.
-E160	8008	METHOD: GotoLine	PENDING	Independent review pending.
-E161	8022	METHOD: ScrollToCaret	PENDING	Independent review pending.
+E106	6338	PROPERTY: Control.BackColor / Control.ForeColor	REVIEW	Colour applicability and inherited roles need reconciliation with E63 and family lists.
+E107	6370	PROPERTY: Control.Border	REVIEW	Form-relative wording omits explicitly nested container-relative coordinates.
+E108	6410	PROPERTY: Control.Caption	PASS	Caption applicability and access agree with menu and control families.
+E109	6449	PROPERTY: Control.Icon	REVIEW	Missing icon behavior and declaration expression eligibility need resource cross-check.
+E110	6486	PROPERTY: Control.Icons	PASS	Zero separator and optional validation explicit.
+E111	6523	PROPERTY: Control.Text	REVIEW	Selection-derived Text with multiselect and no selection needs reconciliation.
+E112	6561	PROPERTY: Control.Items	REVIEW	Empty entries and literal pipe representation unspecified.
+E113	6590	PROPERTY: Control.Path	REVIEW	Declaration versus runtime CURDIR mutation and selection after rebuild need reconciliation.
+E114	6630	PROPERTY: Control.Pattern	REVIEW	Native wildcard rule explicit; default and selection after rebuild need cross-check.
+E115	6668	PROPERTY: Control.Drive	PASS	Native volume identifier and failure preservation explicit.
+E116	6707	PROPERTY: Control.MaxLength	REVIEW	Positive limit and shrink validation explicit; oversized assignment and initial text need cross-check.
+E117	6739	PROPERTY: Control.Multiline	PASS	Declaration-only multiline and ENHTEXT fixed behavior explicit.
+E118	6770	PROPERTY: Control.VScroll	PASS	Multiline requirement and ENHTEXT fixed vertical scroll explicit.
+E119	6801	PROPERTY: Control.HScroll	REVIEW	HScroll implies no wrapping but default WordWrap TRUE and runtime changes conflict.
+E120	6818	PROPERTY: Control.WordWrap	REVIEW	Runtime WordWrap assignment with HScroll TRUE needs validation rule.
+E121	6835	PROPERTY: Control.AcceptTab	PASS	TAB insertion and ENHTEXT distinction explicit.
+E122	6854	PROPERTY: Control.TabWidth	REVIEW	Positive tab spacing specified; invalid runtime assignment error and overflow need cross-check.
+E123	6874	PROPERTY: Control.SelStart	REVIEW	Negative clamping and effect on existing SelLength unspecified.
+E124	6891	PROPERTY: Control.SelLength	REVIEW	Negative length clamping unspecified.
+E125	6908	PROPERTY: Control.SelText$	REVIEW	Direct assignment truncation explicit; nested expression capacity needs cross-check.
+E126	6924	PROPERTY: Control.Modified	REVIEW	Dirty flag setters explicit; automatic modification triggers and Boolean readback need cross-check.
+E127	6943	PROPERTY: Control.LineCount	REVIEW	Empty multiline editor line count and terminal newline semantics unspecified.
+E128	6959	PROPERTY: Control.CurrentLine	REVIEW	Caret at wrap boundary and line terminator needs consistent line model.
+E129	6975	PROPERTY: Control.CurrentColumn	REVIEW	Character column at wrap boundary and terminator needs consistent line model.
+E130	6991	PROPERTY: Control.Left	REVIEW	Origin wording omits TABBEDPANEL and inferred form-relative exception.
+E131	7023	PROPERTY: Control.Top	PASS	Source coordinate origin and recreation cross-reference explicit.
+E132	7057	PROPERTY: Control.Width	PASS	Positive LONG width and retained recreation state explicit.
+E133	7090	PROPERTY: Control.Height	PASS	Positive LONG height and retained recreation state explicit.
+E134	7123	PROPERTY: Control.TabStop	REVIEW	Windowed eligibility prescribes implementation; LABEL/FRAME non-input focus rules need cross-check.
+E135	7165	PROPERTY: Control.Enabled	REVIEW	ADLIB music versus effect availability and effective enabled state need clarification.
+E136	7212	PROPERTY: Control.Visible	PASS	Container visibility preserves individual child state.
+E137	7256	PROPERTY: Control.Value	REVIEW	BUTTONSTRIP initial -1 and TABBEDPANEL read-only resolve earlier questions; COMBOBOX omission needs review.
+E138	7301	PROPERTY: Control.Maximum	REVIEW	Maximum reduction and invalid assignment need family cross-reference.
+E139	7360	PROPERTY: Control.LargeChange	PASS	Positive page increment and unchanged Value explicit.
+E140	7391	PROPERTY: Control.Orientation	PASS	Declaration-only orientation enum explicit.
+E141	7422	PROPERTY: Control.Group	PASS	Selected radio joining group becomes selected member; resolves E43 question.
+E142	7454	PROPERTY: Control.Interval	REVIEW	Interval positive and writable; restart timing remains unspecified.
+E143	7494	PROPERTY: Control.WindowList	REVIEW	WindowList declaration syntax placement and open-child meaning need cross-check.
+E144	7525	PROPERTY: Control.BlitMode	REVIEW	SRCCOPY implementation terminology, invalid mode and XOR pixel representation need clarification.
+E145	7577	PROPERTY: Control.Picture	REVIEW	LoadIcon syntax appears applicable to BUTTON despite explicit exclusion; resource rules cross-check.
+E146	7613	PROPERTY: Control.PictureMode	REVIEW	Enum mappings explicit; default and invalid assignment behavior need family cross-check.
+E147	7654	PROPERTY: Control.FXFile	REVIEW	Compile-time embedding explicit; media format completeness and filename case need review.
+E148	7687	PROPERTY: Control.MusFile	REVIEW	Optional declaration-only access, path resolution and failure behavior need cross-check.
+E149	7701	PROPERTY: Control.FXVol / MusVol	REVIEW	OPL carrier-level implementation wording and invalid volume validation need review.
+E150	7719	METHOD: App.Close	PASS	Explicit shutdown and zero exit alias consistent.
+E151	7747	METHOD: App.Exit	PASS	INTEGER exit code evaluated before shutdown; END alias explicit.
+E152	7776	METHOD: Close	REVIEW	Unconditional DIALOG owner re-enable repeats modal restoration issue.
+E153	7831	METHOD: LoadIcon	REVIEW	Missing resource behavior on replacement and file-load failure need reconciliation.
+E154	7874	METHOD: LoadPicture	REVIEW	Compact painter implementation prescription and missing image replacement behavior need review.
+E155	7922	METHOD: SetFocus	PASS	Hidden/disabled focus preservation and TabStop independence explicit.
+E156	7958	METHOD: Cut	REVIEW	Read-only ENHTEXT applicability and clipboard failure atomicity need clarification.
+E157	7971	METHOD: Copy	REVIEW	Empty selection and clipboard failure behavior unspecified.
+E158	7983	METHOD: Paste	REVIEW	MaxLength truncation and read-only ENHTEXT behavior need clarification.
+E159	7996	METHOD: SelectAll	PASS	SelectAll selects all current text.
+E160	8008	METHOD: GotoLine	PASS	GotoLine clamps both ends and follows LineCount.
+E161	8022	METHOD: ScrollToCaret	PASS	Caret visibility request explicit.
 E162	8067	METHOD: Refresh	PENDING	Independent review pending.
 E163	8101	METHOD: Show	PENDING	Independent review pending.
 E164	8142	METHOD: ShowModal	PENDING	Independent review pending.
