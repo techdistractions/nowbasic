@@ -9358,7 +9358,10 @@ Syntax
     SPLIT source, delimiter, destination1 [, destination2 ...]
 
 Description
-    Copies successive tokens into destination STRING variables in one compact statement.
+    Copies successive tokens into destination STRING variables in source order.
+    Empty fields are retained. Missing tokens assign empty STRINGs; excess
+    tokens are ignored. An empty delimiter treats the entire source as one
+    token. Each assignment follows ordinary STRING capacity rules.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Split Statement
@@ -9659,7 +9662,9 @@ Syntax
     LINE INPUT #fileNumber, stringScalar
 
 Description
-    Reads one complete text line into a STRING scalar.
+    Reads one complete text line into a STRING scalar. The complete native text
+    record terminator is consumed but not returned. Text exceeding the receiving
+    capacity is truncated; the remainder of the line is still consumed.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Line Input
@@ -9723,7 +9728,10 @@ Syntax
     SEEK #fileNumber, position
 
 Description
-    Moves the current binary file position using an INTEGER or LONG position.
+    Moves the current binary file position using an INTEGER or LONG byte offset
+    from the beginning of the file (zero). Negative offsets raise error 5.
+    A position beyond the end does not itself extend the file; extension occurs
+    only on a subsequent successful write.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Seek
@@ -9835,7 +9843,8 @@ Inputs
 
 Output
     Returns the selected path. Cancel returns an empty string and is not a
-    runtime error. Common-dialog operation requires an existing file. Results are limited to the receiving STRING capacity.
+    runtime error. Common-dialog operation requires an existing file. Results follow ordinary STRING expression capacity rules; a direct assignment
+    is limited to the receiving STRING capacity.
 
 Example
 ' Illustrative fragment: OpenFileDialog
@@ -9866,7 +9875,8 @@ Output
     Returns the chosen path. Cancel returns an empty string. The function
     does not create, truncate or overwrite a file and does not display an
     overwrite prompt; the program decides what to do with the returned path.
-    Results are limited to the receiving STRING capacity.
+    Results follow ordinary STRING expression capacity rules; a direct assignment
+    is limited to the receiving STRING capacity.
 
 Example
 ' Illustrative fragment: SaveFileDialog
@@ -10089,7 +10099,10 @@ Syntax
     integer = Val(text)
 
 Description
-    Converts leading decimal text to a 16-bit INTEGER.
+    Converts leading decimal text to a 16-bit INTEGER. Leading ASCII spaces
+    and an optional sign are accepted; parsing stops at the first nondigit.
+    If no digits are present, returns zero. A value outside INTEGER range
+    raises error 6.
 
 Example
 ' Illustrative fragment: Functions Val
@@ -10165,7 +10178,9 @@ Syntax
     text = Hex$(integerOrLong)
 
 Description
-    Returns uppercase hexadecimal text.
+    Returns uppercase hexadecimal text without a prefix or leading zeroes, except
+    that zero returns "0". Negative values use the full two's-complement width
+    of the operand type (four digits for INTEGER, eight for LONG).
 
 Example
 ' Illustrative fragment: Functions Hex
@@ -10184,7 +10199,9 @@ Syntax
     text = Bin$(integerOrLong)
 
 Description
-    Returns binary digit text.
+    Returns binary digit text without a prefix or leading zeroes, except that
+    zero returns "0". Negative values use the full two's-complement width of
+    the operand type (16 digits for INTEGER, 32 for LONG).
 
 Example
 ' Illustrative fragment: Functions Bin
@@ -10422,7 +10439,8 @@ Syntax
     longValue = TokenCount(text, delimiter)
 
 Description
-    Returns the number of separated fields as LONG.
+    Returns the number of separated fields as LONG, including empty fields.
+    An empty delimiter treats the entire source as one field.
 
 Example
 ' Illustrative fragment: Functions Tokencount
@@ -10442,7 +10460,8 @@ Syntax
 
 Description
     Returns a one-based token. The index accepts INTEGER or LONG expressions.
-    The default delimiter is comma. An index below one raises error 5;
+    The default delimiter is comma. Empty fields are retained; an empty delimiter
+    treats the entire source as one token. An index below one raises error 5;
     an index beyond the available tokens returns an empty STRING.
 
 Example
@@ -10908,7 +10927,11 @@ Syntax
     text = Dir$
 
 Description
-    Starts or continues directory enumeration.
+    Starts or continues directory enumeration. A supplied pattern starts a new
+    search using target-native wildcard rules and replaces any previous search.
+    The argumentless form continues that search. No match, exhaustion or no
+    active search returns an empty STRING; subsequent continuation remains
+    empty until a new pattern is supplied. Enumeration order is target-defined.
 
 Example
 ' Illustrative fragment: Functions Dir
@@ -10959,7 +10982,9 @@ Syntax
     result = FileCopy(source, destination)
 
 Description
-    Copies a file and returns a status INTEGER.
+    Copies a file and returns TRUE on success, FALSE on failure. An existing
+    destination is not overwritten. Failure must not modify the source or an
+    existing destination.
 
 Example
 ' Illustrative fragment: Functions Filecopy
@@ -10979,7 +11004,8 @@ Syntax
     result = FileKill(filename)
 
 Description
-    Deletes a file and returns a status INTEGER.
+    Deletes a file and returns TRUE on success, FALSE on failure, including
+    when the file does not exist.
 
 Example
 ' Illustrative fragment: Functions Filekill
@@ -10999,7 +11025,8 @@ Syntax
     result = FileRename(oldName, newName)
 
 Description
-    Renames a file and returns a status INTEGER.
+    Renames a file and returns TRUE on success, FALSE on failure. An existing
+    destination is not replaced. Failure preserves the existing files.
 
 Example
 ' Illustrative fragment: Functions Filerename
@@ -11019,7 +11046,8 @@ Syntax
     result = ChDir(path)
 
 Description
-    Changes CURDIR and returns a status INTEGER.
+    Changes CURDIR and returns TRUE on success, FALSE on failure. A failed
+    change preserves the previous current directory.
 
 Example
 ' Illustrative fragment: Functions Chdir
@@ -11038,7 +11066,8 @@ Syntax
     result = MkDir(path)
 
 Description
-    Creates a directory and returns a status INTEGER.
+    Creates a directory and returns TRUE on success, FALSE on failure, including
+    when the named directory already exists.
 
 Example
 ' Illustrative fragment: Functions Mkdir
@@ -11119,8 +11148,9 @@ Description
     an empty STRING. INPUT$ is invalid on an LPT output channel.
 
 Inputs
-    count is an INTEGER or LONG expression and is clipped to the destination STRING
-    capacity. A negative count raises error 5; zero returns an empty STRING
+    count is an INTEGER or LONG expression. For direct assignment it is clipped
+    to the destination STRING capacity; otherwise the requested count determines
+    the maximum result length, subject to available STRING storage. A negative count raises error 5; zero returns an empty STRING
     without consuming input. fileNumber is a positive INTEGER or LONG channel expression.
 
 Output
@@ -11192,7 +11222,7 @@ Syntax
     long = LOC(fileNumber)
 
 Description
-    For a disk file, returns the current file position. For COM, checks
+    For a disk file, returns the current zero-based byte position, initially zero. For COM, checks
     receive availability and returns the number of bytes immediately buffered for that
     channel. COM LOC never waits for input and is the intended receive
     readiness test before INPUT$. LPT channels return zero.
@@ -11265,7 +11295,8 @@ Syntax
 
 Description
     Saves TEXTBOX or ENHTEXT text to a file using a temporary side file and replacement
-    rename. The filename may be a compatible STRING variable, literal or
+    rename. Returns INTEGER TRUE on success and FALSE on failure. Failure
+    preserves the previous destination contents and Modified state. The filename may be a compatible STRING variable, literal or
     expression. A successful save clears Modified.
 
 Inputs
