@@ -840,7 +840,9 @@ Description
     as needed. STRING elements retain independent values, and STRING * n
     elements have fixed capacities.
 
-    Local dynamic arrays are permitted, with independent storage per invocation.
+    LOCAL name(upperBound) AS type declares a fixed local array.
+    LOCAL name() AS type declares a dynamic local array. Both have independent
+    storage per invocation.
 
 Inputs
     Fixed-array upperBound is a compile-time bound. A dynamic declaration uses
@@ -2571,7 +2573,7 @@ Properties
 
         Value (RO). Compatibility property containing the most recently clicked
         zero-based LONG PHYSICAL cell index. New event code should normally use the
-        ButtonID argument instead.
+        ButtonID argument instead. Before the first selection, Value is -1.
 
 Button IDs
     Event ButtonID values are one-based logical button numbers. Separators do
@@ -4091,6 +4093,8 @@ Properties
     Selecting or assigning TRUE clears the other members. Assigning FALSE is
     permitted and may leave no selection.
 
+    Moving a selected RADIO into another group clears the other members of
+    its new group, as specified by Control.Group.
     If multiple initial values are TRUE, the last declaration wins. Programmatic
     assignment does not synthesise Click; a user activation raises Click only on
     that radio.
@@ -4471,7 +4475,7 @@ CONTROL: SEPARATOR
 ------------------
 
 Purpose
-    Inserts a non-selectable divider in the current SUBMENU.
+    Inserts a non-selectable divider in the current SUBMENU or CONTEXTMENU.
 
 Syntax
     SEPARATOR
@@ -4734,7 +4738,7 @@ Syntax
 Description
     Observes a character input event routed to the named
     form or one of its native child controls. KeyAscii is the character
-    character value from 0 through 255.
+    value from 0 through 255.
 
 Parameters
     KeyAscii As Integer
@@ -5198,8 +5202,7 @@ PROPERTY: Form.Caption
 
 Syntax
     Caption = "text"
-    FormName.Caption = "text"
-    FormName.Caption = StringVariable
+    FormName.Caption = stringExpression
     StringVariable = FormName.Caption
 
 Description
@@ -5721,7 +5724,8 @@ Description
 Properties
     Design-time only. Defaults are TRUE for WINDOW, MDIPARENT and MDICHILD,
     and FALSE for DIALOG, POPUP and CHILD. MinButton or MaxButton may be TRUE
-    only when SystemMenu is TRUE.
+    only when SystemMenu is TRUE. When SystemMenu is FALSE, omitted MinButton
+    and MaxButton settings default to FALSE.
 
 
 
@@ -5756,7 +5760,7 @@ Syntax
 
 Description
     Adds or removes the native minimize button where the selected form style
-    supplies title-bar chrome. SystemMenu must be TRUE.
+    supplies title-bar chrome. TRUE requires SystemMenu = TRUE.
 
 Properties
     Design-time only. Defaults to TRUE for WINDOW, MDIPARENT and MDICHILD and
@@ -5787,7 +5791,7 @@ Syntax
     MaxButton = TRUE | FALSE
 
 Description
-    Adds or removes the native maximize button. SystemMenu must be TRUE.
+    Adds or removes the native maximize button. TRUE requires SystemMenu = TRUE.
 
 Properties
     Design-time only. Defaults to TRUE for WINDOW, MDIPARENT and MDICHILD and
@@ -5877,8 +5881,8 @@ Description
 Properties
     INTEGER setter, run-time only. MousePointer is deliberately rejected inside
     the FORM declaration and is not readable as an expression. A literal outside
-    0..3 is a compile-time error; an out-of-range dynamic value is a run-time
-    property error.
+    0..3 is a compile-time error; an out-of-range dynamic value raises runtime
+    error 5.
 
 Events
     None.
@@ -6809,7 +6813,7 @@ Syntax
 
 Description
     Adds a horizontal scrollbar and enables horizontal movement through long
-    lines. HScroll implies non-wrapping native EDIT behavior. Default FALSE.
+    lines. HScroll requires non-wrapping behavior. Default FALSE.
     ENHTEXT fixes HScroll to TRUE.
 
 Properties
@@ -6825,8 +6829,11 @@ Syntax
     WordWrap = TRUE | FALSE
 
 Description
-    Selects native multiline wrapping. Default TRUE. Use WordWrap = FALSE for
+    Selects multiline wrapping. Default TRUE unless HScroll is TRUE, in which
+    case the default is FALSE. Use WordWrap = FALSE for
     source-code editing. HScroll = TRUE also requires non-wrapping behavior.
+    An explicit conflicting declaration is invalid. Assigning TRUE at runtime
+    while HScroll is TRUE raises error 5 and preserves WordWrap.
     ENHTEXT fixes WordWrap to FALSE.
 
 Properties
@@ -8205,7 +8212,7 @@ Syntax
     FormName.Activate()
 
 Description
-    Uses the same show/activate opcode as Show(). It creates and shows a hidden
+    Uses the same creation and visibility behavior as Show(). It creates and shows a hidden
     form if required. For MDICHILD it also selects the child as the active MDI
     document.
 
@@ -9976,8 +9983,8 @@ Inputs
     The application command tail supplied by the host launch environment.
 
 Output
-    Returns the command-line content supplied by the host
-    environment.
+    Returns the application argument text, excluding launcher tokens and leading
+    separator whitespace as described above.
 
 Example
 ' Illustrative fragment: Functions Command
@@ -11217,7 +11224,7 @@ Syntax
 
 Description
     Returns TRUE when the current position of an open file is at or beyond its
-    length. Text INPUT # consumes a complete CRLF record terminator, so EOF is TRUE
+    length. Text INPUT # consumes the complete record terminator, if present, so EOF is TRUE
     immediately after the final textual value has been read. Device channels do
     not have a terminal end-of-file condition; EOF therefore returns FALSE for
     COM and LPT channels.
@@ -11336,8 +11343,7 @@ Syntax
     result = TextBox.SaveText(filenameStringOrLiteral)
 
 Description
-    Saves TEXTBOX or ENHTEXT text to a file using a temporary side file and replacement
-    rename. Returns INTEGER TRUE on success and FALSE on failure. Failure
+    Saves TEXTBOX or ENHTEXT text to a file. Returns INTEGER TRUE on success and FALSE on failure. Failure
     preserves the previous destination contents and Modified state. The filename may be a compatible STRING variable, literal or
     expression. A successful save clears Modified.
 
@@ -11723,6 +11729,7 @@ control failures use the same structured error handling as other failures.
       13    DATA READ type mismatch
       52    Parent form unavailable during runtime control LOAD
       53    Missing path in FileAttributes operation
+      62    No text record remaining or incomplete binary record
      445    Unsupported runtime facility or operation
 
 PROPERTY: System.ERR
@@ -11961,11 +11968,10 @@ Syntax
 
 Description
     On assignment right-hand sides, readable control properties may be used
-    where a compatible expression operand is expected. The readable run-time
-    properties are Text, Value, Path, Pattern and Drive on the controls that
-    already support those property reads.
+    where a compatible expression operand is expected. Readable run-time properties are eligible according to their individual
+    property contracts.
 
-    Indexed INTEGER array elements and compatible user FUNCTION results may be
+    Indexed typed array elements and compatible user FUNCTION results may be
     used anywhere their expression type is accepted. Multiple user FUNCTION
     calls may appear in one expression, including inside arguments to another
     user FUNCTION or built-in function.
@@ -11993,7 +11999,7 @@ Inputs
     produce string values.
 
 Output
-    The resulting INTEGER or STRING is stored in the assignment target. A
+    The resulting compatible typed value is stored in the assignment target. A
     property assignment updates the destination control property.
 
 Example

@@ -17,3 +17,7 @@ Complete normative entries inspected. {"PASS":71,"REVIEW":90,"PENDING":175}. E13
 ## Q6A.5 E162–E336
 
 All remaining normative entries inspected. {"PASS":156,"REVIEW":180}. Shared sections also inspected; REVIEW requires reconciliation, not automatic changes. Master unchanged. Next Q6A.6: reconcile flagged entries and shared sections, correct confirmed defects and requalify affected contracts. No compiler-specific authority used.
+
+## Q6A.6 first correction group
+
+Applied 21 targeted replacements. Corrected entries: 10, 28, 43, 51, 56, 64, 78, 79, 77, 82, 119, 120, 165, 223, 280, 299, 302, 284. {"PASS":172,"REVIEW":164}. Remaining flags retained, including partially corrected E299 and E302. No compiler-specific authority. SHA256 e9db6ae63bf7ff0f696d5d9c3f76536bb6ac01288f0e1e0330d56a9b22b75d42.
