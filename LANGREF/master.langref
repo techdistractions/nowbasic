@@ -3964,6 +3964,7 @@ Methods
 
 Example
 ' Illustrative fragment: Controls Adlib
+' Requires DEMOFX.NFX containing a valid effect at index 0 and supported audio.
 FORM MainForm
     Caption = "ADLIB example"
     ADLIB SoundEffects
@@ -7647,6 +7648,7 @@ Compile-time dependency
 
 Example
 ' Illustrative fragment: Control Properties Fxfile
+' Requires DEMOFX.NFX containing a valid effect at index 0 and supported audio.
 FORM MainForm
     Caption = "FXFile property"
     ADLIB SoundFX
@@ -8659,6 +8661,7 @@ Description
 
 Example
 ' Illustrative fragment: Methods Playfx
+' Requires DEMOFX.NFX containing a valid effect at index 0 and supported audio.
 GLOBAL DocText AS STRING * 127
 
 
@@ -8688,6 +8691,7 @@ Inputs
 
 Example
 ' Illustrative fragment: Methods Stopfx
+' Requires DEMOFX.NFX containing a valid effect at index 0 and supported audio.
 GLOBAL DocText AS STRING * 127
 
 
@@ -8741,11 +8745,12 @@ Syntax
     BEEP
 
 Description
-    Produces a short PC-speaker confirmation tone. BEEP takes no arguments and
+    Produces a short confirmation tone using the target's available tone output. BEEP takes no arguments and
     returns no value. The operation is synchronous.
 
 Runtime behavior
     The default tone is approximately 800 Hz and lasts about 0.22 seconds.
+    Unavailable tone output raises runtime error 445, as for SOUND.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Beep
@@ -8786,9 +8791,10 @@ Syntax
     PLAY musicExpression
 
 Description
-    Plays a compact PC-speaker music macro supplied by a STRING expression. PLAY is
-    synchronous and deliberately small; it does not require MIDI, MCI, a sound card,
-    a sidecar file or an external runtime DLL.
+    Plays a compact tone music macro supplied by a STRING expression. PLAY is
+    synchronous and uses the target's available tone output. Unavailable tone
+    output raises runtime error 445, as for SOUND. No particular audio device,
+    external file or host multimedia interface is required by the language.
 
 Music macro
     Notes A through G select pitches. # or + raises a note one semitone and -
@@ -9884,13 +9890,13 @@ Syntax
     text = Command$
 
 Description
-    Returns the application command tail supplied at launch. The runtime consumes
-    its own image/bootstrap token first; Command$ contains only the arguments meant
-    for the NowBasic application. Leading separator whitespace is removed. With no
+    Returns the application command tail supplied at launch. Command$ contains
+    only the arguments meant for the NowBasic application, excluding any
+    implementation-specific launcher or executable tokens. Leading separator whitespace is removed. With no
     application arguments it returns an empty string.
 
 Inputs
-    A generated APP.EXE receives the application command tail directly.
+    The application command tail supplied by the host launch environment.
 
 Output
     Returns the command-line content supplied by the host
@@ -12230,8 +12236,8 @@ Description
     Replaces the clipboard text with the supplied text.
 
 Inputs
-    stringExpression supplies the text. A terminating zero byte is added by the
-    runtime.
+    stringExpression supplies the text. Native clipboard encoding and termination
+    are implementation details, not part of the NowBasic STRING value.
 
 Output
     No value is returned. Failure to open or allocate the clipboard is harmless
@@ -12253,14 +12259,14 @@ Syntax
     stringResult = Clipboard.GetText$()
 
 Description
-    Copies native CF_TEXT clipboard data into a NowBasic STRING result.
+    Copies available clipboard text into a NowBasic STRING result.
 
 Inputs
     None.
 
 Output
-    Returns the clipboard text. Returns an empty string when CF_TEXT is not
-    available, the clipboard cannot be opened, or its memory cannot be locked.
+    Returns the clipboard text. Returns an empty string when compatible text is
+    unavailable or the clipboard cannot be accessed.
     The result is clipped to the capacity of the receiving STRING variable.
 
 Example
@@ -12285,7 +12291,7 @@ Inputs
     None.
 
 Output
-    Returns TRUE when CF_TEXT is available; otherwise returns FALSE.
+    Returns TRUE when compatible clipboard text is available; otherwise returns FALSE.
 
 Example
 ' Illustrative fragment: Clipboard HasText
@@ -12328,8 +12334,8 @@ Syntax
 
 Description
     Requests activation of the target application's visible top-level form. The
-    request is posted to the target identity window so the caller does not wait
-    inside the target application.
+    request is delivered asynchronously so the caller does not wait inside the
+    target application. The native delivery mechanism is implementation-specific.
 
 Inputs
     appID is a STRING expression containing the target APPID.
@@ -12764,14 +12770,14 @@ FUNCTION: TextWidth / TextHeight
 
     width = Surface.TextWidth(text)
     height = Surface.TextHeight(text)
-    Returns INTEGER pixel extents for text in the selected font.
+    Returns LONG pixel extents for text in the selected font.
 
 PROPERTY: FontAscent / FontDescent
 ----------------------------------
 
     ascent = Surface.FontAscent
     descent = Surface.FontDescent
-    Read-only INTEGER distances in pixels above and below the text baseline.
+    Read-only LONG distances in pixels above and below the text baseline.
 
 EVENT: Paint
 ------------
@@ -12805,8 +12811,9 @@ FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes
     points = FontSizeAt(family, index)
     scalable = FontScalable(family)
     flags = FontAttributes(family)
-    family is STRING. Sizes are positive INTEGER point sizes, indexed from
-    zero through count minus one; count zero means no discrete sizes
+    family is STRING. Count and point sizes are LONG; sizes are positive.
+    Index accepts INTEGER or LONG expressions from zero through count minus one;
+    count zero means no discrete sizes
     enumerated. FontScalable returns
     Boolean. FontAttributes returns INTEGER mask: bold=1, italic=2,
     underline=4, strikeout=8, including supported synthesis. Unknown family
@@ -12818,7 +12825,8 @@ FUNCTION: JoystickCount / JoystickDirections / JoystickButtons
     count = JoystickCount()
     directions = JoystickDirections(index)
     buttons = JoystickButtons(index)
-    Devices are indexed from zero through count minus one. Directions is
+    Count is LONG. Device indexes accept INTEGER or LONG expressions from zero
+    through count minus one. Directions is
     INTEGER mask up=1, down=2,
     left=4, right=8. Buttons is LONG mask, bit zero for first button. Zero
     indicates no active direction/button. Invalid device index raises error 5.
@@ -12840,7 +12848,8 @@ FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree
     name = VolumeName$(index)
     capacity = VolumeCapacity(name)
     free = VolumeFree(name)
-    Count is INTEGER; indices run from zero through count minus one.
+    Count is LONG; indexes accept INTEGER or LONG expressions from zero through
+    count minus one.
     Capacity and free are LONG KiB,
     rounded down; unrepresentable results raise error 6. Invalid volume
     raises error 5. A system with no enumerable volumes returns count zero.
@@ -12850,8 +12859,8 @@ FUNCTION: PaletteCount / PaletteColor
 
     count = PaletteCount()
     colour = PaletteColor(index)
-    Count is INTEGER; zero denotes no enumerable palette. Indices start at
-    zero. Colour is LONG; invalid index raises error 5.
+    Count is LONG; zero denotes no enumerable palette. Indexes accept INTEGER
+    or LONG expressions and start at zero. Colour is LONG; invalid index raises error 5.
 
 METHOD: SetPaletteColor
 -----------------------
