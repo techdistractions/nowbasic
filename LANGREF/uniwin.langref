@@ -1,0 +1,18 @@
+NOWBASIC PROJECT — UNIWIN
+========================
+
+Status: Planned compatibility profile; requirements to be determined.
+
+UNIWIN is intended to define a minimum common subset of NowBasic across
+compilers supported by the NowBasic Project.
+
+The master.langref remains the authoritative definition of language syntax
+and semantics. UNIWIN will select facilities and specify minimum capacities
+without redefining the language.
+
+No required facilities, capacity guarantees or compiler compatibility
+claims are established by this placeholder. TARGET UNIWIN is not yet a
+defined compatibility contract.
+
+Independent implementations may adopt UNIWIN voluntarily once defined.
+Support for UNIWIN is not a prerequisite for adopting NowBasic.

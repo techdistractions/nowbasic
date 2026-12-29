@@ -56,7 +56,9 @@ The master is the authoritative definition of NowBasic syntax, types, properties
 
 Official implementations may support subsets of the master, but may not introduce language surface absent from it. Compiler-specific capabilities, target identifiers and restrictions belong in implementation documentation.
 
-The language is in its initial release and may evolve as implementations mature.
+**[Adoption guide](ADOPT.md)** — Learn how to create your own NowBasic compiler or TARGET, choose a supported subset and document your implementation.
+
+**[UNIWIN](LANGREF/uniwin.langref)** — Planned minimum compatibility profile for NowBasic Project compilers. Independent adoption is optional.
 
 ## Compilers and development environments
 
@@ -72,13 +74,13 @@ The language is in its initial release and may evolve as implementations mature.
 
 The original Windows development effort aims to support the complete development cycle on XT-class hardware, including editing, visual form design, compilation and execution.
 
-The table describes project goals and maturity, not verified conformance with every feature of the current master.
+Individual compiler and target profiles describe their supported language facilities.
 
 ## Experimental platforms
 
 Research explores NowBasic implementations beyond Windows, including Atari ST, Macintosh 128K, Commodore 64 GEOS, MS-DOS GEM/3 and OS8088.
 
-These are experimental directions rather than promises of released compilers or complete language support.
+These are potential implementation environments.
 
 ## Design philosophy
 
