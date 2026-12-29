@@ -709,6 +709,7 @@ Notes
 
 Example
 ' Illustrative fragment: Program Structure Resourcepack
+' Requires MYICONS.NBR with ICON resource 20.
 RESOURCEPACK "MYICONS.NBR"
 
 
@@ -2614,6 +2615,7 @@ Limitations
 
 Example
 ' Illustrative fragment: Controls Buttonstrip
+' Requires ICONS.NBR with ICON resources 2101, 2102 and 2103.
 RESOURCEPACK "ICONS.NBR"
 
 
@@ -2975,6 +2977,7 @@ Limitations
 
 Example
 ' Illustrative fragment: Controls EnhText Editor
+' Use an isolated writable directory for EDITOR.TXT.
 GLOBAL Result AS LONG
 GLOBAL EditorText AS STRING * 255
 
@@ -3199,7 +3202,9 @@ SUB Files.Change()
 END SUB
 
 SUB Files.DoubleClick()
-    Files.Toggle(Files.Value)
+    IF Files.Value >= 0 THEN
+        Files.Toggle(Files.Value)
+    END IF
 END SUB
 ' End of example
 
@@ -4436,7 +4441,7 @@ Examples
     MENUITEM LockedItem, "&Locked", DISABLE, CHECKED
 
 Properties
-    Enabled and Checked are run-time read/write Boolean properties. Zero is
+    Caption is a run-time read/write STRING property. Enabled and Checked are run-time read/write Boolean properties. Zero is
     FALSE and nonzero is TRUE. DISABLE and CHECKED set the initial state.
 
 Events
@@ -5196,7 +5201,7 @@ Description
 Properties
     Type: STRING.
     Design-time: a literal or static string expression is required.
-    Run time: read/write. Assignment accepts a literal or STRING variable;
+    Run time: read/write. Assignment accepts a STRING expression;
     reading returns the current native window caption text.
 
 Events
@@ -5890,7 +5895,7 @@ PROPERTY: Form.Icon
 
 Syntax
     Icon = LoadIcon(resourceID)
-    Icon = LoadIcon(IntegerVariable)
+    Icon = LoadIcon(wholeNumberExpression)
     Icon = LoadIcon("file.ico")
 
 Description
@@ -5906,6 +5911,7 @@ Events
 
 Example
 ' Illustrative fragment: Form Properties Icon
+' Requires MYICONS.NBR with ICON resource 20.
 RESOURCEPACK "MYICONS.NBR"
 
 
@@ -5938,6 +5944,7 @@ Events
 
 Example
 ' Illustrative fragment: Form Properties Picture
+' Requires a readable DEMO.BMP.
 FORM MainForm
     Caption = "File picture"
     Picture = LoadPicture("DEMO.BMP")
@@ -6041,14 +6048,14 @@ PROPERTY: Form.FontSize / Control.FontSize
 
 Syntax
     FontSize = nonnegative whole number
-    Object.FontSize = integerExpression
-    size% = Object.FontSize
+    Object.FontSize = wholeNumberExpression
+    longVariable = Object.FontSize
 
 Description
-    INTEGER point size (1 point = 1/72 inch), not pixels. Zero selects the
+    LONG point size (1 point = 1/72 inch), not pixels. Zero selects the
     native stock size; positive requests select the nearest supported size
     for the selected family (ties choose the smaller size). Readback returns
-    the effective point size, rounded to an INTEGER. Negative values raise 5.
+    the effective point size, rounded to a LONG. Negative values raise 5.
     The default is the native stock size. Existing attribute overrides remain
     in effect when size or family changes.
 
@@ -6437,7 +6444,7 @@ Applies to
     BUTTON only.
 
 Syntax
-    Icon = LoadIcon(resourceID)
+    Icon = LoadIcon(wholeNumberExpression)
     Icon = LoadIcon("file.ico")
 
 Description
@@ -6450,6 +6457,7 @@ Properties
 
 Example
 ' Illustrative fragment: Control Properties Icon
+' Requires MYICONS.NBR with ICON resource 20.
 RESOURCEPACK "MYICONS.NBR"
 
 
@@ -6486,6 +6494,7 @@ Properties
 
 Example
 ' Illustrative fragment: Control Properties Icons
+' Requires ICONS.NBR with ICON resources 2101, 2102 and 2103.
 RESOURCEPACK "ICONS.NBR"
 
 
@@ -6929,7 +6938,8 @@ Syntax
     longVariable = TextBoxName.LineCount
 
 Description
-    Returns the number of native EDIT lines. A single-line TEXTBOX returns one.
+    Returns the number of displayed editor lines, including lines created by wrapping.
+    A single-line TEXTBOX returns one.
 
 Properties
     LONG, run-time read-only (RO).
@@ -6944,7 +6954,8 @@ Syntax
     longVariable = TextBoxName.CurrentLine
 
 Description
-    Returns the one-based line containing SelStart.
+    Returns the one-based displayed editor line containing SelStart, using the
+    same line boundaries as LineCount.
 
 Properties
     LONG, run-time read-only (RO).
@@ -6959,7 +6970,8 @@ Syntax
     longVariable = TextBoxName.CurrentColumn
 
 Description
-    Returns the one-based column containing SelStart.
+    Returns the one-based character column containing SelStart within the
+    displayed editor line, using the same boundaries as LineCount.
 
 Properties
     LONG, run-time read-only (RO).
@@ -7573,6 +7585,7 @@ Properties
 
 Example
 ' Illustrative fragment: Control Properties Picture
+' Requires a readable DEMO.BMP.
 FORM MainForm
     Caption = "Picture property"
     PICTUREBOX Preview
@@ -7820,6 +7833,7 @@ Inputs
 
 Example
 ' Illustrative fragment: Methods Loadicon
+' Requires MYICONS.NBR with ICON resource 20 and readable MYICON.ICO.
 RESOURCEPACK "MYICONS.NBR"
 
 GLOBAL DocText AS STRING * 127
@@ -7986,7 +8000,8 @@ Syntax
 
 Description
     Places the caret at the beginning of the requested one-based line. Values
-    beyond the final line select the final line.
+    beyond the final line select the final line. Values below one select the first
+    line. Line boundaries follow LineCount.
 
 METHOD: ScrollToCaret
 ---------------------
@@ -9794,7 +9809,8 @@ Syntax
     text = InputBox$(prompt [, title [, defaultText]])
 
 Description
-    Displays the compact input dialog and returns entered text.
+    Displays the compact input dialog and returns entered text. Cancel returns
+    an empty STRING. The result follows ordinary STRING capacity rules.
 
 Example
 ' Illustrative fragment: Functions Inputbox
@@ -10426,7 +10442,8 @@ Syntax
 
 Description
     Returns a one-based token. The index accepts INTEGER or LONG expressions.
-    The default delimiter is comma.
+    The default delimiter is comma. An index below one raises error 5;
+    an index beyond the available tokens returns an empty STRING.
 
 Example
 ' Illustrative fragment: Functions Token
@@ -10460,7 +10477,9 @@ Syntax
     text = Replace$(text, find, replacement)
 
 Description
-    Replaces all matching text.
+    Replaces nonoverlapping matches from left to right in the original text.
+    Replacement text is not searched again. An empty find STRING returns
+    the original text unchanged.
 
 Example
 ' Illustrative fragment: Functions Replace
@@ -10528,7 +10547,7 @@ Syntax
     text = UCase$(text)
 
 Description
-    Converts letters to uppercase.
+    Converts ASCII a..z to A..Z; all other bytes are unchanged.
 
 Example
 ' Illustrative fragment: Functions Ucase
@@ -10545,7 +10564,7 @@ Syntax
     text = LCase$(text)
 
 Description
-    Converts letters to lowercase.
+    Converts ASCII A..Z to a..z; all other bytes are unchanged.
 
 Example
 ' Illustrative fragment: Functions Lcase
@@ -12120,7 +12139,8 @@ Inputs
     No run-time input is accepted. These are fixed INTEGER language constants.
 
 Output
-    The constant evaluates to its INTEGER value.
+    The constant evaluates to its INTEGER value. DEFAULT in a colour property
+    is interpreted according to that property's colour-token contract.
 
 Example
 ' Illustrative fragment: Constants Mouse Pointer Names
@@ -12629,7 +12649,7 @@ FORM MainForm
 END FORM
 DIM Actions(256) AS BUTTON(MainForm)
 SUB MainForm.Load()
-    LOAD Actions(256)
+    LOAD MainForm.Actions(256)
 END SUB
 SUB Actions.Click(Index AS LONG)
     ' Index is 256 when this instance is clicked.
