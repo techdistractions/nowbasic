@@ -1,0 +1,337 @@
+id	line	name	status	finding
+E1	539	DIRECTIVE: TARGET	PASS	Target identifiers delegated to compiler; no fixed target list.
+E2	549	DIRECTIVE: INCLUDE	PASS	Include expansion, relative origin and cycle rejection explicit.
+E3	573	DIRECTIVE: STARTUP SUB	PASS	Parameterless file-scope entry point explicit.
+E4	593	DIRECTIVE: STARTUP FORM	PASS	Startup form eligibility cross-reference explicit.
+E5	612	DIRECTIVE: DECLARE ... LIB	PASS	Native ABI delegated appropriately; missing library behavior explicit.
+E6	642	DIRECTIVE: STRINGSPACEKB	PASS	Storage allowance and allocation error explicit.
+E7	671	DIRECTIVE: RESOURCEPACK	REVIEW	NBR icon payload omits dimensions/header layout and plane ordering details; format reference completeness needs review.
+E8	722	STATEMENT: GLOBAL / DIM	PASS	Scalar suffix canonicalization and type conflicts explicit.
+E9	770	DIRECTIVE: TYPE ... END TYPE	PASS	Record fields and same-type copy explicit.
+E10	817	STATEMENT: ARRAY DECLARATION	REVIEW	ARRAY DECLARATION omits LOCAL syntax and mentions only local dynamic arrays, contradicting LOCAL fixed-array support.
+E11	862	DIRECTIVE: FORM ... END FORM	PASS	Form template versus runtime object distinction explicit.
+E12	896	DIRECTIVE: CONTROL TEMPLATE BLOCKS	PASS	Common block catalogue omits COMPORT and NETWORK but is expressly non-exhaustive; scope rules explicit.
+E13	998	DIRECTIVE: SUB ... END SUB	PASS	Procedure scope and recursion explicit.
+E14	1023	DIRECTIVE: FUNCTION ... END FUNCTION	REVIEW	Return types and parameter passing explicit; fixed STRING scalar BYREF capacity matching not explicit, cross-reference needed.
+E15	1169	STATEMENT: LOCAL	PASS	Local lifetime and fixed/dynamic arrays explicit; E10 needs reconciliation.
+E16	1219	DIRECTIVE: DATA	PASS	DATA declaration and consumption distinction explicit.
+E17	1238	DIRECTIVE: COMPORT ... END COMPORT	REVIEW	Serial Port INTEGER conflicts with general LONG index policy unless explicit representation justified; receive capacity wording needs review.
+E18	1328	DIRECTIVE: NETWORK ... END NETWORK	REVIEW	Network backend-specific rules explicit; negative session handles not explicitly rejected and default Sessions wording needs reconciliation.
+E19	1800	PROPERTY: Form.Style = WINDOW	PASS	WINDOW ownership and close behavior explicit; common geometry cross-reference pending.
+E20	1873	PROPERTY: Form.Style = DIALOG	REVIEW	DIALOG re-enables owner unconditionally even if previously disabled; nested modal ownership needs clarification.
+E21	1966	PROPERTY: Form.Style = POPUP	REVIEW	POPUP modal owner restoration unspecified; cross-reference with DIALOG.
+E22	2057	PROPERTY: Form.Style = CHILD	PASS	CHILD ownership and excluded methods explicit.
+E23	2144	PROPERTY: Form.Style = MDIPARENT	PASS	MDIPARENT startup and ownership explicit.
+E24	2219	PROPERTY: Form.Style = MDICHILD	PASS	MDICHILD ownership and state constraints explicit.
+E25	2340	CONTROL: LABEL	PENDING	Independent review pending.
+E26	2395	CONTROL: BUTTON	PENDING	Independent review pending.
+E27	2459	CONTROL: CONSOLE	PENDING	Independent review pending.
+E28	2520	CONTROL: BUTTONSTRIP	PENDING	Independent review pending.
+E29	2645	CONTROL: TABBEDPANEL	PENDING	Independent review pending.
+E30	2809	CONTROL: TEXTBOX	PENDING	Independent review pending.
+E31	2919	CONTROL: ENHTEXT	PENDING	Independent review pending.
+E32	3012	CONTROL: LISTBOX	PENDING	Independent review pending.
+E33	3118	CONTROL: TREE	PENDING	Independent review pending.
+E34	3217	CONTROL: COMBOBOX	PENDING	Independent review pending.
+E35	3289	CONTROL: SCROLLBAR	PENDING	Independent review pending.
+E36	3359	CONTROL: DRIVELIST	PENDING	Independent review pending.
+E37	3420	CONTROL: DIRLIST	PENDING	Independent review pending.
+E38	3480	CONTROL: FILELIST	PENDING	Independent review pending.
+E39	3543	CONTROL: PICTUREBOX	PENDING	Independent review pending.
+E40	3799	CONTROL: GRID	PENDING	Independent review pending.
+E41	3942	CONTROL: ADLIB	PENDING	Independent review pending.
+E42	3995	CONTROL: CHECKBOX	PENDING	Independent review pending.
+E43	4056	CONTROL: RADIO	PENDING	Independent review pending.
+E44	4131	CONTROL: FRAME	PENDING	Independent review pending.
+E45	4197	CONTROL: PANEL	PENDING	Independent review pending.
+E46	4265	CONTROL: TIMER	PENDING	Independent review pending.
+E47	4310	CONTROL: MENU	PENDING	Independent review pending.
+E48	4358	CONTROL: CONTEXTMENU	PENDING	Independent review pending.
+E49	4410	CONTROL: SUBMENU	PENDING	Independent review pending.
+E50	4438	CONTROL: MENUITEM	PENDING	Independent review pending.
+E51	4470	CONTROL: SEPARATOR	PENDING	Independent review pending.
+E52	4502	EVENT: Form.Load	PENDING	Independent review pending.
+E53	4550	EVENT: Form.Resize	PENDING	Independent review pending.
+E54	4596	EVENT: Form.Closing	PENDING	Independent review pending.
+E55	4653	EVENT: Form.KeyDown	PENDING	Independent review pending.
+E56	4723	EVENT: Form.KeyPress	PENDING	Independent review pending.
+E57	4777	EVENT: Form.KeyUp	PENDING	Independent review pending.
+E58	4823	EVENT: Click	PENDING	Independent review pending.
+E59	4869	EVENT: Hover	PENDING	Independent review pending.
+E60	4892	EVENT: Change	PENDING	Independent review pending.
+E61	4939	EVENT: Secondary form and interactive-control events	PENDING	Independent review pending.
+E62	5036	EVENT: Tick	PENDING	Independent review pending.
+E63	5173	PROPERTY: Form.BackColor / Form.ForeColor	PENDING	Independent review pending.
+E64	5196	PROPERTY: Form.Caption	PENDING	Independent review pending.
+E65	5230	PROPERTY: Form.Style	PENDING	Independent review pending.
+E66	5257	PROPERTY: Form.Owner	PENDING	Independent review pending.
+E67	5294	PROPERTY: Form.WindowState	PENDING	Independent review pending.
+E68	5306	PROPERTY: Form.Left	PENDING	Independent review pending.
+E69	5360	PROPERTY: Form.Top	PENDING	Independent review pending.
+E70	5411	PROPERTY: Form.Width	PENDING	Independent review pending.
+E71	5464	PROPERTY: Form.Height	PENDING	Independent review pending.
+E72	5516	PROPERTY: Form.ClientWidth	PENDING	Independent review pending.
+E73	5552	PROPERTY: Form.ClientHeight	PENDING	Independent review pending.
+E74	5588	PROPERTY: Form.Enabled	PENDING	Independent review pending.
+E75	5624	PROPERTY: Form.Visible	PENDING	Independent review pending.
+E76	5672	PROPERTY: Form.Resizable	PENDING	Independent review pending.
+E77	5711	PROPERTY: Form.SystemMenu	PENDING	Independent review pending.
+E78	5751	PROPERTY: Form.MinButton	PENDING	Independent review pending.
+E79	5783	PROPERTY: Form.MaxButton	PENDING	Independent review pending.
+E80	5813	PROPERTY: Form.KeyControl	PENDING	Independent review pending.
+E81	5840	PROPERTY: Form.ScrollBars	PENDING	Independent review pending.
+E82	5865	PROPERTY: Form.MousePointer	PENDING	Independent review pending.
+E83	5902	PROPERTY: Form.Icon	PENDING	Independent review pending.
+E84	5933	PROPERTY: Form.Picture	PENDING	Independent review pending.
+E85	5964	PROPERTY: Form.PictureMode	PENDING	Independent review pending.
+E86	6003	PROPERTY: Form.Font / Control.Font	PENDING	Independent review pending.
+E87	6041	PROPERTY: Form.FontName / Control.FontName	PENDING	Independent review pending.
+E88	6055	PROPERTY: Form.FontSize / Control.FontSize	PENDING	Independent review pending.
+E89	6071	PROPERTY: Form.FontBold / Control.FontBold	PENDING	Independent review pending.
+E90	6086	PROPERTY: Form.FontItalic / Control.FontItalic	PENDING	Independent review pending.
+E91	6101	PROPERTY: Form.FontUnderline / Control.FontUnderline	PENDING	Independent review pending.
+E92	6116	PROPERTY: Form.FontStrikeout / Control.FontStrikeout	PENDING	Independent review pending.
+E93	6137	PROPERTY: Form.ActiveControl	PENDING	Independent review pending.
+E94	6167	PROPERTY: Control.TabOrder	PENDING	Independent review pending.
+E95	6182	PROPERTY: Control.Parent	PENDING	Independent review pending.
+E96	6193	PROPERTY: Control.TextAlign	PENDING	Independent review pending.
+E97	6207	PROPERTY: Control.AutoSize	PENDING	Independent review pending.
+E98	6223	PROPERTY: Control.WordWrap (LABEL)	PENDING	Independent review pending.
+E99	6240	PROPERTY: Control.Default / Control.Cancel	PENDING	Independent review pending.
+E100	6263	PROPERTY: Control.BackStyle	PENDING	Independent review pending.
+E101	6277	PROPERTY: Control.SmallChange	PENDING	Independent review pending.
+E102	6288	PROPERTY: Control.TopIndex	PENDING	Independent review pending.
+E103	6300	PROPERTY: Control.ReadOnly / Control.Masked	PENDING	Independent review pending.
+E104	6313	PROPERTY: Control.PictureWidth / Control.PictureHeight	PENDING	Independent review pending.
+E105	6324	PROPERTY: Control.SelectedPath	PENDING	Independent review pending.
+E106	6338	PROPERTY: Control.BackColor / Control.ForeColor	PENDING	Independent review pending.
+E107	6370	PROPERTY: Control.Border	PENDING	Independent review pending.
+E108	6410	PROPERTY: Control.Caption	PENDING	Independent review pending.
+E109	6449	PROPERTY: Control.Icon	PENDING	Independent review pending.
+E110	6486	PROPERTY: Control.Icons	PENDING	Independent review pending.
+E111	6523	PROPERTY: Control.Text	PENDING	Independent review pending.
+E112	6561	PROPERTY: Control.Items	PENDING	Independent review pending.
+E113	6590	PROPERTY: Control.Path	PENDING	Independent review pending.
+E114	6630	PROPERTY: Control.Pattern	PENDING	Independent review pending.
+E115	6668	PROPERTY: Control.Drive	PENDING	Independent review pending.
+E116	6707	PROPERTY: Control.MaxLength	PENDING	Independent review pending.
+E117	6739	PROPERTY: Control.Multiline	PENDING	Independent review pending.
+E118	6770	PROPERTY: Control.VScroll	PENDING	Independent review pending.
+E119	6801	PROPERTY: Control.HScroll	PENDING	Independent review pending.
+E120	6818	PROPERTY: Control.WordWrap	PENDING	Independent review pending.
+E121	6835	PROPERTY: Control.AcceptTab	PENDING	Independent review pending.
+E122	6854	PROPERTY: Control.TabWidth	PENDING	Independent review pending.
+E123	6874	PROPERTY: Control.SelStart	PENDING	Independent review pending.
+E124	6891	PROPERTY: Control.SelLength	PENDING	Independent review pending.
+E125	6908	PROPERTY: Control.SelText$	PENDING	Independent review pending.
+E126	6924	PROPERTY: Control.Modified	PENDING	Independent review pending.
+E127	6943	PROPERTY: Control.LineCount	PENDING	Independent review pending.
+E128	6959	PROPERTY: Control.CurrentLine	PENDING	Independent review pending.
+E129	6975	PROPERTY: Control.CurrentColumn	PENDING	Independent review pending.
+E130	6991	PROPERTY: Control.Left	PENDING	Independent review pending.
+E131	7023	PROPERTY: Control.Top	PENDING	Independent review pending.
+E132	7057	PROPERTY: Control.Width	PENDING	Independent review pending.
+E133	7090	PROPERTY: Control.Height	PENDING	Independent review pending.
+E134	7123	PROPERTY: Control.TabStop	PENDING	Independent review pending.
+E135	7165	PROPERTY: Control.Enabled	PENDING	Independent review pending.
+E136	7212	PROPERTY: Control.Visible	PENDING	Independent review pending.
+E137	7256	PROPERTY: Control.Value	PENDING	Independent review pending.
+E138	7301	PROPERTY: Control.Maximum	PENDING	Independent review pending.
+E139	7360	PROPERTY: Control.LargeChange	PENDING	Independent review pending.
+E140	7391	PROPERTY: Control.Orientation	PENDING	Independent review pending.
+E141	7422	PROPERTY: Control.Group	PENDING	Independent review pending.
+E142	7454	PROPERTY: Control.Interval	PENDING	Independent review pending.
+E143	7494	PROPERTY: Control.WindowList	PENDING	Independent review pending.
+E144	7525	PROPERTY: Control.BlitMode	PENDING	Independent review pending.
+E145	7577	PROPERTY: Control.Picture	PENDING	Independent review pending.
+E146	7613	PROPERTY: Control.PictureMode	PENDING	Independent review pending.
+E147	7654	PROPERTY: Control.FXFile	PENDING	Independent review pending.
+E148	7687	PROPERTY: Control.MusFile	PENDING	Independent review pending.
+E149	7701	PROPERTY: Control.FXVol / MusVol	PENDING	Independent review pending.
+E150	7719	METHOD: App.Close	PENDING	Independent review pending.
+E151	7747	METHOD: App.Exit	PENDING	Independent review pending.
+E152	7776	METHOD: Close	PENDING	Independent review pending.
+E153	7831	METHOD: LoadIcon	PENDING	Independent review pending.
+E154	7874	METHOD: LoadPicture	PENDING	Independent review pending.
+E155	7922	METHOD: SetFocus	PENDING	Independent review pending.
+E156	7958	METHOD: Cut	PENDING	Independent review pending.
+E157	7971	METHOD: Copy	PENDING	Independent review pending.
+E158	7983	METHOD: Paste	PENDING	Independent review pending.
+E159	7996	METHOD: SelectAll	PENDING	Independent review pending.
+E160	8008	METHOD: GotoLine	PENDING	Independent review pending.
+E161	8022	METHOD: ScrollToCaret	PENDING	Independent review pending.
+E162	8067	METHOD: Refresh	PENDING	Independent review pending.
+E163	8101	METHOD: Show	PENDING	Independent review pending.
+E164	8142	METHOD: ShowModal	PENDING	Independent review pending.
+E165	8201	METHOD: Activate	PENDING	Independent review pending.
+E166	8237	METHOD: Hide	PENDING	Independent review pending.
+E167	8277	METHOD: Minimize	PENDING	Independent review pending.
+E168	8336	METHOD: Maximize	PENDING	Independent review pending.
+E169	8392	METHOD: Restore	PENDING	Independent review pending.
+E170	8444	METHOD: ZOrder	PENDING	Independent review pending.
+E171	8457	METHOD: Move	PENDING	Independent review pending.
+E172	8515	METHOD: Cascade	PENDING	Independent review pending.
+E173	8551	METHOD: Tile	PENDING	Independent review pending.
+E174	8587	METHOD: CloseActive	PENDING	Independent review pending.
+E175	8625	METHOD: CloseAll	PENDING	Independent review pending.
+E176	8664	METHOD: PlayMus	PENDING	Independent review pending.
+E177	8674	METHOD: PauseMus	PENDING	Independent review pending.
+E178	8684	METHOD: StopMus	PENDING	Independent review pending.
+E179	8695	METHOD: PlayFX	PENDING	Independent review pending.
+E180	8724	METHOD: StopFX	PENDING	Independent review pending.
+E181	8758	STATEMENT: Assignment	PENDING	Independent review pending.
+E182	8785	STATEMENT: BEEP	PENDING	Independent review pending.
+E183	8804	STATEMENT: SOUND	PENDING	Independent review pending.
+E184	8831	STATEMENT: PLAY	PENDING	Independent review pending.
+E185	8863	STATEMENT: REDIM	PENDING	Independent review pending.
+E186	8904	STATEMENT: ERASE	PENDING	Independent review pending.
+E187	8937	STATEMENT: IF / ELSEIF / ELSE	PENDING	Independent review pending.
+E188	8958	STATEMENT: FOR / NEXT	PENDING	Independent review pending.
+E189	9012	STATEMENT: DO / LOOP	PENDING	Independent review pending.
+E190	9038	STATEMENT: EXIT FOR	PENDING	Independent review pending.
+E191	9061	STATEMENT: EXIT DO	PENDING	Independent review pending.
+E192	9086	STATEMENT: SELECT CASE	PENDING	Independent review pending.
+E193	9112	STATEMENT: GOTO and labels	PENDING	Independent review pending.
+E194	9128	STATEMENT: ON ERROR GOTO	PENDING	Independent review pending.
+E195	9185	STATEMENT: ERROR	PENDING	Independent review pending.
+E196	9222	STATEMENT: RESUME	PENDING	Independent review pending.
+E197	9292	STATEMENT: EXIT SUB	PENDING	Independent review pending.
+E198	9310	STATEMENT: EXIT FUNCTION	PENDING	Independent review pending.
+E199	9337	STATEMENT: Procedure and function calls	PENDING	Independent review pending.
+E200	9376	STATEMENT: SPLIT statement	PENDING	Independent review pending.
+E201	9399	STATEMENT: RANDOMIZE	PENDING	Independent review pending.
+E202	9423	STATEMENT: Shell	PENDING	Independent review pending.
+E203	9436	STATEMENT: Shell Wait	PENDING	Independent review pending.
+E204	9465	STATEMENT: MSGBOX call statement	PENDING	Independent review pending.
+E205	9495	STATEMENT: END	PENDING	Independent review pending.
+E206	9511	STATEMENT: App.Close	PENDING	Independent review pending.
+E207	9529	STATEMENT: USESUBMENU	PENDING	Independent review pending.
+E208	9564	STATEMENT: OPEN	PENDING	Independent review pending.
+E209	9599	STATEMENT: CLOSE	PENDING	Independent review pending.
+E210	9615	STATEMENT: PRINT #	PENDING	Independent review pending.
+E211	9658	STATEMENT: INPUT #	PENDING	Independent review pending.
+E212	9688	STATEMENT: LINE INPUT #	PENDING	Independent review pending.
+E213	9710	STATEMENT: GET #	PENDING	Independent review pending.
+E214	9735	STATEMENT: PUT #	PENDING	Independent review pending.
+E215	9761	STATEMENT: SEEK #	PENDING	Independent review pending.
+E216	9788	FUNCTION: UBOUND / LBOUND	PENDING	Independent review pending.
+E217	9818	FUNCTION: MsgBox	PENDING	Independent review pending.
+E218	9850	FUNCTION: InputBox$	PENDING	Independent review pending.
+E219	9868	FUNCTION: OpenFileDialog$	PENDING	Independent review pending.
+E220	9897	FUNCTION: SaveFileDialog$	PENDING	Independent review pending.
+E221	9929	FUNCTION: Date$	PENDING	Independent review pending.
+E222	9946	FUNCTION: Time$	PENDING	Independent review pending.
+E223	9963	FUNCTION: Command$	PENDING	Independent review pending.
+E224	9993	FUNCTION: RuntimeInfo$	PENDING	Independent review pending.
+E225	10010	FUNCTION: Str$	PENDING	Independent review pending.
+E226	10043	FUNCTION: CSNG	PENDING	Independent review pending.
+E227	10075	FUNCTION: CINT	PENDING	Independent review pending.
+E228	10105	FUNCTION: CLNG	PENDING	Independent review pending.
+E229	10136	FUNCTION: Val	PENDING	Independent review pending.
+E230	10158	FUNCTION: Len	PENDING	Independent review pending.
+E231	10177	FUNCTION: Asc	PENDING	Independent review pending.
+E232	10197	FUNCTION: Chr$	PENDING	Independent review pending.
+E233	10215	FUNCTION: Hex$	PENDING	Independent review pending.
+E234	10236	FUNCTION: Bin$	PENDING	Independent review pending.
+E235	10257	FUNCTION: MKI$	PENDING	Independent review pending.
+E236	10276	FUNCTION: CVI	PENDING	Independent review pending.
+E237	10298	FUNCTION: MKL$	PENDING	Independent review pending.
+E238	10319	FUNCTION: CVL	PENDING	Independent review pending.
+E239	10341	FUNCTION: LoByte	PENDING	Independent review pending.
+E240	10360	FUNCTION: HiByte	PENDING	Independent review pending.
+E241	10379	FUNCTION: MakeWord	PENDING	Independent review pending.
+E242	10398	FUNCTION: LoWord	PENDING	Independent review pending.
+E243	10419	FUNCTION: HiWord	PENDING	Independent review pending.
+E244	10440	FUNCTION: MakeLong	PENDING	Independent review pending.
+E245	10459	FUNCTION: RGB	PENDING	Independent review pending.
+E246	10476	FUNCTION: TokenCount	PENDING	Independent review pending.
+E247	10496	FUNCTION: Token$	PENDING	Independent review pending.
+E248	10516	FUNCTION: Join$	PENDING	Independent review pending.
+E249	10533	FUNCTION: Replace$	PENDING	Independent review pending.
+E250	10552	FUNCTION: LTrim$	PENDING	Independent review pending.
+E251	10569	FUNCTION: RTrim$	PENDING	Independent review pending.
+E252	10586	FUNCTION: Trim$	PENDING	Independent review pending.
+E253	10603	FUNCTION: UCase$	PENDING	Independent review pending.
+E254	10620	FUNCTION: LCase$	PENDING	Independent review pending.
+E255	10637	FUNCTION: Left$	PENDING	Independent review pending.
+E256	10656	FUNCTION: Right$	PENDING	Independent review pending.
+E257	10675	FUNCTION: Mid$	PENDING	Independent review pending.
+E258	10696	FUNCTION: InStr	PENDING	Independent review pending.
+E259	10716	FUNCTION: Space$	PENDING	Independent review pending.
+E260	10734	FUNCTION: String$	PENDING	Independent review pending.
+E261	10754	FUNCTION: Abs	PENDING	Independent review pending.
+E262	10774	FUNCTION: Sqr	PENDING	Independent review pending.
+E263	10801	FUNCTION: Sgn	PENDING	Independent review pending.
+E264	10822	FUNCTION: Int / Fix	PENDING	Independent review pending.
+E265	10844	FUNCTION: Min	PENDING	Independent review pending.
+E266	10869	FUNCTION: Max	PENDING	Independent review pending.
+E267	10894	FUNCTION: Rnd	PENDING	Independent review pending.
+E268	10918	FUNCTION: Key	PENDING	Independent review pending.
+E269	10951	FUNCTION: KeyDown	PENDING	Independent review pending.
+E270	10964	FUNCTION: Dir$	PENDING	Independent review pending.
+E271	10989	FUNCTION: FileExists	PENDING	Independent review pending.
+E272	11020	FUNCTION: FileCopy	PENDING	Independent review pending.
+E273	11042	FUNCTION: FileKill	PENDING	Independent review pending.
+E274	11063	FUNCTION: FileRename	PENDING	Independent review pending.
+E275	11084	FUNCTION: ChDir	PENDING	Independent review pending.
+E276	11104	FUNCTION: MkDir	PENDING	Independent review pending.
+E277	11125	FUNCTION: CurDir$	PENDING	Independent review pending.
+E278	11149	FUNCTION: RmDir	PENDING	Independent review pending.
+E279	11177	FUNCTION: INPUT$	PENDING	Independent review pending.
+E280	11212	FUNCTION: EOF	PENDING	Independent review pending.
+E281	11238	FUNCTION: LOF	PENDING	Independent review pending.
+E282	11260	FUNCTION: LOC	PENDING	Independent review pending.
+E283	11285	METHOD: TextBox.LoadText	PENDING	Independent review pending.
+E284	11332	METHOD: TextBox.SaveText	PENDING	Independent review pending.
+E285	11375	PROPERTY: System.Windows execution mode and CPU class	PENDING	Independent review pending.
+E286	11444	PROPERTY: System.HostOSType$, HostOSVersion$, HostOSDesc$	PENDING	Independent review pending.
+E287	11480	PROPERTY: System.FontCount	PENDING	Independent review pending.
+E288	11489	FUNCTION: System.FontName$	PENDING	Independent review pending.
+E289	11501	PROPERTY: System.NOWVER	PENDING	Independent review pending.
+E290	11522	PROPERTY: System.WINVER	PENDING	Independent review pending.
+E291	11543	PROPERTY: System.ScreenWidth	PENDING	Independent review pending.
+E292	11561	PROPERTY: System.ScreenHeight	PENDING	Independent review pending.
+E293	11579	PROPERTY: System.ScreenDepth	PENDING	Independent review pending.
+E294	11597	PROPERTY: System.FreeMem	PENDING	Independent review pending.
+E295	11615	PROPERTY: System.MouseX	PENDING	Independent review pending.
+E296	11634	PROPERTY: System.MouseY	PENDING	Independent review pending.
+E297	11653	PROPERTY: System.MouseButtons	PENDING	Independent review pending.
+E298	11671	PROPERTY: System.LastKey	PENDING	Independent review pending.
+E299	11689	PROPERTY: System.LastChar	PENDING	Independent review pending.
+E300	11728	PROPERTY: System.ERR	PENDING	Independent review pending.
+E301	11775	EVENT: App.Error	PENDING	Independent review pending.
+E302	11787	PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled	PENDING	Independent review pending.
+E303	12065	CONSTANT: USER-DEFINED CONST	PENDING	Independent review pending.
+E304	12101	CONSTANT: Boolean and dialog results	PENDING	Independent review pending.
+E305	12126	CONSTANT: Message-box styles	PENDING	Independent review pending.
+E306	12151	CONSTANT: Keyboard constants	PENDING	Independent review pending.
+E307	12191	CONSTANT: Mouse button constants	PENDING	Independent review pending.
+E308	12213	CONSTANT: Mouse pointer names	PENDING	Independent review pending.
+E309	12242	CONSTANT: Picture modes	PENDING	Independent review pending.
+E310	12308	DIRECTIVE: APPID	PENDING	Independent review pending.
+E311	12340	METHOD: Clipboard.Clear	PENDING	Independent review pending.
+E312	12364	METHOD: Clipboard.SetText	PENDING	Independent review pending.
+E313	12390	FUNCTION: Clipboard.GetText$	PENDING	Independent review pending.
+E314	12416	FUNCTION: Clipboard.HasText	PENDING	Independent review pending.
+E315	12438	FUNCTION: AppRunning	PENDING	Independent review pending.
+E316	12464	FUNCTION: AppActivate	PENDING	Independent review pending.
+E317	12502	FUNCTION: AppSend	PENDING	Independent review pending.
+E318	12554	EVENT: AppMessage	PENDING	Independent review pending.
+E319	12862	METHOD: SetPixel	PENDING	Independent review pending.
+E320	12868	FUNCTION: GetPixel	PENDING	Independent review pending.
+E321	12875	METHOD: DrawLine	PENDING	Independent review pending.
+E322	12881	METHOD: DrawRectangle / FillRectangle	PENDING	Independent review pending.
+E323	12889	METHOD: DrawEllipse / FillEllipse	PENDING	Independent review pending.
+E324	12896	METHOD: DrawText	PENDING	Independent review pending.
+E325	12903	FUNCTION: TextWidth / TextHeight	PENDING	Independent review pending.
+E326	12910	PROPERTY: FontAscent / FontDescent	PENDING	Independent review pending.
+E327	12917	EVENT: Paint	PENDING	Independent review pending.
+E328	12927	METHOD: Invalidate	PENDING	Independent review pending.
+E329	12933	METHOD: CopyImage	PENDING	Independent review pending.
+E330	12942	FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes	PENDING	Independent review pending.
+E331	12957	FUNCTION: JoystickCount / JoystickDirections / JoystickButtons	PENDING	Independent review pending.
+E332	12969	FUNCTION: FileAttributes / SetFileAttributes	PENDING	Independent review pending.
+E333	12979	FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree	PENDING	Independent review pending.
+E334	12992	FUNCTION: PaletteCount / PaletteColor	PENDING	Independent review pending.
+E335	13000	METHOD: SetPaletteColor	PENDING	Independent review pending.
+E336	13007	FUNCTION: ElapsedTime	PENDING	Independent review pending.
