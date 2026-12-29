@@ -2566,10 +2566,10 @@ Properties
         Enabled, Visible, Left, Top, Width, Height, TabStop.
 
     Read-only:
-        ButtonCount (RO). Number of clickable buttons. Separators are excluded.
+        ButtonCount (RO). LONG number of clickable buttons. Separators are excluded.
 
         Value (RO). Compatibility property containing the most recently clicked
-        zero-based PHYSICAL cell index. New event code should normally use the
+        zero-based LONG PHYSICAL cell index. New event code should normally use the
         ButtonID argument instead.
 
 Button IDs
@@ -2864,7 +2864,7 @@ Defaults
     TabStop = TRUE
 
 Events
-    Change. It is raised by the native EDIT control when its text changes.
+    Change. It is raised synchronously when the control's text changes.
 
 Methods
     SetFocus(), Move(), Cut(), Copy(), Paste(), SelectAll(), GotoLine() and
@@ -2951,7 +2951,7 @@ Fixed editor behavior
     character ahead; line joins consume the complete CR/LF boundary.
 
 Shared TextBox contract
-    ENHTEXT supports the same run-time Text, SelStart, SelLength, SelText$,
+    ENHTEXT supports the same run-time MaxLength, Text, SelStart, SelLength, SelText$,
     Modified, LineCount, CurrentLine and CurrentColumn properties; the Change
     event; SetFocus(), Move(), Cut(), Copy(), Paste(), SelectAll(), GotoLine()
     and ScrollToCaret(); and the LoadText() and SaveText() functions.
@@ -2967,7 +2967,7 @@ Defaults and limits
 
 Runtime contract
     ENHTEXT shares the documented TEXTBOX operations with its fixed editor
-    settings and configured TabWidth.
+    settings and declaration and run-time read/write LONG TabWidth.
 
 Limitations
     No syntax highlighting, line-number gutter, background parsing, custom
@@ -3711,10 +3711,10 @@ Methods
         normal tile path; 90/180/270 rotate the selected monochrome image and
         apply the destination PictureBox BlitMode, ForeColor and BackColor.
 
-    LoadIcon(resourceID | integerVariable | "file.ico")
+    LoadIcon(resourceID | wholeNumberExpression | "file.ico")
         Replaces the displayed image. Loading a new image resets the persistent drawing surface.
 
-    LoadPicture(resourceID | integerVariable | "file.bmp")
+    LoadPicture(resourceID | wholeNumberExpression | "file.bmp")
         Replaces the displayed bitmap. Loading a new image resets the persistent
         drawing surface.
 
@@ -4891,9 +4891,11 @@ Properties
     Modified, Value, Path or Drive from the named control as appropriate.
 
 Events
-    TEXTBOX notifications are native and synchronous. Other control types do
-    not consistently synthesize Change for programmatic assignments; perform
-    required follow-up explicitly.
+    TEXTBOX and ENHTEXT text-change notifications are synchronous. For other
+    controls, the family entry defines the triggering interaction; in particular,
+    LISTBOX row mutation and GRID SetCell, ClearCells and SelectCell do not
+    synthesize Change. TABBEDPANEL Change follows user page selection. Where
+    programmatic notification is not specified, perform required follow-up explicitly.
 
 Example
 ' Illustrative fragment: Events Change
@@ -4937,9 +4939,9 @@ Syntax
 
 Description
     Activate and Deactivate observe native form activation transitions. Move
-    observes a native form-position change. GotFocus and LostFocus are native
-    EDIT focus notifications. DoubleClick is the native LISTBOX double-click
-    notification. COMBOBOX GotFocus/LostFocus/DropDown observe the corresponding control events. TEXTBOX.Change and LISTBOX.Change remain as documented above.
+    observes a native form-position change. GotFocus and LostFocus observe TEXTBOX and COMBOBOX focus transitions.
+    DoubleClick observes LISTBOX and TREE double-click interactions.
+    COMBOBOX DropDown observes opening of the list. TEXTBOX.Change and LISTBOX.Change remain as documented above.
 
 Properties
     These event procedures accept no parameters and return no value. Event
@@ -7244,7 +7246,7 @@ Properties
     run-time read/write LONG.
     TREE: run-time read/write LONG logical node ID; -1 means no selection.
     CHECKBOX and RADIO: declaration and run-time read/write Boolean/INTEGER.
-    BUTTONSTRIP: Value (RO), run-time read-only; -1 before selection and then
+    BUTTONSTRIP: LONG Value (RO), run-time read-only; -1 before selection and then
     the zero-based selected cell.
     TABBEDPANEL: declaration initial-page Value and run-time read-only active
     page index, as stated by its family entry. Runtime assignment is unsupported.
@@ -7934,6 +7936,7 @@ Syntax
 
 Description
     Copies the selected text to the text clipboard and removes it from the control.
+    On a read-only TEXTBOX, Cut does not modify the text.
 
 METHOD: Copy
 ------------
@@ -7958,6 +7961,7 @@ Syntax
 
 Description
     Pastes clipboard text over the current selection, subject to MaxLength.
+    On a read-only TEXTBOX, Paste does not modify the text.
 
 METHOD: SelectAll
 -----------------
@@ -8555,6 +8559,8 @@ Syntax
 
 Description
     Requests closure of the active MDI child, subject to Form.Closing cancellation.
+    With no active child, there is nothing to close. A request does not imply
+    synchronous completion.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -8591,6 +8597,7 @@ Syntax
 
 Description
     Requests closure of every MDI child, subject to each child's Form.Closing cancellation.
+    A request does not imply synchronous completion.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -11166,21 +11173,21 @@ METHOD: TextBox.LoadText
 ------------------------
 
 Syntax
-    result = TextBox.LoadText(filenameStringOrLiteral, pageIntegerOrLiteral)
+    result = TextBox.LoadText(filenameStringOrLiteral, pageWholeNumberExpression)
 
 Description
-    Loads one text page into a TEXTBOX or ENHTEXT. The page size is the control's declared
+    Loads one text page into a TEXTBOX or ENHTEXT. The page size is the control's current
     MaxLength: page 0 loads the first MaxLength bytes, page 1 the next block,
     and so on. The filename and page number may be compatible variables,
     literals or expressions. A successful load clears Modified.
 
 Inputs
-    filenameStringOrLiteral must produce a STRING. pageIntegerOrLiteral must
-    produce a non-negative INTEGER containing the zero-based page number.
+    filenameStringOrLiteral must produce a STRING. pageWholeNumberExpression must
+    produce a non-negative INTEGER or LONG containing the zero-based page number.
     Arguments are evaluated from left to right.
 
 Output
-    Returns the total number of pages when the requested page is loaded and
+    Returns the total number of pages as LONG when the requested page is loaded and
     zero when the file cannot be opened, the page does not exist or the
     operation fails. On success the selected page replaces the TEXTBOX
     contents.
@@ -11189,7 +11196,7 @@ Example
 ' Illustrative fragment: Functions Textbox Loadtext
 ' Supply a readable README.TXT containing a short line within the editor capacity.
 GLOBAL DocText AS STRING * 127
-GLOBAL Result AS INTEGER
+GLOBAL Result AS LONG
 
 
 FORM MainForm
