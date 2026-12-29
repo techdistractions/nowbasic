@@ -56,7 +56,7 @@ The master is the authoritative definition of NowBasic syntax, types, properties
 
 Official implementations may support subsets of the master, but may not introduce language surface absent from it. Compiler-specific capabilities, target identifiers and restrictions belong in implementation documentation.
 
-See [Core level 1](LANGREF/CORE.md) for the approved portable subset and minimum capacities, and [specification metadata and governance](LANGREF/README.md) for specification guidance. Core conformance requires target-specific testing; compiler projects are not automatically certified.
+The language is in its initial release and may evolve as implementations mature.
 
 ## Compilers and development environments
 
@@ -107,11 +107,3 @@ NowBasic uses component-specific licensing.
 | Other original NowBasic components | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 The language specification remains controlled. Its copyright holder waives personal author attribution as described in the specification licence notice. Independent implementations are permitted. Third-party dependencies retain their respective licences.
-
-## Development background
-
-NowBasic began in 2026 as an experiment in bringing BASIC programming to the earliest versions of Microsoft Windows. It has evolved through interpreted, P-code and native machine-code compiler experiments into a broader language and compiler ecosystem.
-
-Artificial intelligence has played a significant role in development, including contributions from ChatGPT, OpenAI Codex and Qwen Coder to compiler implementations, tooling, testing and debugging. Development remains human-directed, with language requirements and technical priorities established by the project maintainer.
-
-The project remains experimental, with an emphasis on reproducible builds, regression testing and native compatibility testing.
