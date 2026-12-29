@@ -49,8 +49,15 @@ requires a particular type. Counts, lengths, indexes, positions, dimensions and
 durations have no arbitrary implementation-derived ceilings. Resource exhaustion
 raises the applicable documented error. Implementations may document subsets.
 Numeric promotion follows INTEGER, LONG, SINGLE in increasing order; assignment
-destinations do not determine expression types. Boolean results and defined
-binary representations retain their types.
+destinations do not determine expression types. Numeric assignment permits
+INTEGER, LONG and SINGLE conversions in either direction. INTEGER to LONG
+is exact; conversion to SINGLE follows the SINGLE rounding rules. LONG to
+INTEGER is exact within -32768..32767. SINGLE to a whole-number type truncates
+toward zero before checking the destination range. An out-of-range conversion
+raises error 6 and leaves the destination unchanged. These rules apply to
+numeric scalar, array-element and property assignments, subject to additional
+property validation. Exact-type contracts such as BYREF and READ are unchanged.
+Boolean results and defined binary representations retain their types.
 
 Properties that configure mutable state may be read and assigned at runtime;
 structural declarations retain their stated restrictions. Runtime changes preserve
@@ -60,7 +67,13 @@ network sessions and object capacities are limited by available resources, not
 historical compiler ceilings.
 
 Counts, lengths, indexes, positions, dimensions and capacities return LONG
-unless an explicitly defined representation requires another type. Numeric
+unless an explicitly defined representation requires another type. An official
+profile without LONG may explicitly document INTEGER substitutes for LONG
+counts, lengths, indexes, positions, dimensions and capacities. Such quantities
+must remain within INTEGER range; supported nonnegative capacities cannot
+exceed 32767. An unrepresentable result raises error 6, never wraps or silently
+clips. This exception does not change intrinsic 32-bit representations, binary
+record formats, colour encodings or other defined interface signatures. Numeric
 promotion applies only to operations supporting the relevant numeric types.
 Explicit conversions, Boolean results, binary representations, enumerations
 and defined interface signatures retain their specified types. Validation or
@@ -748,8 +761,8 @@ Description
     AS STRING * n. # Double and @
     Currency remain reserved and rejected.
 
-    SINGLE is a four-byte real type with roughly seven significant decimal
-    digits and the conventional SINGLE-scale exponent range. Scalar, array,
+    SINGLE is an IEEE 754 binary32 finite real type. See SINGLE expressions
+    for rounding, range and error rules. Scalar, array,
     text INPUT # and binary GET # / PUT # operations support SINGLE.
     Transcendental operations remain outside the documented function set.
 
@@ -1009,7 +1022,7 @@ Syntax
 Description
     Defines a file-scope procedure. END SUB terminates the definition; it is not
     an executable early return (see STATEMENT: EXIT SUB). Call the procedure by
-    writing its name with supported arguments. Direct and indirect recursion is permitted. Event handlers use the same SUB block grammar.
+    writing its name with supported arguments. Direct and indirect recursion is permitted; subset profiles may explicitly omit recursive calls. Event handlers use the same SUB block grammar.
 
 Example
 ' Illustrative fragment: Program Structure Sub Procedure
@@ -1097,7 +1110,9 @@ Description
 
 Inputs
     BYVAL accepts the normal compatible scalar value/expression. Scalar BYREF requires
-    a writable scalar variable of the same base type. Array BYREF requires a
+    a writable scalar variable of the same declared type. Fixed STRING scalar
+    BYREF requires the same declared capacity; dynamic STRING requires dynamic
+    STRING. A mismatch is rejected at compile time. Array BYREF requires a
     bare array or forwarded BYREF array parameter of the same element type and, for STRING * n, the same capacity.
     Literals, expressions and array elements are rejected as BYREF array
     actuals. Arguments are evaluated from left to right.
@@ -1258,7 +1273,7 @@ Syntax
     END COMPORT
 
 Properties
-    Read/write: Port (INTEGER), Baud (LONG), DataBits (INTEGER), Parity
+    Read/write: Port (LONG), Baud (LONG), DataBits (INTEGER), Parity
     (STRING), StopBits (STRING), Handshake (STRING), BufferSize (LONG), RTS
     (INTEGER Boolean), DTR (INTEGER Boolean). Read-only: Open (INTEGER Boolean),
     BytesAvailable (LONG).
@@ -1297,7 +1312,10 @@ Events
     The .Open property/method/event name is resolved by usage context.
     Receive is nonblocking; n& receives the number of returned bytes, including
     embedded NUL bytes, and is zero when no data is pending. Receive removes
-    only the bytes returned. Send accepts the entire STRING or raises an error;
+    only the bytes returned. Direct assignment limits the returned bytes to
+    the receiving STRING capacity; nested expressions return all currently
+    pending bytes subject to available storage. Allocation failure raises
+    error 8 before removing bytes or changing the output count. Send accepts the entire STRING or raises an error;
     a failed send may already have transmitted a prefix. ClearReceive and
     ClearSend discard pending local buffers, not bytes already transmitted.
     Closed-port transfer operations raise error 5. Device faults use the Error
@@ -1547,7 +1565,8 @@ Additional TCP session semantics
     the primary unchanged. A handle is valid until CloseSession releases it,
     Initialise unloads the backend, or the NETWORK object's lifetime ends.
 
-    Invalid, closed or stale positive handles raise runtime error 5; a failed
+    Negative handles raise error 5 before backend dispatch. Invalid, closed or
+    stale positive handles raise runtime error 5; a failed
     capacity allocation raises an appropriate resource error rather than
     silently replacing another connection. CloseSession on a positive handle
     releases unread secondary data and invalidates the handle.
@@ -1931,13 +1950,14 @@ Methods
 
 Behavior and limitations
     Show() remains non-blocking at the language level. Because DIALOG is an
-    owned modal-style window, showing it disables its owner until the DIALOG is
-    hidden or closed.
+    owned modal-style window, showing it applies the shared ShowModal()
+    ownership restriction until hidden, closed or unloaded. Minimizing does
+    not release that restriction.
 
     ShowModal() blocks the calling procedure until the DIALOG is hidden or
     closed. The DIALOG's own controls, timers and events continue to run while
-    the modal loop is active. Hiding or closing it re-enables and focuses the
-    owner. ShowModal does not return a separate dialog-result value; applications
+    the modal loop is active. Hiding or closing it releases its modal ownership restriction as described
+    under ShowModal(). ShowModal does not return a separate dialog-result value; applications
     store any result in ordinary variables or control state.
 
     DIALOG geometry is independent of its owner.
@@ -2025,7 +2045,9 @@ Methods
 Behavior and limitations
     Show() keeps POPUP modeless. ShowModal() temporarily disables the owner and
     blocks the calling NowBasic procedure until the POPUP is hidden or closed.
-    Close hides an auxiliary POPUP for later reuse. POPUP remains the preferred
+    Modal ownership is released as specified under ShowModal().
+    Close hides a static auxiliary POPUP for later reuse; closing a runtime
+    instance follows its UNLOAD lifecycle. POPUP remains the preferred
     modeless palette/tool window when Show() is used and supports independent
     runtime position and client size through Left, Top, Width, Height and Move().
 
@@ -2331,11 +2353,10 @@ Property notation
 
 Common geometry and state
     Unless a control entry says otherwise, Left, Top, Width and Height are
-    design-time pixel values. Left and Top are FORM-client-relative source
-    coordinates, including controls geometrically inside FRAME, PANEL or
-    TABPAGE. Native parent-client coordinates are internal translations;
-    source nesting does not change this basis. Family-specific containment
-    rules still apply. Enabled and Visible are design-time
+    design-time pixel values. Left and Top use the shared geometry contract:
+    explicitly nested controls use their container client origin (page client
+    origin for TABPAGE); flat declarations use the FORM client origin even
+    when containment is inferred. Family-specific containment rules still apply. Enabled and Visible are design-time
     properties and may also be read or assigned TRUE or FALSE at run time. Move()
     changes the control rectangle at run time.
 
@@ -2425,7 +2446,8 @@ Properties
         TabStop = TRUE.
 
     BUTTON uses the native button face and text colours when no image is
-    supplied. Icon or Picture selects the compact owner-drawn button path used.
+    supplied. Icon or Picture selects the image-bearing button appearance. A declaration
+    containing both Icon and Picture is invalid.
     Bitmap pictures are drawn at native size, centered for a captionless button
     or placed to the left of its caption; the button clips any excess image
     without scaling or transparency.
@@ -2503,9 +2525,11 @@ Output:
     ConsoleName.Clear
 
 A semicolon continues immediately; a trailing semicolon suppresses the newline.
-A comma
-advances to the next fixed 16-character print zone. Without a trailing
-separator, Print ends with a newline.
+A comma advances to the next fixed 16-character print zone, measured
+from column zero; at a zone boundary it advances a full zone. If the
+next zone is outside the visible line, it advances to the next line at
+column zero. A trailing comma performs this advance without an additional
+newline. Without a trailing separator, Print ends with a newline.
 
 When output reaches the bottom of the control, the visible contents scroll
 upward by one text line and the oldest line disappears. Clear resets the
@@ -2708,11 +2732,12 @@ Page ownership and focus
     FORM level remains visible independently of the selected page. TabStop and
     TabOrder are evaluated within the active page: TAB never moves focus to a
     hidden page. On a page switch, focus moves to the enabled focusable child with
-    the lowest TabOrder on the new page; an empty page is valid and leaves focus
-    unchanged.
+    the lowest TabOrder on the new page; an empty page is valid; if no eligible child exists, focus leaves the
+    hidden page and moves to an eligible control outside that page, or
+    is cleared if none exists. Runtime Value is read-only.
 
-    A TABBEDPANEL may be declared inside a TABPAGE, to one nested level
-    only; a third panel level is invalid. Each panel retains independent Value,
+    A TABBEDPANEL may be declared inside a TABPAGE. Nesting depth is
+    subject to available resources and documented profile limits. Each panel retains independent Value,
     appearance and Change events. Switching one panel never changes another.
     Hiding an outer page also hides controls belonging to its nested panels;
     their selected page is restored when the outer page becomes visible again.
@@ -2863,14 +2888,14 @@ Defaults
     Multiline = FALSE
     VScroll = FALSE
     HScroll = FALSE
-    WordWrap = TRUE
+    WordWrap = TRUE for multiline unless HScroll is TRUE (then FALSE)
     AcceptTab = FALSE
     ReadOnly = FALSE
     Masked = FALSE
     TabStop = TRUE
 
 Events
-    Change. It is raised synchronously when the control's text changes.
+    Change, GotFocus and LostFocus follow their shared event contracts.
 
 Methods
     SetFocus(), Move(), Cut(), Copy(), Paste(), SelectAll(), GotoLine() and
@@ -2878,6 +2903,8 @@ Methods
     operations documented in the Functions section.
 
 Limits and behaviour
+    Geometry uses the shared control geometry contract, including runtime
+    readback. HScroll and WordWrap follow their shared property contracts.
     MaxLength specifies a maximum text length, not an immediate reservation.
     Small single-line controls should use an appropriate MaxLength value.
     ReadOnly prevents user editing while allowing programmatic Text
@@ -2936,6 +2963,7 @@ Syntax
         [Visible = TRUE | FALSE]
         [TabStop = TRUE | FALSE]
         [TabWidth = positive whole number]
+        [ReadOnly = TRUE | FALSE]
         Left = pixels
         Top = pixels
         Width = pixels
@@ -2948,18 +2976,18 @@ Fixed editor behavior
     HScroll = TRUE
     WordWrap = FALSE
     AcceptTab = TRUE
-    OEM fixed-pitch stock font
+    Fixed-pitch stock font selected by the implementation
 
     TAB inserts spaces to the next configured tab stop. Ctrl+Left and
     Ctrl+Right move the caret to the previous or next word boundary.
     Backspace and Delete remove an active selection. Without a selection,
     Backspace removes the character behind the caret and Delete removes the
-    character ahead; line joins consume the complete CR/LF boundary.
+    character ahead; line joins consume the complete stored line terminator (CR, LF or CR/LF).
 
 Shared TextBox contract
     ENHTEXT supports the same run-time MaxLength, Text, SelStart, SelLength, SelText$,
-    Modified, LineCount, CurrentLine and CurrentColumn properties; the Change
-    event; SetFocus(), Move(), Cut(), Copy(), Paste(), SelectAll(), GotoLine()
+    Modified, LineCount, CurrentLine, CurrentColumn and ReadOnly properties;
+    the Change, GotFocus and LostFocus events; SetFocus(), Move(), Cut(), Copy(), Paste(), SelectAll(), GotoLine()
     and ScrollToCaret(); and the LoadText() and SaveText() functions.
 
 Defaults and limits
@@ -2967,6 +2995,7 @@ Defaults and limits
     MaxLength = 32700
     TabStop = TRUE
     TabWidth = 4
+    ReadOnly = FALSE
 
     MaxLength specifies an editing limit, not an allocation strategy.
     ENHTEXT is static only. DIM name AS ENHTEXT(parent) is rejected.
@@ -3079,6 +3108,13 @@ Methods
     control state. MultiSelect is declaration-only and cannot be changed
     after its declaration.
 
+    For MultiSelect, Value is the lowest selected row index, or -1 if none.
+    Assigning Value selects only that row, or clears all selections for -1.
+    Text follows Value. Other invalid row indices raise error 9 without change.
+    Row insertion, sorting and replacement preserve selection by row identity;
+    removal discards only the removed row selection. Clear clears selection.
+    Equal text rows remain distinct.
+
 Limitations
     Checkbox/Checked and columns/widths remain unsupported. Sorted and common
     font properties follow their documented contracts. There is no
@@ -3132,8 +3168,7 @@ Syntax
     END TREE
 
 Summary
-    TREE is a lightweight portable hierarchy control implemented on the existing
-    LISTBOX-family runtime.
+    TREE is a portable hierarchy control.
     Each TREE instance owns independent logical-node and visible-row state.
 
 Properties
@@ -3173,6 +3208,10 @@ Notes
     node IDs are LONG. Invalid node IDs raise error 9 without changing state.
     Collapsing a node containing the selected descendant selects the collapsed
     node and raises Change if the selection changes.
+    IDs start at zero and increase by one per successful AddNode; Clear resets
+    allocation to zero. New nodes start collapsed. Value = -1 clears selection;
+    assigning an existing hidden node expands its ancestors and selects it.
+    The -1 sentinel is valid only for Value and AddNode Parent.
 
 Example
 ' Illustrative fragment: Controls TREE
@@ -3251,7 +3290,11 @@ Properties
 Methods
     AddItem(text), RemoveItem(index), Clear(). RemoveItem selects the row that
     moves into the removed index, or the preceding final row when necessary;
-    an empty list leaves ListIndex = -1.
+    an empty list leaves ListIndex = -1. This replacement rule applies only
+    when the selected row is removed. Otherwise preserve selected row identity
+    or absence of selection. AddItem preserves selection by row identity even
+    when sorting. Invalid indices other than ListIndex = -1 raise error 9
+    without changing state. Clear removes all rows and clears selection.
 
 Events
     Click fires on selection change. Change fires on editable-text change for
@@ -3395,7 +3438,9 @@ Events
     Change.
 
 Methods
-    Refresh(), SetFocus() and Move(). Refresh rebuilds the native list.
+    Refresh(), SetFocus() and Move(). Refresh follows the shared Refresh rule.
+    If Drive and Value are omitted, select the current native volume if listed;
+    otherwise leave no selection.
 
 Example
 ' Illustrative fragment: Controls Drivelist
@@ -3456,7 +3501,7 @@ Events
     Change.
 
 Methods
-    Refresh(), SetFocus() and Move().
+    Refresh(), SetFocus() and Move(). Refresh follows the shared Refresh rule.
 
 Example
 ' Illustrative fragment: Controls Dirlist
@@ -3518,7 +3563,7 @@ Events
     Change.
 
 Methods
-    Refresh(), SetFocus() and Move().
+    Refresh(), SetFocus() and Move(). Refresh follows the shared Refresh rule.
 
 Example
 ' Illustrative fragment: Controls Filelist
@@ -3720,22 +3765,26 @@ Methods
         sources. Rotation is one of the quarter-turn selectors 0, 90, 180 or 270.
         Optional Scale is 1 or 2 and defaults to 1; Scale = 2 performs the same
         fixed 2x presentation as BlitTile2X after quarter-turn selection, so
-        rotation and 2x scaling compose without duplicate artwork. The selected
-        tile must be square. Rotation 0 uses the
-        normal tile path; 90/180/270 rotate the selected monochrome image and
+        rotation and 2x scaling compose without duplicate artwork. Unsupported rotation or scale values raise error 5 before modifying
+        the destination. Rotation 0 uses the normal tile path (including
+        rectangular tiles and opaque fallback), at the selected scale. For
+        90/180/270 the tile must be square and the source must be eligible
+        for quarter-turn mask drawing; otherwise error 5 preserves the
+        destination. These nonzero rotations rotate the selected monochrome image and
         apply the destination PictureBox BlitMode, ForeColor and BackColor.
 
     LoadIcon(resourceID | wholeNumberExpression | "file.ico")
-        Replaces the displayed image. Loading a new image resets the persistent drawing surface.
+        On successful replacement, resets the persistent drawing surface.
+        Failure preserves it; see LoadIcon.
 
     LoadPicture(resourceID | wholeNumberExpression | "file.bmp")
-        Replaces the displayed bitmap. Loading a new image resets the persistent
-        drawing surface.
+        On successful replacement, resets the persistent drawing surface.
+        Failure preserves it; see LoadPicture.
 
     Move(Left, Top, Width, Height)
         Repositions and resizes the control. Existing persistent pixels in the
         overlapping area are retained; newly exposed space is initialized from
-        the Picture image or white background.
+        the Picture image or current BackColor.
 
     SetFocus()
         Gives the PICTUREBOX keyboard focus explicitly.
@@ -3881,9 +3930,10 @@ Methods
         Stores the current 1-based selection in two writable LONG scalar variables.
 
     BeginEdit()
-        Begins interactive editing of the selected cell using the Grid's one
-        reusable native EDIT child. ENTER commits an edit, ESC cancels it and
-        TAB commits then advances to the next cell. Double-clicking a cell also
+        Begins interactive editing of the selected cell. The initial selection
+        is row 1, column 1. ENTER commits an edit, ESC cancels it and
+        TAB commits then advances in row-major order, wrapping from the
+        final cell to row 1, column 1. Double-clicking a cell also
         begins editing. Arrow keys move the selection while not editing.
 
 Boundaries
@@ -3967,8 +4017,12 @@ Properties
     Declaration and run-time read/write:
         Enabled.
 
-    ADLIB has no geometry or Visible property. NFX effects occupy OPL channels
-    0..2 and CTN music occupies 3..5, so background music and effects may coexist.
+    ADLIB has no geometry or Visible property. Enabled defaults to TRUE.
+    NFX effects and CTN music may coexist; physical voice allocation is an
+    implementation detail. Each instance owns its own playback state.
+    Setting Enabled FALSE stops and resets its effect and music playback.
+    While disabled, valid playback requests have no effect; enabling does
+    not restart playback. Destroying the instance stops its playback.
 
 Events
     None.
@@ -4171,8 +4225,12 @@ Methods
     Move().
 
 Containment
-    Controls declared after FRAME and geometrically inside it become native
-    children of the FRAME. Nested FRAME and PANEL containers are supported.
+    For flat declarations, infer containment once at declaration time. Among
+    earlier FRAME or PANEL declarations in the same source scope whose
+    rectangles fully contain the child rectangle, the last declared is the
+    immediate parent. Explicit page ownership takes precedence. Moving or
+    resizing a control never changes its parent. Nested FRAME and PANEL
+    containers are supported; inferred ownership cannot form a cycle.
 
 Example
 ' Illustrative fragment: Controls Frame
@@ -4238,9 +4296,10 @@ Methods
     Move(). PANEL deliberately does not support SetFocus().
 
 Containment
-    Controls declared after PANEL and geometrically inside it become native
-    children of the PANEL. Hide/Show and Enable/Disable propagate through the
-    native child hierarchy.
+    PANEL follows the FRAME containment rule. Effective visibility and input
+    eligibility require the corresponding state of every ancestor; changing
+    a container does not overwrite descendant requested states. Reading
+    Enabled or Visible on a visual control returns its own requested state.
 
 Example
 ' Illustrative fragment: Controls Panel
@@ -4285,6 +4344,11 @@ Properties
 
     Interval is a positive whole-number duration in milliseconds; actual timer resolution is implementation-dependent.
     TIMER has no Left, Top, Width, Height or Visible property.
+    Enabled defaults to TRUE. The first interval starts when the owning
+    instance is created and its initial Load handler has returned. Enabling
+    a stopped timer starts a full interval; assigning TRUE to an already
+    enabled timer does not restart it. Disabling cancels pending ticks.
+    Hiding the owner does not stop the timer; destroying it cancels delivery.
 
 Events
     Tick.
@@ -4383,13 +4447,16 @@ Syntax
 
 Description
     Declares a named popup-menu tree within a FORM. At run time, call Name.Show
-    X, Y to materialise and display the menu at the given position. Members use
+    X, Y to materialise and display the menu at the given screen-relative
+    pixel position. Members use
     ordinary MENUITEM.Click events and supported menu Enabled, Checked and
     Caption properties.
 
     Declaration-local IF/ELSEIF/ELSE applies the condition when the popup is
     materialised, not while parsing a file. The existing menu
-    accelerator/mnemonic clash checks apply. USESUBMENU inserts an existing
+    accelerator/mnemonic clash checks apply. If the materialised sibling
+    set contains duplicate mnemonics, Show raises error 5 without displaying
+    the popup. USESUBMENU inserts an existing
     SUBMENU's children; it does not clone an unrelated menu ownership hierarchy.
 
     Cyclic references are rejected.
@@ -4456,6 +4523,10 @@ Examples
 Properties
     Caption is a run-time read/write STRING property. Enabled and Checked are run-time read/write Boolean properties. Zero is
     FALSE and nonzero is TRUE. DISABLE and CHECKED set the initial state.
+    Caption uses the same mnemonic syntax as the declaration. Assignment
+    introducing a duplicate mnemonic among simultaneously presented siblings
+    raises error 5 and preserves the previous caption. Conditional popup
+    combinations are also validated when materialised.
 
 Events
     Click.
@@ -4531,7 +4602,9 @@ Properties
 Events
     Load is not raised again after Hide followed by Show because auxiliary
     forms are retained for reuse. Closing an auxiliary form also hides it;
-    closing the startup form exits the application.
+    closing the startup form exits the application. For runtime form slots,
+    Load runs once per successful creation by LOAD, including recreation
+    after UNLOAD. Repeated LOAD of a loaded slot does not raise Load.
 
 Limitations
     There is no Initialize or Unload event. The optional drawable-surface
@@ -4909,7 +4982,12 @@ Properties
     Modified, Value, Path or Drive from the named control as appropriate.
 
 Events
-    TEXTBOX and ENHTEXT text-change notifications are synchronous. For other
+    TEXTBOX and ENHTEXT text-change notifications are synchronous after the
+    new text, selection and Modified state have been committed. No notification
+    is delivered for unchanged text or before Form.Load completes. If a Change
+    handler changes text on the same control, the edit takes effect but does
+    not recursively enter that control's Change handler or queue another Change.
+    Changes on other controls follow their own event contracts. For other
     controls, the family entry defines the triggering interaction; in particular,
     LISTBOX row mutation and GRID SetCell, ClearCells and SelectCell do not
     synthesize Change. TABBEDPANEL Change follows user page selection. Where
@@ -4949,6 +5027,8 @@ Syntax
     SUB FormName.Move() ... END SUB
     SUB TextBoxName.GotFocus() ... END SUB
     SUB TextBoxName.LostFocus() ... END SUB
+    SUB EnhTextName.GotFocus() ... END SUB
+    SUB EnhTextName.LostFocus() ... END SUB
     SUB ComboBoxName.GotFocus() ... END SUB
     SUB ComboBoxName.LostFocus() ... END SUB
     SUB ComboBoxName.DropDown() ... END SUB
@@ -4956,15 +5036,16 @@ Syntax
     SUB TreeName.DoubleClick() ... END SUB
 
 Description
-    Activate and Deactivate observe native form activation transitions. Move
-    observes a native form-position change. GotFocus and LostFocus observe TEXTBOX and COMBOBOX focus transitions.
+    Activate and Deactivate observe form activation transitions. Move
+    observes a form-position change. GotFocus and LostFocus observe TEXTBOX,
+    ENHTEXT and COMBOBOX focus transitions.
     DoubleClick observes LISTBOX and TREE double-click interactions.
     COMBOBOX DropDown observes opening of the list. TEXTBOX.Change and LISTBOX.Change remain as documented above.
 
 Properties
     These event procedures accept no parameters and return no value. Event
     ownership is strict: form events must name a declared FORM, focus events
-    must name a declared TEXTBOX or COMBOBOX, and DoubleClick must name a declared LISTBOX or TREE.
+    must name a declared TEXTBOX, ENHTEXT or COMBOBOX, and DoubleClick must name a declared LISTBOX or TREE.
     A mismatched owner or a parameterised handler is a compile-time error.
 
 Events
@@ -5051,7 +5132,11 @@ Properties
     may be changed at run time; Enabled may be set FALSE to stop further ticks.
 
 Events
-    Long-running Tick handlers may delay subsequent event delivery.
+    Long-running handlers may delay delivery. Each timer has at most one
+    pending Tick; multiple elapsed intervals coalesce. The same timer cannot
+    reenter its Tick handler. A pending tick may run after the handler returns
+    if the timer is still enabled and its schedule has not been reset.
+    Delivery does not guarantee exact wall-clock timing.
 
 Example
 ' Illustrative fragment: Events Tick
@@ -5186,7 +5271,9 @@ Properties
 Description
     BackColor controls the client-area fill. ForeColor supplies the inherited
     default text/drawing colour used by child objects that remain Default.
-    Assign Default to return to the active system scheme.
+    Assign Default to return to the active system scheme. Readback returns the
+    stored colour token or literal RGB value, not the resolved display colour.
+    System-colour tokens remain live references to the current scheme.
 
 
 The properties in this section belong to FORM objects. Each entry states
@@ -5301,9 +5388,10 @@ Syntax
     integerVariable = FormName.WindowState
 
 Description
-    Run-time read-only INTEGER: 0 = NORMAL, 1 = MINIMIZED (native icon),
-    2 = MAXIMIZED when the host supplies its native maximized style flag.
-    It queries current native state, with no declaration value or setter.
+    Run-time read-only INTEGER: 0 = NORMAL, 1 = MINIMIZED, 2 = MAXIMIZED.
+    It reports the applied presentation state, independent of how the host
+    represents it, with no declaration value or setter. An uncreated static
+    form reports NORMAL. A hidden created form retains its presentation state.
     Query after the state change has been processed. Form-style restrictions apply.
 
 PROPERTY: Form.Left
@@ -5460,6 +5548,7 @@ END FORM
 SUB MainForm.Load()
     ToolWindow.Show()
     ToolWindow.Width = 340
+    ' Read the actual applied client width; the host may adjust the request.
     ResultText = "POPUP client width reads " + Str$(ToolWindow.Width)
 END SUB
 ' End of example
@@ -5512,6 +5601,7 @@ END FORM
 SUB MainForm.Load()
     ToolWindow.Show()
     ToolWindow.Height = 145
+    ' Read the actual applied client height; the host may adjust the request.
     ResultText = "POPUP client height reads " + Str$(ToolWindow.Height)
 END SUB
 ' End of example
@@ -5606,7 +5696,10 @@ Properties
     and nonzero is TRUE. Reading returns 1 for TRUE and 0 for FALSE.
 
 Events
-    Changing Enabled does not raise a NowBasic event.
+    Reading Enabled returns the requested state, not the effective state under
+    modal restrictions. Changing Enabled does not directly raise a dedicated
+    event; resulting focus or activation transitions may raise their usual
+    events. An effectively disabled form cannot receive user input.
 
 Example
 ' Illustrative fragment: Form Properties Enabled
@@ -5636,7 +5729,12 @@ Description
     Controls initial or current visibility. The startup form defaults to TRUE;
     every additional form defaults to FALSE. Setting Visible to TRUE creates
     the form if necessary and shows it. Setting it to FALSE hides the form
-    without destroying it.
+    without destroying it. Visibility assignments use the same ownership rules
+    as Show() and Hide(). Runtime form slots must already be loaded for a visibility assignment to
+    affect a live form. Before LOAD, a slot may store its requested visibility
+    for use on creation, as specified under RUNTIME CONTROLS AND FORMS.
+    Reading visibility of a created form reports whether it is shown, including
+    a minimized form.
 
 Properties
     BOOLEAN design-time property and run-time read/write property. Run-time
@@ -5907,13 +6005,14 @@ PROPERTY: Form.Icon
 -------------------
 
 Syntax
-    Icon = LoadIcon(resourceID)
     Icon = LoadIcon(wholeNumberExpression)
     Icon = LoadIcon("file.ico")
 
 Description
     Selects the form icon. Resource IDs refer only to application-supplied
-    resources in RESOURCEPACK. Missing IDs leave the current/core icon intact.
+    resources in RESOURCEPACK. Declaration operands must be compile-time
+    constant expressions of the indicated type. Missing or unreadable images
+    leave the default form icon intact.
 
 Properties
     Design-time property. Use FormName.LoadIcon(...) to replace it at run
@@ -5938,14 +6037,17 @@ PROPERTY: Form.Picture
 ----------------------
 
 Syntax
-    Picture = LoadPicture(resourceID)
+    Picture = LoadPicture(wholeNumberExpression)
     Picture = LoadPicture("file.bmp")
 
 Description
     Loads a bitmap used as the form client-area background. Resource IDs refer
     only to application-supplied resources in the selected RESOURCEPACK or
-    packaged application module.  A BMP filename is resolved
-    from the current directory at run time.
+    packaged application module. This bitmap-specific allowance does not
+    extend the Icon resource contract. Declaration operands must be compile-time
+    constant expressions. A BMP filename is resolved from the current directory
+    when the form is created. A missing or unreadable image leaves the ordinary
+    form background.
 
 Properties
     Design-time property. Use FormName.LoadPicture(...) to replace it at run
@@ -5980,7 +6082,7 @@ Description
 Properties
     Design-time and run-time read/write. Run-time assignment accepts a compatible
     INTEGER expression; reading returns TOPLEFT=0, CENTER=1, TILE=2 or STRETCH=3.
-    The default is TOPLEFT.
+    The default is TOPLEFT. Invalid values raise error 5 and preserve the previous mode.
 
 Events
     Changing PictureMode invalidates the form for repaint but does not raise a
@@ -6009,7 +6111,7 @@ PROPERTY: Form.Font / Control.Font
 
 Applies to
     FORM (client text/drawing, not native title bar or menu), LABEL, BUTTON,
-    TEXTBOX, ENHTEXT, CONSOLE, LISTBOX, TREE, COMBOBOX, DRIVELIST, DIRLIST,
+    TEXTBOX, CONSOLE, LISTBOX, TREE, COMBOBOX, DRIVELIST, DIRLIST,
     FILELIST, CHECKBOX, RADIO, FRAME, GRID, BUTTONSTRIP, TABBEDPANEL and
     PICTUREBOX text drawing. Non-text controls have no font properties.
 
@@ -6024,9 +6126,12 @@ Description
     is a STRING containing the selected stock token. Font selection resets the
     explicit family, size and style overrides to stock defaults.
 
-    Unspecified controls inherit their parent's font settings until explicitly
-    overridden. TABBEDPANEL retains fixed header dimensions and existing stock
-    token behaviour. A form's native title bar and menus remain OS-controlled.
+    Unspecified eligible controls inherit their parent's font settings until
+    explicitly overridden. ENHTEXT instead uses its fixed-pitch stock font
+    and does not expose the font properties. TABBEDPANEL supports only the
+    Font stock-token property, inherits the parent's stock token when omitted,
+    and retains fixed header dimensions. FontName, FontSize and style
+    overrides do not apply to TABBEDPANEL. A form's native title bar and menus remain OS-controlled.
 
     Font changes redraw affected text but do not resize controls unless AutoSize
     is enabled. See individual font properties for fallback and validation.
@@ -6068,7 +6173,9 @@ Description
     LONG point size (1 point = 1/72 inch), not pixels. Zero selects the
     native stock size; positive requests select the nearest supported size
     for the selected family (ties choose the smaller size). Readback returns
-    the effective point size, rounded to a LONG. Negative values raise 5.
+    the effective point size, rounded to the nearest LONG (ties choose the
+    smaller integer). Zero is a request for the stock size, not a readback
+    sentinel. Negative values raise 5.
     The default is the native stock size. Existing attribute overrides remain
     in effect when size or family changes.
 
@@ -6147,7 +6254,10 @@ Syntax
 Description
     Run-time read-only STRING, containing the declaration name of the currently
     focused descendant control, or empty if no eligible control has focus.
-    This is an identity string, not an object reference.
+    For a runtime control array element, the name includes its decimal
+    index in parentheses, for example Actions(2). Scalar controls use
+    their declaration name. The receiving form supplies the instance
+    context. This is an identity string, not an object reference.
 
 CONTROL PROPERTIES
 ==================
@@ -6192,7 +6302,9 @@ Syntax
 Description
     Run-time read-only STRING name of the immediate containing FORM, FRAME,
     PANEL or TABBEDPANEL. For a page child the panel name is returned; a page
-    is not a separate named object. The property never changes ownership.
+    is not a separate named object. Runtime array parents include the
+    decimal index in parentheses; scalar runtime parents use their slot
+    name. The property never changes ownership.
 
 PROPERTY: Control.TextAlign
 ---------------------------
@@ -6204,9 +6316,12 @@ Syntax
 
 Description
     Declaration and run-time read/write alignment; STRING readback is the token.
-    LABEL, BUTTON caption, FRAME caption and TEXTBOX text where supported.
-    Default LEFT except BUTTON (CENTER); unsupported native alignment raises
-    445. Caption assignment preserves alignment. Native title bars are excluded.
+    Applies to LABEL, BUTTON caption, FRAME caption and TEXTBOX text,
+    including single-line and multiline TEXTBOX. ENHTEXT is excluded.
+    Default LEFT except BUTTON (CENTER). A profile unable to provide the
+    operation must diagnose it as unsupported or raise 445 at run time,
+    preserving the previous alignment. Caption or Text assignment preserves
+    alignment. Native title bars are excluded.
 
 PROPERTY: Control.AutoSize
 --------------------------
@@ -6220,8 +6335,10 @@ Description
     LABEL only. INTEGER Boolean, declaration and run-time read/write, default
     FALSE. TRUE measures caption using the effective font and adjusts Width
     and Height; changes of caption/font remeasure. With WordWrap TRUE, the
-    current Width is retained and Height is fitted. Disabling AutoSize retains
-    the current dimensions. Explicit dimensions while AutoSize is on are subject
+    current Width is retained and Height is fitted. Enabling AutoSize or changing
+    WordWrap triggers measurement immediately. With WordWrap TRUE, changing
+    Width also remeasures Height. Disabling AutoSize retains the current
+    dimensions. Other explicit dimensions while AutoSize is on are subject
     to the next measurement.
 
 PROPERTY: Control.WordWrap (LABEL)
@@ -6299,17 +6416,19 @@ Description
     Run-time read/write LONG first visible zero-based item, -1 when empty.
     A nonempty list clamps assignments to a valid item and scrolls as far as
     the native list permits. Readback returns the actual first visible row.
+    Assigning TopIndex on an empty list has no effect and readback remains -1.
     Assigning TopIndex does not select a row or synthesize Change.
 
 PROPERTY: Control.ReadOnly / Control.Masked
 -------------------------------------------
 
 Applies to
-    TEXTBOX (Masked only on single-line TEXTBOX).
+    TEXTBOX and ENHTEXT (Masked only on single-line TEXTBOX).
 
 Description
     INTEGER Boolean, declaration and run-time read/write, default FALSE.
-    ReadOnly blocks user edits, not programmatic Text writes. Masked substitutes
+    ReadOnly blocks user edits and Cut/Paste, not programmatic Text writes
+    or LoadText. Selection and Copy remain available. Masked substitutes
     display glyphs but does not alter text, selection or returned data. Changing
     these properties preserves text and selection. Masked TRUE on a multiline
     TEXTBOX raises 445; no encryption or security boundary is implied.
@@ -6343,7 +6462,7 @@ PROPERTY: Control.BackColor / Control.ForeColor
 -----------------------------------------------
 
 Applies to
-    Visual controls except BUTTON.
+    Visual controls whose family property lists expose these colours.
 
 Properties
     Type: LONG.
@@ -6354,7 +6473,9 @@ Properties
 Description
     BackColor controls the available client/background area. ForeColor controls
     text and owner-drawn marks or PictureBox drawing operations. Assign
-    Default to restore the control's system or inherited FORM role.
+    Default to restore the control's system or inherited FORM role. Readback
+    returns the stored token or literal RGB value, not the resolved colour.
+    Default and system-colour tokens follow the shared Colour Support rules.
     TIMER, ADLIB and menu declarations do not expose these properties because
     they have no independently painted client control. BUTTON also rejects them
     and uses native system colours.
@@ -6382,8 +6503,8 @@ Syntax
 
 Description
     Selects whether a PANEL draws a border inside its client rectangle. The
-    default is FALSE. Nested controls retain their normal form-relative source
-    coordinates.
+    default is FALSE. Border does not change the source coordinate origin;
+    nested controls follow the shared geometry contract.
 
 Properties
     INTEGER Boolean, declaration-only. Border cannot be read or assigned at
@@ -6462,7 +6583,8 @@ Syntax
 
 Description
     Selects the initial BUTTON icon. Application-supplied RESOURCEPACK icon IDs
-    are accepted. A missing ID leaves the native text-only button.
+    are accepted. Declaration operands must be compile-time constant expressions.
+    A missing ID or unreadable file leaves a text-only button.
 
 Properties
     Declaration-only. Icon is not readable or directly assignable at run time.
@@ -6542,7 +6664,9 @@ Properties
     COMBOBOX DROPDOWN: run-time read/write. COMBOBOX DROPDOWNLIST: Text (RO).
     LISTBOX, DRIVELIST, DIRLIST, FILELIST and TREE: Text (RO), run-time read-only.
     The list controls derive Text from their current Value; assigning their
-    Text property is rejected.
+    Text property is rejected. With no selection, selection-derived Text is
+    empty. For a multiselect LISTBOX, Text follows the lowest selected index.
+    COMBOBOX DROPDOWNLIST derives Text from ListIndex, not Value.
 
 Example
 ' Illustrative fragment: Control Properties Text
@@ -6575,7 +6699,10 @@ Description
 
 Properties
     Declaration-only for controls that support Items. LISTBOX and COMBOBOX can
-    subsequently mutate native rows through their documented methods.
+    subsequently mutate rows through their documented methods. An empty Items
+    string creates no rows. In a nonempty Items string, leading, trailing and
+    consecutive separators create empty rows. A literal pipe within a row
+    cannot be encoded by Items; use a run-time row method instead.
 
 Example
 ' Illustrative fragment: Control Properties Items
@@ -6610,7 +6737,10 @@ Description
 
 Properties
     STRING, declaration and run-time read/write. Assigning Path rebuilds the
-    affected native list immediately.
+    affected list immediately, preserving selection according to Refresh.
+    Declaration Path is applied when the control is created, using the same
+    CURDIR rules as assignment. Omitted Path uses CURDIR at creation. Failed
+    rebuild preserves the previous list and selection as well as Path and CURDIR.
 
 Example
 ' Illustrative fragment: Control Properties Path
@@ -6648,7 +6778,9 @@ Description
 
 Properties
     STRING, declaration and run-time read/write. The declaration value is
-    interpreted using target-native wildcard syntax. Assigning Pattern rebuilds the FILELIST.
+    interpreted using target-native wildcard syntax. Omitted Pattern matches
+    all filenames. Assigning Pattern rebuilds the FILELIST using the Refresh
+    selection rule; failure preserves Pattern, rows and selection.
 
 Example
 ' Illustrative fragment: Control Properties Pattern
@@ -6718,7 +6850,11 @@ Syntax
     MaxLength = positive whole number
 
 Description
-    Limits the number of editable characters accepted by the TEXTBOX. The
+    Limits the number of editable characters accepted by TEXTBOX and ENHTEXT.
+    Oversized initial Text is invalid. Oversized runtime Text assignment
+    raises error 5 and preserves text, selection and Modified. User edits
+    exceeding the limit are rejected without changing editor state. Paste
+    and LoadText follow their separately documented contracts. The
     default is 127 for TEXTBOX and 32700 for ENHTEXT. Insufficient resources must be reported explicitly.
     MaxLength specifies an editing limit, not an allocation strategy.
 
@@ -6873,7 +7009,10 @@ Description
     current line. No invisible tab character is stored. Default 4.
 
     The property is readable and writable at runtime. It does not change existing text and it
-    does not expand tab characters loaded from a file.
+    does not expand tab characters loaded from a file. A nonpositive runtime
+    value raises error 5 and preserves TabWidth. Calculate the distance to
+    the next stop as TabWidth minus the column remainder modulo TabWidth;
+    reject insertion exceeding MaxLength without changing text or selection.
 
 Properties
     LONG, declaration and run-time read/write.
@@ -6890,7 +7029,10 @@ Syntax
 
 Description
     Sets or returns the zero-based character position at the beginning of the
-    native selection. Values are clamped to the current text length.
+    selection. Values are clamped to the inclusive range zero through the
+    current text length. Preserve SelLength where possible, reducing it to
+    the remaining text length if necessary. Selection changes do not change
+    text, Modified or raise Change.
 
 Properties
     LONG, run-time read/write.
@@ -6906,8 +7048,9 @@ Syntax
     longVariable = TextBoxName.SelLength
 
 Description
-    Sets or returns the number of selected characters. Values are clamped to
-    the text remaining after SelStart.
+    Sets or returns the number of selected characters. Values are clamped to the inclusive range zero through
+    the text remaining after SelStart. SelStart is unchanged. Selection
+    changes do not change text, Modified or raise Change.
 
 Properties
     LONG, run-time read/write.
@@ -6922,8 +7065,10 @@ Syntax
     stringVariable = TextBoxName.SelText$
 
 Description
-    Copies the current native selection into a STRING variable. The value is
-    truncated to the destination STRING capacity.
+    Returns the selected text as a STRING, or empty when SelLength is zero.
+    Direct assignment clips to the destination capacity. Within a larger
+    expression the full selected text is used; insufficient temporary STRING
+    storage raises error 8 without changing the editor.
 
 Properties
     STRING, run-time read-only (RO).
@@ -6941,7 +7086,11 @@ Syntax
 Description
     Returns the editor dirty flag. Assign FALSE after a successful load or
     save, or TRUE when application logic must force a pending-save state.
-    LoadText and SaveText clear the flag after success.
+    LoadText and SaveText clear the flag after success. Initially FALSE.
+    Successful user edits and runtime Text assignments that change text set
+    Modified TRUE before Change is delivered. Selection, scrolling, focus
+    and unchanged text assignments preserve the flag. Explicit flag writes
+    do not raise Change.
 
 Properties
     BOOLEAN/INTEGER, run-time read/write. Assignment accepts a compatible
@@ -6958,7 +7107,10 @@ Syntax
 
 Description
     Returns the number of displayed editor lines, including lines created by wrapping.
-    A single-line TEXTBOX returns one.
+    A single-line TEXTBOX returns one. Empty text has one line. A trailing
+    complete line terminator creates an empty final line. A CR/LF pair is
+    one boundary; lone CR or LF also forms a boundary in multiline text.
+    Wrapping creates additional displayed lines without inserting text.
 
 Properties
     LONG, run-time read-only (RO).
@@ -6974,7 +7126,9 @@ Syntax
 
 Description
     Returns the one-based displayed editor line containing SelStart, using the
-    same line boundaries as LineCount.
+    same line boundaries as LineCount. At a soft wrap boundary the position
+    belongs to the following line. Positions within a stored line terminator
+    belong to the preceding line; the position after it belongs to the next.
 
 Properties
     LONG, run-time read-only (RO).
@@ -6990,7 +7144,9 @@ Syntax
 
 Description
     Returns the one-based character column containing SelStart within the
-    displayed editor line, using the same boundaries as LineCount.
+    displayed editor line, using the same boundaries as LineCount. Count stored characters from the start of
+    that displayed line, plus one. Positions within its terminator report
+    the column immediately after its visible text. Empty lines return one.
 
 Properties
     LONG, run-time read-only (RO).
@@ -7007,8 +7163,9 @@ Syntax
     longVariable = ControlName.Left
 
 Description
-    Sets the control's initial horizontal position in pixels relative to its
-    form or native FRAME or PANEL container.
+    Sets the control's horizontal position in pixels using the shared geometry
+    contract, including the page client origin for explicit TABPAGE children
+    and FORM origin for flat inferred FRAME/PANEL children.
 
 Properties
     LONG, declaration and run-time read/write for visual controls. 
@@ -7039,8 +7196,8 @@ Syntax
     longVariable = ControlName.Top
 
 Description
-    Sets the control's initial vertical position in pixels relative to its form
-    or native FRAME or PANEL container.
+    Sets the control's vertical position in pixels using the same source
+    coordinate origin as Left.
 
 Properties
     LONG, declaration and run-time read/write for visual controls. The value
@@ -7131,7 +7288,8 @@ PROPERTY: Control.TabStop
 -------------------------
 
 Applies to
-    Windowed controls except PANEL and PICTUREBOX.
+    Controls whose family contract supports TabStop; PICTUREBOX has fixed
+    FALSE. Eligibility is independent of the host control implementation.
 
 Syntax
     TabStop = TRUE | FALSE
@@ -7144,7 +7302,8 @@ Description
 Properties
     INTEGER Boolean, declaration and run-time read/write. Changing TabStop
     does not itself move the current focus; subsequent Tab navigation uses the
-    new value. See TabOrder. Non-input controls remain non-input controls.
+    new value. See TabOrder. LABEL and FRAME remain non-input controls even
+    when their stored TabStop is TRUE; traversal skips them.
 
 Example
 ' Illustrative fragment: Control Properties Tabstop
@@ -7180,7 +7339,7 @@ Syntax
 Description
     Controls whether an object accepts user input or performs its active work.
     For TIMER it starts or stops timer delivery. For ADLIB it controls effect
-    playback availability. For MENUITEM it enables or greys the command. For
+    and music playback availability, as defined by ADLIB. For MENUITEM it enables or greys the command. For
     SUBMENU, run-time assignment greys or restores the complete top-level
     menu heading.
 
@@ -7188,7 +7347,10 @@ Properties
     BOOLEAN. Declaration and run-time read/write on normal named controls and
     MENUITEM. SUBMENU supports run-time read/write but not declaration-time
     Enabled. Run-time assignment accepts a compatible INTEGER/Boolean expression;
-    zero is FALSE and nonzero is TRUE. Reading Enabled returns the current state.
+    zero is FALSE and nonzero is TRUE. For visual controls, reading Enabled
+    returns the requested state; ancestor restrictions affect effective input
+    eligibility without overwriting that state. Other objects follow their
+    family-specific Enabled contract.
 
 Example
 ' Illustrative fragment: Control Properties Enabled
@@ -7228,9 +7390,9 @@ Syntax
     IntegerVariable = ControlName.Visible
 
 Description
-    Selects initial or current visibility. Hiding a FRAME or PANEL hides
-    its native descendants with it; showing the container restores children
-    permitted by their own Visible state.
+    Selects requested visibility; readback returns that state. Effective
+    visibility also requires visible ancestors and active containing pages.
+    Hiding a container does not overwrite descendant requested visibility.
 
 Properties
     BOOLEAN, declaration and run-time read/write. Run-time assignment accepts a
@@ -7283,7 +7445,8 @@ Properties
     page index, as stated by its family entry. Runtime assignment is unsupported.
 
 Limitations
-    BUTTONSTRIP.Value cannot be assigned. Controls not listed above reject
+    BUTTONSTRIP.Value cannot be assigned. COMBOBOX uses ListIndex, not Value.
+    Controls not listed above reject
     Value.
 
 Example
@@ -7321,8 +7484,10 @@ Description
 
 Properties
     LONG, declaration and run-time read/write. Assignment accepts a
-    compatible LONG expression. Reading Maximum returns the current native
-    SCROLLBAR upper range.
+    compatible LONG expression. A negative assignment raises error 5 and
+    preserves Maximum and Value. Reducing Maximum clamps Value to the new
+    range 0..Maximum. This programmatic clamp does not raise Change.
+    Reading Maximum returns the current upper range.
 
 Example
 ' Illustrative fragment: Control Properties Maximum
@@ -7475,7 +7640,11 @@ Description
 Properties
     LONG, declaration and run-time read/write. Declaration-time Interval is a
     positive constant. At run time any compatible INTEGER or LONG expression is accepted;
-    its evaluated value must be positive. Reading Interval returns the current timer interval.
+    its evaluated value must be positive; otherwise error 5 preserves the
+    interval and schedule. Reading Interval returns the current timer interval.
+    A successful assignment while enabled cancels any pending tick and starts
+    a full interval using the assigned value, even if unchanged. While disabled
+    it stores the value for the next enable.
 
 Example
 ' Illustrative fragment: Control Properties Interval
@@ -7509,7 +7678,9 @@ Syntax
 
 Description
     Marks the SUBMENU that receives the automatic list of open MDI children. At
-    most one WindowList SUBMENU may belong to the MDIPARENT.
+    most one WindowList SUBMENU may belong to the MDIPARENT. The property
+    appears inside the SUBMENU block. Open children are materialised,
+    non-hidden MDI children, including minimized children.
 
 Properties
     BOOLEAN, declaration-only. WindowList is not readable or writable at run
@@ -7550,14 +7721,16 @@ Description
     transparent/XOR mask backgrounds do not overwrite destination pixels.
 
     A 1bpp-mask facility. If SourcePicture is not an
-    untouched TOPLEFT 1bpp Picture, Blit/BlitTile/Blit2X/BlitTile2X/BlitTileRotate retain
-    ordinary SRCCOPY even when BlitMode is BLITTRANSPARENT or BLITXOR. Drawing into the source makes
+    untouched TOPLEFT 1bpp Picture, Blit/BlitTile/Blit2X/BlitTile2X and zero-rotation BlitTileRotate retain
+    ordinary opaque pixel copying even when BlitMode is BLITTRANSPARENT or BLITXOR. Drawing into the source makes
     its persistent backing surface authoritative and ends mask treatment until a
     fresh 1bpp Picture is loaded.
 
 Properties
     INTEGER, run-time read/write only. Assignment accepts a compatible INTEGER
-    expression. The mode is stored in existing PictureBox state and survives
+    expression. Values outside 0 through 2 raise error 5 and preserve the mode.
+    XOR operates on the destination pixel representation after ForeColor is
+    converted to that representation. The mode is stored in PictureBox state and survives
     LoadPicture/LoadIcon replacement. 
 
 Example
@@ -7589,7 +7762,7 @@ Applies to
 
 Syntax
     Picture = LoadPicture(resourceID | "file.bmp")
-    Picture = LoadIcon(resourceID | "file.ico")
+    Picture = LoadIcon(resourceID | "file.ico")  (PICTUREBOX only)
 
 Description
     Selects the initial PICTUREBOX image. BMP files and application-supplied
@@ -7599,7 +7772,9 @@ Description
 
 Properties
     Declaration-only. Picture is not readable or directly assignable at run
-    time. Use LoadPicture() or LoadIcon() methods to replace the displayed
+    time. Declaration operands must be compile-time constant expressions;
+    missing or unreadable images leave the default appearance. Use LoadPicture()
+    or LoadIcon() methods to replace the displayed
     image after creation.
 
 Example
@@ -7634,7 +7809,8 @@ Description
 Properties
     Enumeration, declaration and run-time read/write. Run-time assignment accepts
     a compatible INTEGER expression. Reading PictureMode returns TOPLEFT=0,
-    CENTER=1, TILE=2 or STRETCH=3. 
+    CENTER=1, TILE=2 or STRETCH=3. The default is TOPLEFT. Invalid values
+    raise error 5 and preserve the previous mode.
 
 Example
 ' Illustrative fragment: Control Properties Picturemode
@@ -7669,7 +7845,8 @@ Syntax
 
 Description
     Names the compiled NFX1 effect bank embedded for an ADLIB control. The
-    filename must end in `.NFX`.
+    filename must end in `.NFX` (ASCII case-insensitive suffix; actual path
+    lookup follows target-native filename rules).
 
 Properties
     Required declaration-only. FXFile is not readable or writable at run time.
@@ -7702,8 +7879,11 @@ Syntax
 
 Description
     Names the CTN1 music sidecar used by PlayMus. The file is opened by the
-    generated application when playback starts. CheapTunes is the internal CTN
-    authoring/tooling name and is not source-language syntax.
+    generated application when playback starts. Optional declaration-only;
+    not readable or writable at run time. Relative paths resolve against
+    the current directory at playback start using target-native conventions.
+    See PlayMus for failure behaviour. CheapTunes is an authoring/tooling
+    name and is not source-language syntax.
 
 PROPERTY: Control.FXVol / MusVol
 --------------------------------
@@ -7716,8 +7896,10 @@ Syntax
     MusVol = 0..10
 
 Description
-    Declaration-time volume scalars. 10 preserves the authored OPL total level;
-    0 mutes the corresponding effect/music carrier levels.
+    Declaration-only integer volume scalars, default 10. Values outside 0..10
+    are invalid declarations. 10 preserves authored volume; 0 mutes the
+    corresponding playback without stopping its transport. Intermediate
+    values reduce volume monotonically; exact attenuation is unspecified.
 
 
 METHODS
@@ -7759,7 +7941,11 @@ Syntax
 
 Description
     Closes the application and supplies the INTEGER exit code returned by the
-    program. The argument is an ordinary INTEGER expression.
+    program. The argument is an ordinary INTEGER expression. Shutdown is
+    deferred until the current event returns, or until the current startup
+    procedure returns when outside event dispatch. No new events are dispatched
+    after shutdown is requested, and Form.Closing is not raised. The first
+    shutdown request supplies the exit code.
 
 Inputs
     integerExpression is evaluated before application shutdown.
@@ -7800,9 +7986,11 @@ Behavior
     runs before the close is applied.
 
     Closing the startup form exits the application when Closing does not cancel.
-    Closing DIALOG, POPUP, CHILD, an additional WINDOW, or MDICHILD hides the
-    form for later reuse rather than permanently discarding its form record.
-    Closing DIALOG also re-enables its owner. Closing MDICHILD updates the MDI
+    Closing a static DIALOG, POPUP, CHILD, additional WINDOW, or MDICHILD hides
+    the form for later reuse. An accepted close of a runtime FORM follows
+    its UNLOAD lifecycle, including deferred destruction when required.
+    Closing a modal form releases its ownership restriction as specified under
+    ShowModal(). Closing MDICHILD updates the MDI
     active child and WindowList menu.
 
 Events
@@ -7843,8 +8031,11 @@ Syntax
 
 Description
     Loads an application-supplied resource icon into a form, BUTTON or PICTUREBOX.
-    Numbered built-in application icons are not provided. Missing IDs preserve
-    the form core icon or leave a PICTUREBOX empty or BUTTON text-only. ICO filenames are also accepted.
+    Numbered built-in application icons are not provided. Numeric IDs select
+    application RESOURCEPACK icons. ICO filenames are resolved from the current
+    directory. A missing ID or unreadable or invalid file leaves the previous
+    image and persistent drawing unchanged; if no image was loaded, the
+    receiver retains its ordinary default appearance.
 
 Inputs
     The argument is one compatible INTEGER or LONG resource expression or STRING
@@ -7886,11 +8077,12 @@ Syntax
 
 Description
     Loads an application-supplied bitmap resource or BMP file into a form, BUTTON
-    or PICTUREBOX. BUTTON uses the same compact image-button painter as LoadIcon;
-    the bitmap is drawn at native size and clipped to the button. NowBasic supplies
-    no built-in bitmap.
-    A missing ID safely produces no image. Relative
-    filenames are resolved from the process current directory.
+    or PICTUREBOX. BUTTON displays the bitmap at its original pixel size,
+    clipped to the button. NowBasic supplies no built-in bitmap. Numeric IDs
+    select application-supplied bitmap resources in the RESOURCEPACK or packaged
+    application module. Relative filenames are resolved from the process current
+    directory. A missing ID or unreadable or invalid file leaves the previous
+    image and persistent drawing unchanged.
 
 Inputs
     The argument is one compatible INTEGER or LONG resource expression or STRING
@@ -7972,8 +8164,11 @@ Syntax
     TextBoxName.Cut()
 
 Description
-    Copies the selected text to the text clipboard and removes it from the control.
-    On a read-only TEXTBOX, Cut leaves both text and clipboard unchanged.
+    Copies selected text to the clipboard and removes it only after successful
+    clipboard replacement. Empty selection, ReadOnly TRUE or clipboard failure
+    leaves text, selection, Modified and clipboard unchanged. On success the
+    caret is at the former selection start, SelLength is zero, and the normal
+    editor modification and Change rules apply.
 
 METHOD: Copy
 ------------
@@ -7985,7 +8180,9 @@ Syntax
     TextBoxName.Copy()
 
 Description
-    Copies the selection to the clipboard and leaves it unchanged.
+    Copies nonempty selected text to the clipboard without changing the editor.
+    Empty selection or clipboard failure preserves the previous clipboard.
+    ReadOnly does not prevent Copy.
 
 METHOD: Paste
 -------------
@@ -7997,8 +8194,12 @@ Syntax
     TextBoxName.Paste()
 
 Description
-    Pastes clipboard text over the current selection, subject to MaxLength.
-    On a read-only TEXTBOX, Paste does not modify the text.
+    Pastes compatible clipboard text over the current selection. The inserted
+    text is clipped to MaxLength minus the length of unselected text. ReadOnly
+    TRUE, unavailable or empty clipboard text, or failed allocation leaves the
+    editor unchanged. On success the caret follows the inserted text and
+    SelLength is zero; normal editor modification and Change rules apply.
+    Paste never changes the clipboard.
 
 METHOD: SelectAll
 -----------------
@@ -8079,6 +8280,11 @@ Syntax
 
 Description
     Rebuilds a DRIVELIST, DIRLIST or FILELIST from the current file system.
+    Preserve selection by native volume or full path identity if still listed;
+    otherwise clear selection (Value = -1). Preserve absence of selection.
+    Refresh uses the stored directory and pattern, does not change CURDIR,
+    and does not synthesize Change. Failure preserves the previous list and
+    selection and raises error 5 for an unavailable directory or volume.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -8113,8 +8319,9 @@ Syntax
 
 Description
     Creates the form if necessary, runs its Load event once, and shows the
-    native window. An already-created hidden form is shown again without
-    rerunning Load.
+    form. An already-created hidden form is shown again without rerunning Load.
+    Runtime FORM slots must be loaded explicitly before Show(); Show does not
+    substitute for LOAD.
 
 Arguments
     None.
@@ -8123,7 +8330,9 @@ Result
     No language value is returned. Execution continues after the call.
 
 Behavior
-    DIALOG disables its owner while visible. POPUP leaves its owner enabled.
+    DIALOG applies the ownership restriction specified under ShowModal while
+    visible. Showing a modeless POPUP does not change its owner's enabled state.
+    Showing an already visible modal instance does not add another restriction.
     MDICHILD is restored first if it was minimized, then activated in the MDI
     client.
 
@@ -8169,12 +8378,22 @@ Behavior
     ShowModal() is valid for auxiliary WINDOW, DIALOG and POPUP forms. It is
     rejected for the startup form, CHILD, MDIPARENT and MDICHILD.
 
-    The declared owner is disabled while the modal loop runs. An auxiliary
+    A runtime FORM slot must already be loaded. The owner is effectively
+    disabled while the modal loop runs. An auxiliary
     WINDOW with no explicit Owner uses the startup form as its modal owner.
-    The owner is re-enabled/focused when the modal form returns.
+    Modal ownership restrictions apply once per visible modal instance. They
+    do not change the owner's requested Enabled property. Hiding or accepting
+    a close releases that instance's restriction. The owner becomes effectively
+    enabled only if its requested Enabled state permits it and no other modal
+    restriction remains. Focus may return only to an effectively enabled, visible
+    owner. These rules also apply to non-blocking DIALOG visibility. Calling
+    ShowModal again on an instance already awaiting modal completion raises
+    error 5 without changing its state.
     Events belonging to the modal form continue to execute. Form.Closing may
     cancel a close attempt; in that case ShowModal remains blocked until a later
-    Hide() or accepted Close().
+    Hide(), accepted Close() or completed UNLOAD. Minimizing does not end
+    modal interaction. Unloading a modal instance releases its restriction
+    and ends its wait before the slot can be reused.
 
 Example
 ' Illustrative fragment: Methods Showmodal
@@ -8258,7 +8477,8 @@ Result
     No language value is returned.
 
 Behavior
-    Hiding DIALOG re-enables and focuses its owner. Hiding MDICHILD updates MDI
+    Hide does not unload a runtime FORM. Hiding a modal form releases its ownership restriction as specified under
+    ShowModal(). Hiding an uncreated form has no effect. Hiding MDICHILD updates MDI
     activation, the WindowList menu and arranged icons.
 
 Example
@@ -8301,6 +8521,11 @@ Properties
     MinButton is a declaration-only property controlling the
     visible caption button. It is not required for a programmatic Minimize()
     call.
+
+Behavior
+    For an uncreated or hidden static form, or a hidden loaded runtime form,
+    this operation has no effect and does not show the form. An unloaded
+    runtime slot must be loaded before invoking a state method.
 
 Limitations
     This method is unsupported on CHILD because CHILD has no supported top-level
@@ -8361,6 +8586,11 @@ Properties
     visible caption button. It is not required for a programmatic Maximize()
     call.
 
+Behavior
+    For an uncreated or hidden static form, or a hidden loaded runtime form,
+    this operation has no effect and does not show the form. An unloaded
+    runtime slot must be loaded before invoking a state method.
+
 Limitations
     This method is unsupported on CHILD. Geometry read while zoomed describes the current zoomed rectangle.
 
@@ -8411,6 +8641,11 @@ Arguments
 
 Result
     No language value is returned.
+
+Behavior
+    For an uncreated or hidden static form, or a hidden loaded runtime form,
+    this operation has no effect and does not show the form. An unloaded
+    runtime slot must be loaded before invoking a state method.
 
 Limitations
     This method is unsupported on CHILD.
@@ -8528,6 +8763,13 @@ Syntax
 Description
     Arranges MDI children in a cascade.
 
+Behavior
+    Arranges only visible, non-minimized MDICHILD forms owned by this
+    MDIPARENT. Hidden and minimized children remain unchanged. Eligible
+    maximized children are restored before arrangement. With no eligible
+    children the operation has no effect. Arrangement order and exact
+    geometry are host-dependent.
+
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
 
@@ -8563,6 +8805,13 @@ Syntax
 
 Description
     Tiles MDI children.
+
+Behavior
+    Arranges only visible, non-minimized MDICHILD forms owned by this
+    MDIPARENT. Hidden and minimized children remain unchanged. Eligible
+    maximized children are restored before arrangement. With no eligible
+    children the operation has no effect. Arrangement order and exact
+    geometry are host-dependent.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -8677,6 +8926,12 @@ Syntax
 Description
     Starts the ADLIB instance's MusFile as cooperative background CTN playback.
     If that same instance currently owns a paused stream, PlayMus resumes it.
+    If already playing, it has no effect. If disabled, it has no effect.
+    If MusFile was omitted, error 5 is raised. A missing file raises error 53;
+    invalid CTN data raises error 5 and unavailable playback raises error 445.
+    Failed starts preserve existing playback state. Other instances are not
+    stopped by this operation; if resources cannot support a new stream,
+    the start fails rather than replacing another instance's stream.
 
 METHOD: PauseMus
 ----------------
@@ -8685,8 +8940,9 @@ Syntax
     AdlibName.PauseMus
 
 Description
-    Pauses the CTN stream owned by this ADLIB instance and silences music voices
-    3..5 without affecting NFX effects on 0..2.
+    Pauses the CTN stream owned by this ADLIB instance, retaining its position
+    and silencing its music without affecting effects or other instances.
+    If no stream is playing, the operation has no effect.
 
 METHOD: StopMus
 ---------------
@@ -8695,8 +8951,9 @@ Syntax
     AdlibName.StopMus
 
 Description
-    Stops and resets the CTN stream owned by this ADLIB instance. NFX effects are
-    unaffected.
+    Stops and resets the CTN stream owned by this ADLIB instance. NFX effects
+    and other instances are unaffected. If no stream is active or paused, the
+    operation has no effect.
 
 
 METHOD: PlayFX
@@ -8708,7 +8965,10 @@ Syntax
 Description
     Starts one of the 16 effects embedded from the NFX file. The effectNumber
     is an INTEGER or LONG expression in the range 0..15. An invalid index
-    raises error 5 without changing playback state.
+    raises error 5 without changing playback state. A valid request while
+    disabled has no effect. Otherwise it replaces only this instance's current
+    effect; music and other instances are unaffected. If playback resources
+    are unavailable, error 445 preserves existing playback state.
 
 Example
 ' Illustrative fragment: Methods Playfx
@@ -8735,7 +8995,8 @@ Syntax
     AdlibName.StopFX()
 
 Description
-    Stops the current AdLib effect.
+    Stops the current effect owned by this ADLIB instance. If none is active,
+    the operation has no effect. Music and other instances are unaffected.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -8854,9 +9115,15 @@ Music macro
     T32..T255 sets tempo. A note or rest may override its length with the same
     denominator values and may be followed by . for a dotted duration.
 
-    Spaces, tabs and commas are ignored. Playback starts at O4 L4 T120. An
-    invalid run-time macro token stops the current PLAY statement without
-    terminating the application.
+    Spaces, tabs and commas separate tokens and may appear between them.
+    Letters are ASCII case-insensitive. Playback starts at O4 L4 T120.
+    Octave shifts outside O1..O6, unsupported denominators or tempo values,
+    missing required numeric operands and unknown tokens are invalid. An
+    accidental adjusts the note pitch by one semitone without changing the
+    stored octave. A dotted duration is one and a half times the undotted
+    duration. An invalid token stops the current PLAY statement before
+    playing that token; previously played notes remain audible and no
+    runtime error is raised for the invalid macro itself.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Play
@@ -9099,7 +9366,11 @@ Syntax
 Description
     Evaluates the INTEGER or LONG selector once. CASE clauses are tested in
     source order; the first matching value or inclusive range selects its
-    block. CASE ELSE is selected only if no preceding CASE matches. After
+    block. CASE values and range endpoints must be INTEGER or LONG expressions;
+    mixed whole-number comparisons use LONG promotion. Evaluate tested values
+    and endpoints in source order, stopping at the first match. A reversed
+    range matches nothing. CASE ELSE is optional, appears at most once and
+    must be last; it is selected only if no preceding CASE matches. After
     the selected block, execution continues after END SELECT.
 
 Example
@@ -9124,7 +9395,11 @@ Syntax
     label:
 
 Description
-    Transfers control to a label in the same procedure.
+    Transfers control to a label in the same procedure. A jump may leave a
+    structured block but may not enter a block or a different branch from
+    outside it. Leaving a loop discards its active loop state. A statically
+    invalid jump is rejected at compile time. These restrictions also apply
+    to explicit error-handler and RESUME label destinations.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Goto And Labels
@@ -9145,6 +9420,11 @@ Description
     invocation. If a runtime error is not handled in the current procedure, the
     runtime searches outward through its callers for the nearest enabled handler.
     ON ERROR GOTO 0 disables structured handling in the current procedure.
+    Handler mode and active-handler state belong to each invocation and are
+    discarded when it returns or is unwound. Returning from an active handler
+    returns from the procedure normally; it does not retry the failed statement.
+    Changing handler mode while handling an error does not end the active
+    handler or make it eligible to catch a further error before RESUME or return.
 
     ON ERROR RESUME NEXT is the automatic form. A trapped runtime error resumes
     with the operation after the failure without branching to an explicit
@@ -9155,6 +9435,11 @@ Description
     If the error propagated from a called SUB or FUNCTION, execution continues
     after the failed call in the procedure that installed the automatic handler.
     The automatic form does not enter active-handler state.
+    The continuation boundary is the complete executable statement containing
+    the failed operation, not an individual expression operand. A failed
+    condition or loop-header evaluation skips its associated structured block
+    on automatic continuation or RESUME NEXT. Failed loop advancement exits
+    that loop. Previously completed side effects are not rolled back.
 
     An explicit label handler is active while it is handling an error. If that
     handler itself raises another runtime error, the active handler is skipped and
@@ -9197,7 +9482,7 @@ Syntax
 
 Description
     Raises an explicit runtime error through the same structured ON ERROR path as
-    built-in runtime failures. The operand must be a positive INTEGER. 
+    built-in runtime failures. The operand must be a positive INTEGER. A nonpositive operand raises error 5.
     The active handler can inspect ERR and Err.Number and continue with
     RESUME as for any other runtime error.
 
@@ -9239,14 +9524,19 @@ Description
     failing runtime operation or propagated procedure call. RESUME NEXT continues
     after that operation or call. RESUME label continues at a label in the
     procedure whose handler caught the error. A successful RESUME clears ERR and
-    Err.Number to zero and makes that handler available for later errors.
+    Err.Number to zero and ends active-handler state; the currently installed
+    handler mode determines handling of later errors.
 
     For an error propagated from a called SUB or FUNCTION, the caller's
-    complete call operation is the RESUME retry/next boundary.
+    complete statement containing the call is the RESUME retry/next boundary.
+    Intervening failed invocations are unwound before the caller handler runs.
+    RESUME retries the entire statement; RESUME NEXT uses the continuation
+    boundary defined by ON ERROR GOTO.
 
 Inputs
     RESUME requires an active structured handler. The label form requires a label
-    in the same procedure. Using RESUME without an active error is a runtime error.
+    in the same procedure. Using RESUME without an active error raises error 5. Retrying does not
+    undo side effects of the failed operation or call.
 
 Output
     Control transfers to the selected retry, next-operation or label location.
@@ -9363,6 +9653,14 @@ Description
     as an expression operand. Arguments are evaluated from left to right. Do not
     use the CALL keyword.
 
+    If a supported SUB or FUNCTION invocation cannot be established because
+    activation storage is exhausted, raise error 28 in the caller before
+    entering the callee. Previously completed argument side effects remain.
+    Existing invocations and their local state must not be corrupted. Apply
+    ordinary structured error propagation and continuation rules; reserve or
+    otherwise provide sufficient resources for error reporting and propagation
+    without requiring another unbounded allocation of activation storage.
+
 Example
 ' Illustrative fragment: Statements And Control Flow Procedure Call
 GLOBAL CalledValue AS INTEGER
@@ -9390,6 +9688,10 @@ Description
     Copies successive tokens into destination STRING variables in source order.
     Empty fields are retained. Missing tokens assign empty STRINGs; excess
     tokens are ignored. An empty delimiter treats the entire source as one
+    token. Nonempty delimiters match exactly without overlap, as in TokenCount.
+    Evaluate source and delimiter once before writing any destination; retain
+    their original values even if a destination aliases either. Assign in
+    destination order, so a repeated destination retains the last assigned
     token. Each assignment follows ordinary STRING capacity rules.
 
 Example
@@ -9453,7 +9755,15 @@ Description
     Launches the named executable and waits until it terminates before the
     program continues. The application remains responsive while waiting.
     The first command token is the executable name; remaining text supplies
-    arguments. A quoted executable token is accepted.
+    arguments. A quoted executable token is accepted. Leading spaces and tabs are ignored.
+    An unquoted token ends at the first space or tab; a quoted token ends at
+    its closing double quote, which must be followed by whitespace or the
+    end of the string. Empty or unterminated executable tokens raise error 5.
+    The remaining command tail is passed to the host without language-level
+    argument splitting. While waiting, normal event dispatch may continue,
+    but the suspended statement and its invocation must not resume until
+    the launched program terminates. Host launch failures use the applicable
+    runtime error.
 
 Inputs
     stringExpression supplies an executable name and optional arguments.
@@ -9508,7 +9818,7 @@ Syntax
 Description
     END is an alias for App.Exit(0); END integerExpression is an alias for
     App.Exit(integerExpression). Requests deferred, clean application shutdown
-    after the current event returns.
+    according to the App.Exit shutdown contract.
 
 Example
 ' Illustrative fragment: Statements And Control Flow End
@@ -9573,7 +9883,7 @@ STATEMENT: OPEN
 
 Syntax
     OPEN filename FOR INPUT|OUTPUT|APPEND|BINARY AS #channelExpression
-    OPEN "COM1[:baud,consistency,data,stop]" FOR BINARY AS #channelExpression
+    OPEN "COM1[:baud,parity,data,stop]" FOR BINARY AS #channelExpression
     OPEN "LPT1" FOR OUTPUT AS #channelExpression
 
 Description
@@ -9584,7 +9894,7 @@ Description
     from CURDIR. COM followed by a positive device number selects a raw serial device and require
     FOR BINARY.
 
-    The default serial format is 9600,N,8,1; baud is a positive whole-number rate subject to device capability, consistency is N/O/E, data bits are
+    The default serial format is 9600,N,8,1; baud is a positive whole-number rate subject to device capability, parity is N/O/E, data bits are
     5..8, and stop bits are 1 or 2. LPT followed by a positive device number selects printer output
     and require FOR OUTPUT.
 
@@ -9593,8 +9903,16 @@ Description
 Inputs
     filename is a STRING expression. COM or LPT followed by a positive device
     number, with the documented optional serial configuration for COM, selects
-    a raw device; other values use the normal target-native file path. Literal device spellings are recommended for clarity. Each
-    physical COM port may be open on only one BASIC channel at a time.
+    a raw device; other values use the normal target-native file path. Literal device spellings are recommended for clarity. Opening an already open channel raises error 5 without replacing it.
+    INPUT opens an existing file for text reading; OUTPUT creates or truncates
+    a file for text writing; APPEND opens or creates a file for text writing
+    at its end. BINARY opens or creates a file without truncating it, for
+    byte-oriented reading and writing. Each
+    physical COM port may be open on only one BASIC channel at a time. Device
+    names are matched case-insensitively as complete names, with only the
+    documented serial suffix permitted. A path-qualified name is an ordinary
+    file path. A failed open leaves the channel closed; an already open
+    channel remains unchanged.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Open
@@ -9610,7 +9928,8 @@ Syntax
     CLOSE [#fileNumber]
 
 Description
-    Closes one file or device channel, or every open channel when the number is omitted.
+    Closes one file or device channel, or every open channel when the number is omitted. An explicit channel must be open; otherwise
+    error 5 is raised. Closing all channels when none are open is a no-op.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Close
@@ -9631,7 +9950,9 @@ Description
     Writes one INTEGER, LONG, SINGLE or STRING value as text. The normal form
     appends a carriage-return/line-feed pair. A trailing semicolon suppresses
     that line ending so the next PRINT # statement continues on the same file
-    line.
+    line. Numeric values use the exact Str$ representation; STRING values
+    are written as their bytes without quoting. PRINT # is valid on OUTPUT,
+    APPEND, COM and LPT channels; other modes raise error 5 before writing.
 
     The form without a value writes only a carriage-return/line-feed pair. On an
     open COM or LPT device channel the same bytes are sent directly through the
@@ -9669,8 +9990,12 @@ Syntax
     INPUT #fileNumber, scalar
 
 Description
-    Reads one textual INTEGER, LONG, SINGLE or STRING value. SINGLE input accepts
-    an optional sign, decimal point and E exponent. Each call reads one complete text record, accepting CRLF, LF or CR as
+    Reads one textual INTEGER, LONG, SINGLE or STRING value from an INPUT
+    file channel. Other modes raise error 5 before reading. SINGLE input uses
+    the CSNG decimal grammar and rounding. INTEGER and LONG input accept an
+    optional sign followed by one or more ASCII decimal digits, with no
+    fractional part, exponent or suffix. Surrounding ASCII whitespace means
+    bytes 9 through 13 and 32. Each call reads one complete text record, accepting CRLF, LF or CR as
     record terminators and consuming the complete terminator. A final record
     without a terminator is valid. STRING input preserves record text subject
     to receiving capacity; numeric input permits surrounding ASCII whitespace
@@ -9699,8 +10024,11 @@ Syntax
     LINE INPUT #fileNumber, stringScalar
 
 Description
-    Reads one complete text line into a STRING scalar. The complete native text
-    record terminator is consumed but not returned. Text exceeding the receiving
+    Reads one complete text line into a STRING scalar from an INPUT file
+    channel; other modes raise error 5 before reading. The complete native text
+    record terminator is consumed but not returned. Record boundaries follow
+    INPUT #, including a final unterminated record. If no record remains,
+    error 62 is raised and the destination is unchanged. Text exceeding the receiving
     capacity is truncated; the remainder of the line is still consumed.
 
 Example
@@ -9725,7 +10053,14 @@ Description
     the representation defined by PUT #. A complete STRING record is consumed
     even if its payload exceeds receiving capacity; excess bytes are discarded.
     An incomplete record raises error 62 and preserves the destination scalar.
-    Bytes already consumed are not rewound.
+    Bytes already consumed are not rewound. A nonfinite SINGLE record raises
+    error 5 and preserves the scalar after consuming the record. GET # is valid on ordinary BINARY
+    files. On COM, numeric GET # uses the same binary representation; STRING
+    GET # is unsupported (error 445). Use INPUT$ for raw serial strings.
+    GET # is invalid on LPT and text-file channels (error 5). A closed or
+    invalid channel raises error 5 before consuming input. A device transfer
+    fault raises the applicable runtime error and preserves the destination;
+    consumed bytes need not be restored.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Get
@@ -9752,7 +10087,12 @@ Description
     32-bit little-endian byte count followed by exactly that many payload
     bytes, without padding or a terminator. On COM or LPT device channels,
     STRING values are sent as their exact bytes without a length prefix;
-    numeric values retain the same binary representation.
+    numeric values retain the same binary representation. PUT # is valid on
+    ordinary BINARY files, COM and LPT; other modes raise error 5. A failed
+    write must report an error; bytes already transferred need not be undone.
+    A closed or invalid channel raises error 5 before output. A nonfinite
+    SINGLE operand raises error 5 before output. The file position reflects
+    bytes successfully written even when a later part of the write fails.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Put
@@ -9775,7 +10115,9 @@ Description
     Moves the current binary file position using an INTEGER or LONG byte offset
     from the beginning of the file (zero). Negative offsets raise error 5.
     A position beyond the end does not itself extend the file; extension occurs
-    only on a subsequent successful write.
+    only on a subsequent successful write. Any intervening gap reads as zero
+    bytes. SEEK # is valid only on ordinary BINARY files; other channels
+    raise error 5.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Seek
@@ -9837,7 +10179,10 @@ Description
 Inputs
     text is a STRING expression. buttons is one of OKONLY, OKCANCEL,
     YESNOCANCEL, YESNO or RETRYCANCEL and defaults to OKONLY. title, when
-    present, is a STRING expression. Arguments are evaluated from left to right.
+    present, is a STRING expression; omitted title uses the application title
+    (empty if none). Arguments are evaluated from left to right. Closing the
+    dialog without choosing a button returns CANCEL when offered, or OK
+    for OKONLY. For other button sets, dismissal without a choice is disabled.
 
 Output
     Statement form discards the button value. Expression form produces an INTEGER
@@ -9886,6 +10231,7 @@ Inputs
     as "*.*" or "*.TXT". A path may precede the wildcard.
 
 Output
+    The dialog does not change CURDIR, whether accepted, cancelled or failed.
     Returns the selected path. Cancel returns an empty string and is not a
     runtime error. Common-dialog operation requires an existing file. Results follow ordinary STRING expression capacity rules; a direct assignment
     is limited to the receiving STRING capacity.
@@ -9916,6 +10262,7 @@ Inputs
     empty filename field.
 
 Output
+    The dialog does not change CURDIR, whether accepted, cancelled or failed.
     Returns the chosen path. Cancel returns an empty string. The function
     does not create, truncate or overwrite a file and does not display an
     overwrite prompt; the program decides what to do with the returned path.
@@ -10061,11 +10408,15 @@ Description
 
 Inputs
     The argument may be an INTEGER, LONG or SINGLE expression, or a
-    STRING expression. Decimal text accepts an optional sign,
-    decimal point, exponent and trailing ! suffix. 
+    STRING expression. After removing surrounding ASCII whitespace, decimal
+    text must match [+-]?(digits[.digits*]?|.digits)([Ee][+-]?digits)?[!]?
+    where digits means one or more ASCII decimal digits and digits* means zero
+    or more. The dot and suffix are literal characters. Invalid text raises
+    error 5. Conversion rounds to binary32 as defined under SINGLE expressions;
+    overflow raises error 6.
 
 Output
-    Returns a SINGLE value with roughly seven significant decimal digits.
+    Returns a finite SINGLE value rounded to binary32.
 
 Example
 ' Illustrative fragment: Functions Csng
@@ -10092,7 +10443,8 @@ Description
 
 Inputs
     One SINGLE expression. Use CSNG(text) first when converting decimal STRING
-    input. After truncation toward zero, results outside -32768..32767 raise runtime error 6.
+    input. A nonfinite operand raises error 5. After truncation toward zero,
+    results outside -32768..32767 raise runtime error 6.
 
 Output
     Returns an INTEGER operand suitable for direct assignment or argument passing.
@@ -10121,7 +10473,8 @@ Description
     SINGLE-to-LONG assignment conversion. 
 
 Inputs
-    One SINGLE expression. After truncation toward zero, results outside the signed 32-bit LONG range
+    One SINGLE expression. A nonfinite operand raises error 5. After
+    truncation toward zero, results outside the signed 32-bit LONG range
     raise runtime error 6.
 
 Output
@@ -10268,7 +10621,10 @@ Syntax
     text = MKI$(integer)
 
 Description
-    Packs a signed 16-bit INTEGER into two binary bytes, least significant byte first. The destination STRING capacity must be at least 2.
+    Packs a signed 16-bit INTEGER into two binary bytes, least significant byte first. The result contains exactly 2 bytes, including any zero bytes. A direct
+    assignment to a fixed STRING with capacity below 2 raises error 5 and
+    preserves the destination. Nested use returns the complete binary value;
+    subsequent ordinary STRING operations follow their own capacity rules.
 
 Example
 ' Illustrative fragment: Functions Mki
@@ -10309,7 +10665,10 @@ Syntax
     text = MKL$(long)
 
 Description
-    Packs a signed 32-bit LONG into four binary bytes, least significant byte first. The destination STRING capacity must be at least 4.
+    Packs a signed 32-bit LONG into four binary bytes, least significant byte first. The result contains exactly 4 bytes, including any zero bytes. A direct
+    assignment to a fixed STRING with capacity below 4 raises error 5 and
+    preserves the destination. Nested use returns the complete binary value;
+    subsequent ordinary STRING operations follow their own capacity rules.
 
 Example
 ' Illustrative fragment: Functions Mkl
@@ -10390,7 +10749,9 @@ Syntax
     integer = MakeWord(lowByte, highByte)
 
 Description
-    Combines two low-byte values into one 16-bit INTEGER.
+    Combines two INTEGER byte values (0..255) into one signed 16-bit INTEGER.
+    The low byte occupies bits 0..7 and the high byte bits 8..15. An operand
+    outside 0..255 raises error 5.
 
 Example
 ' Illustrative fragment: Functions Makeword
@@ -10451,7 +10812,9 @@ Syntax
     long = MakeLong(lowWord, highWord)
 
 Description
-    Combines two 16-bit words into one LONG.
+    Combines the two signed INTEGER operands as 16-bit bit patterns into one
+    signed LONG. The low word occupies bits 0..15 and the high word bits
+    16..31; negative words retain their two's-complement bits.
 
 Example
 ' Illustrative fragment: Functions Makelong
@@ -10472,7 +10835,8 @@ Syntax
 Description
     Returns a LONG logical colour value in 00BBGGRR order. Red, green and blue
     are INTEGER channel values (0..255). Use the result where a 32-bit
-    colour expression is accepted; it is not a text formatter.
+    colour expression is accepted; it is not a text formatter. A channel
+    outside 0..255 raises error 5.
 
 Example
 ' Illustrative fragment: Functions RGB
@@ -10488,7 +10852,9 @@ Syntax
 
 Description
     Returns the number of separated fields as LONG, including empty fields.
-    An empty delimiter treats the entire source as one field.
+    An empty delimiter treats the entire source as one field. A nonempty
+    delimiter is matched exactly, left to right, without overlap. An empty
+    source contains one empty field.
 
 Example
 ' Illustrative fragment: Functions Tokencount
@@ -10509,7 +10875,7 @@ Syntax
 Description
     Returns a one-based token. The index accepts INTEGER or LONG expressions.
     The default delimiter is comma. Empty fields are retained; an empty delimiter
-    treats the entire source as one token. An index below one raises error 5;
+    treats the entire source as one token. Field boundaries follow TokenCount. An index below one raises error 5;
     an index beyond the available tokens returns an empty STRING.
 
 Example
@@ -10563,7 +10929,7 @@ Syntax
     text = LTrim$(text)
 
 Description
-    Removes leading spaces.
+    Removes leading ASCII space bytes (32), not other whitespace.
 
 Example
 ' Illustrative fragment: Functions Ltrim
@@ -10580,7 +10946,7 @@ Syntax
     text = RTrim$(text)
 
 Description
-    Removes trailing spaces.
+    Removes trailing ASCII space bytes (32), not other whitespace.
 
 Example
 ' Illustrative fragment: Functions Rtrim
@@ -10597,7 +10963,7 @@ Syntax
     text = Trim$(text)
 
 Description
-    Removes leading and trailing spaces.
+    Removes leading and trailing ASCII space bytes (32), not other whitespace.
 
 Example
 ' Illustrative fragment: Functions Trim
@@ -10708,7 +11074,10 @@ Syntax
 
 Description
     Returns the one-based location of find, or zero, as LONG.
-    The optional start accepts an INTEGER or LONG expression.
+    The optional start accepts an INTEGER or LONG expression and defaults to 1.
+    A start below 1 raises error 5. A start beyond Len(text) + 1 returns zero.
+    An empty find returns start when start is within 1 through Len(text) + 1.
+    Matching is exact and case-sensitive.
 
 Example
 ' Illustrative fragment: Functions Instr
@@ -10786,10 +11155,11 @@ Syntax
 
 Description
     Returns the nonnegative square root of a SINGLE, INTEGER or LONG value.
-    A negative value raises runtime error 5.
+    A negative or nonfinite value raises runtime error 5.
 
 Inputs
-    The argument is value. INTEGER or LONG input is converted to SINGLE before the square root is calculated.
+    INTEGER or LONG input is converted to SINGLE before the square root is
+    calculated. The result is rounded to binary32, nearest with ties to even.
 
 Output
     The operation produces single. Store it in a SINGLE variable, use it in a
@@ -10941,7 +11311,9 @@ Inputs
     below rather than embedding numeric values where practical.
 
 Output
-    TRUE or FALSE.
+    TRUE or FALSE. An unrecognized logical key or a key unavailable on the
+    target returns FALSE. This does not imply that keyboard input is supported
+    by a profile which omits this facility.
 
 Example
 ' Illustrative fragment: Functions Key
@@ -10967,6 +11339,8 @@ Syntax
 Description
     Returns TRUE only while the selected key is physically down. Existing
     source remains accepted, but Key() is the canonical keyboard-state query.
+    The argument and result types and unrecognized-key behaviour match Key().
+    Lock keys report physical down state, not toggle state.
 
 FUNCTION: Dir$
 --------------
@@ -10979,7 +11353,9 @@ Description
     Starts or continues directory enumeration. A supplied pattern starts a new
     search using target-native wildcard rules and replaces any previous search.
     The argumentless form continues that search. No match, exhaustion or no
-    active search returns an empty STRING; subsequent continuation remains
+    active search returns an empty STRING; an explicitly empty pattern ends
+    the previous search and returns an empty STRING. Matches return the entry
+    name without its directory prefix. Subsequent continuation remains
     empty until a new pattern is supplied. Enumeration order is target-defined.
 
 Example
@@ -11033,7 +11409,9 @@ Syntax
 Description
     Copies a file and returns TRUE on success, FALSE on failure. An existing
     destination is not overwritten. Failure must not modify the source or an
-    existing destination.
+    existing destination. A failed copy must remove any partial destination
+    created by that operation; if cleanup itself fails, report FALSE and
+    do not claim that the destination is complete.
 
 Example
 ' Illustrative fragment: Functions Filecopy
@@ -11199,7 +11577,9 @@ Description
 Inputs
     count is an INTEGER or LONG expression. For direct assignment it is clipped
     to the destination STRING capacity; otherwise the requested count determines
-    the maximum result length, subject to available STRING storage. A negative count raises error 5; zero returns an empty STRING
+    the maximum result length, subject to available STRING storage. Reserve
+    sufficient result storage before consuming bytes; string-space exhaustion
+    raises error 8 without consuming input. A negative count raises error 5; zero returns an empty STRING
     without consuming input. fileNumber is a positive INTEGER or LONG channel expression.
 
 Output
@@ -11249,7 +11629,8 @@ Syntax
     long = LOF(fileNumber)
 
 Description
-    Returns the open disk-file length. COM and LPT device channels return zero.
+    Returns the open disk-file length. COM and LPT device channels return zero. A length outside LONG range
+    raises error 6. An unopened channel raises error 5.
 
 Example
 ' Illustrative fragment: Functions Lof
@@ -11271,7 +11652,9 @@ Syntax
     long = LOC(fileNumber)
 
 Description
-    For a disk file, returns the current zero-based byte position, initially zero. For COM, checks
+    For a disk file, returns the current zero-based byte position, initially zero except for APPEND, which starts at the end of the file.
+    A position outside LONG range raises error 6. An unopened or invalid
+    channel raises error 5. For COM, checks
     receive availability and returns the number of bytes immediately buffered for that
     channel. COM LOC never waits for input and is the intended receive
     readiness test before INPUT$. LPT channels return zero.
@@ -11298,7 +11681,7 @@ Syntax
 Description
     Loads one text page into a TEXTBOX or ENHTEXT. The page size is the control's current
     MaxLength: page 0 loads the first MaxLength bytes, page 1 the next block,
-    and so on. The filename and page number may be compatible variables,
+    and so on. An empty file has one empty page (page 0). The filename and page number may be compatible variables,
     literals or expressions. A successful load clears Modified.
 
 Inputs
@@ -11310,7 +11693,8 @@ Output
     Returns the total number of pages as LONG when the requested page is loaded and
     zero when the file cannot be opened, the page does not exist or the
     operation fails. On success the selected page replaces the TEXTBOX
-    contents.
+    contents. Failure preserves text, selection and Modified. A page count
+    outside the LONG range is a failure and returns zero.
 
 Example
 ' Illustrative fragment: Functions Textbox Loadtext
@@ -11410,7 +11794,8 @@ Description
         WINMODE_ENHANCED  = 2
         WINMODE_UNKNOWN   = 3
 
-    WINMODE$ returns descriptive text for the detected mode.
+    WINMODE$ returns "Real", "Standard", "Enhanced" or "Unknown"
+    respectively for the four values above.
 
     CPUCLASS reports the detected processor class as 86, 186, 286, 386 or 486.
     Later compatible x86 processors report 486; an unavailable or non-x86
@@ -11418,8 +11803,9 @@ Description
     It is a capability report, not a request to execute instructions from that
     processor generation.
 
-    WINFLAGS exposes the raw Windows GetWinFlags-compatible bit mask when that
-    information is available. The value may be zero when this information is unavailable.
+    WINFLAGS returns the low 16 bits of the Windows GetWinFlags-compatible
+    mask as an INTEGER bit pattern (signed when interpreted numerically).
+    It returns zero when this information is unavailable. CPUCLASS is INTEGER.
 
 Inputs
     None. These are read-only run-time system values.
@@ -11514,7 +11900,9 @@ Description
     Read-only LONG identifier for the published NowBasic language
     specification version, independent of any particular compiler, IDE or
     runtime version. Encoding is major*10000 + minor*100 + revision.
-    The actual identifier is maintained outside this reference.
+    Minor and revision are each in the range 0 through 99. Major is
+    nonnegative and the complete encoded value must fit LONG. The actual
+    identifier is maintained outside this reference.
 
 Example
 ' Illustrative fragment: System Values Nowver
@@ -11553,7 +11941,9 @@ Syntax
     value = ScreenWidth
 
 Description
-    Screen width in pixels.
+    Returns the primary display width in pixels as LONG, or zero when no
+    display is available. The primary display is the target-designated default
+    display, not the display containing the active form.
 
 Example
 ' Illustrative fragment: System Values Screenwidth
@@ -11571,7 +11961,8 @@ Syntax
     value = ScreenHeight
 
 Description
-    Screen height in pixels.
+    Returns the primary display height in pixels as LONG, or zero when no
+    display is available. Uses the same display selection as ScreenWidth.
 
 Example
 ' Illustrative fragment: System Values Screenheight
@@ -11589,7 +11980,8 @@ Syntax
     value = ScreenDepth
 
 Description
-    Returns the reported display depth as INTEGER bits per pixel.
+    Returns the reported primary display depth as INTEGER bits per pixel,
+    or zero when unavailable. Uses the same display selection as ScreenWidth.
 
 Example
 ' Illustrative fragment: System Values Screendepth
@@ -11607,7 +11999,10 @@ Syntax
     value = FreeMem
 
 Description
-    Returns a LONG estimate of available memory in KiB.
+    Returns a nonnegative LONG estimate of memory available to the application
+    in whole KiB (fractional KiB discarded). Returns zero if unavailable and
+    saturates at 2147483647 if the estimate exceeds LONG range. This is not
+    a guarantee that an allocation of that size will succeed.
 
 Example
 ' Illustrative fragment: System Values Freemem
@@ -11663,7 +12058,9 @@ Syntax
     value = MouseButtons
 
 Description
-    Bit mask of currently recorded mouse buttons.
+    Returns an INTEGER bit mask of currently recorded mouse buttons:
+    MOUSELEFT=1, MOUSERIGHT=2, MOUSEMIDDLE=4. Other bits are zero.
+    Initially zero; zero also denotes no recorded pressed button.
 
 Example
 ' Illustrative fragment: System Values Mousebuttons
@@ -11681,7 +12078,9 @@ Syntax
     value = LastKey
 
 Description
-    Last recorded key code value.
+    Returns the most recent recorded key-down logical key code as INTEGER,
+    initially zero. Key release does not change this value. The value is
+    updated before delivery of the corresponding KeyDown event.
 
 Example
 ' Illustrative fragment: System Values Lastkey
@@ -11699,7 +12098,9 @@ Syntax
     value = LastChar
 
 Description
-    Last recorded character byte.
+    Returns the most recent recorded normal character input byte as INTEGER
+    (0 through 255), initially zero. System-menu character input does not
+    replace it. The value is updated before delivery of KeyPress.
 
 Example
 ' Illustrative fragment: System Values Lastchar
@@ -11727,8 +12128,9 @@ control failures use the same structured error handling as other failures.
       10    Array allocation failure
       11    Division or MOD by zero
       13    DATA READ type mismatch
+      28    Out of stack space (procedure activation storage exhausted)
       52    Parent form unavailable during runtime control LOAD
-      53    Missing path in FileAttributes operation
+      53    Missing path in FileAttributes or PlayMus operation
       62    No text record remaining or incomplete binary record
      445    Unsupported runtime facility or operation
 
@@ -11742,8 +12144,8 @@ Description
     Returns the current runtime error number. ERR is a compatibility alias for
     Err.Number. Inside an ON ERROR handler it identifies the trapped error. A
     successful RESUME clears the current error number to zero. Existing
-    Err.Description$, Err.Source$, Err.Line and Err.Handled values remain
-    available; ERL is not part of the current structured-error surface.
+    Err.Description$, Err.Source$ and Err.Line are cleared with the number;
+    ERL is not part of the current structured-error surface.
 
 Inputs
     None.
@@ -11752,7 +12154,7 @@ Output
     An INTEGER runtime error number. ERR and Err.Number are aliases, including
     errors raised during an event handler. Invalid arguments use error 5;
     unsupported runtime operations use 445; string-space exhaustion uses 8;
-    array allocation uses 10 as already defined.
+    array allocation uses 10; procedure activation exhaustion uses 28.
 
     Other resource/device errors follow the applicable operation contract and
     must not be reported as success. ERROR statement argument restrictions
@@ -11787,9 +12189,12 @@ EVENT: App.Error
     Raised when no enabled structured handler handles a runtime error. The
     current Err members describe the failure. Err.Handled initially is FALSE;
     assigning TRUE suppresses the default unhandled-error action and resumes
-    after the failed operation. Otherwise the application terminates with an
-    observable error report. Errors raised inside this event do not recursively
-    invoke it. Presentation of the report belongs to the profile.
+    after the failed statement using the ON ERROR RESUME NEXT continuation
+    boundary. Otherwise the application terminates with an observable error
+    report. Errors raised inside this event may be handled by its own structured
+    handlers, but an unhandled error in App.Error terminates the application
+    with an observable report of that error; it does not invoke App.Error again.
+    Presentation of the report belongs to the profile.
 
 PROPERTY: Err.Description$ / Err.Source$ / Err.Line / Err.Handled
 ----------------------------------------------------------------
@@ -11817,10 +12222,12 @@ Description
     comparisons; AND; OR; XOR. Binary operators at the same precedence associate
     left to right. NOT a = b means (NOT a) = b; use parentheses to negate a
     comparison. AND, OR, XOR and NOT use Boolean truth semantics: zero is false,
-    nonzero is true; results are INTEGER 0 or 1. BAND, BOR and BXOR operate on
+    nonzero is true; results are INTEGER 0 or 1. Boolean binary operators
+    evaluate both operands, left before right; they do not short-circuit.
+    Numeric Boolean operands may be INTEGER, LONG or SINGLE. BAND, BOR and BXOR operate on
     the bits of signed two's-complement INTEGER or LONG operands.
 
-    If either operand is LONG, sign-extend INTEGER operands and return LONG;
+    For BAND, BOR and BXOR, if either operand is LONG, sign-extend INTEGER operands and return LONG;
     otherwise return INTEGER. These operators do not normalise their results to
     Boolean values. INTEGER and LONG division truncate toward zero. MOD is the
     remainder with the sign of the dividend (or zero).
@@ -11925,16 +12332,21 @@ Description
     LONG operands promote to SINGLE in mixed numeric expressions; CSNG also
     provides explicit conversion.
 
-    Assignment from SINGLE to INTEGER or LONG truncates toward zero. Division by
-    zero raises runtime error 11 and participates in ON ERROR/RESUME handling.
+    Each literal conversion, numeric promotion and arithmetic result rounds
+    to IEEE 754 binary32, nearest with ties to even. Subnormal values and signed
+    zero are supported; underflow rounds normally, including to zero. Overflow
+    to infinity raises error 6. NaN and infinity are not language values;
+    importing a nonfinite binary value raises error 5 and preserves the
+    destination. Assignment follows the shared numeric conversion rules.
+    Division by zero raises runtime error 11 and participates in ON ERROR/RESUME
+    handling.
 
     ABS, SGN, INT, FIX, MIN, MAX and SQR support SINGLE values. SIN, COS,
     TAN, LOG and EXP are outside the documented function set. Fixed and
     dynamic SINGLE arrays and scalar text/binary file I/O are supported.
 
 Inputs
-    Operands are SINGLE values or numeric values promoted to SINGLE. Literal precision is
-    rounded to approximately seven significant decimal digits.
+    Operands are finite SINGLE values or numeric values promoted to SINGLE.
 
 Output
     Arithmetic produces SINGLE. Comparisons produce INTEGER Boolean values.
@@ -12080,7 +12492,10 @@ Description
     the constant expression takes the type given by the lexical grammar and
     expression rules: INTEGER, LONG, SINGLE or STRING. A later CONST may use
     an earlier CONST. CONST values are substituted at compile time and consume
-    no application variable storage.
+    no application variable storage. A numeric suffix applies the shared
+    numeric assignment conversion after evaluating the constant expression
+    in its own type. Invalid conversion, overflow or division by zero in a
+    constant expression is a compile-time diagnostic, not a runtime error.
 
     Numeric constant expressions may contain numeric literals, parentheses and
     the arithmetic operators +, -, *, / supported by the ordinary
@@ -12201,7 +12616,8 @@ Syntax
     MOUSELEFT MOUSERIGHT MOUSEMIDDLE
 
 Description
-    Bit values used with MouseButtons.
+    Bit values used with MouseButtons: MOUSELEFT = 1, MOUSERIGHT = 2,
+    MOUSEMIDDLE = 4.
 
 Inputs
     No run-time input is accepted. This name is a fixed language value selected in source code.
@@ -12252,7 +12668,8 @@ Syntax
     TOPLEFT CENTER TILE STRETCH
 
 Description
-    Canonical values accepted by PictureMode.
+    Canonical INTEGER values accepted by PictureMode: TOPLEFT=0, CENTER=1,
+    TILE=2, STRETCH=3.
 
 Inputs
     No run-time input is accepted. This name is a fixed language value selected in source code.
@@ -12322,9 +12739,10 @@ Description
     AppActivate and AppSend use this identifier to address an application.
 
 Inputs
-    application-id is a quoted identifier containing 1 through 31 letters,
-    digits, underscore, hyphen or period characters. Matching is
-    case-insensitive.
+    application-id is a nonempty quoted identifier containing ASCII letters,
+    digits, underscore, hyphen or period characters. Matching is ASCII
+    case-insensitive. Maximum supported length is documented by the profile;
+    identifiers must not be silently truncated.
 
 Output
     No value is returned. The identifier becomes available when the application
@@ -12333,6 +12751,9 @@ Output
 Notes
     Only one APPID directive may appear in a program. AppMessage requires APPID.
     Two simultaneously running applications should not use the same APPID.
+    If multiple instances share an identity, AppRunning reports whether any
+    exists; AppActivate and AppSend address at most one matching instance.
+    Selection among matching instances is unspecified.
 
 Example
 ' Illustrative fragment: APPID
@@ -12350,15 +12771,15 @@ Syntax
     Clipboard.Clear()
 
 Description
-    Opens the native clipboard, removes its current contents and closes
-    it again.
+    Removes all current clipboard contents. The host mechanism is not
+    prescribed.
 
 Inputs
     None.
 
 Output
-    No value is returned. If another application temporarily owns the clipboard,
-    the operation fails harmlessly.
+    No value is returned. If access or clearing fails, the previous clipboard
+    contents are preserved and no runtime error is raised.
 
 Example
 ' Illustrative fragment: Clipboard Clear
@@ -12381,8 +12802,9 @@ Inputs
     are implementation details, not part of the NowBasic STRING value.
 
 Output
-    No value is returned. Failure to open or allocate the clipboard is harmless
-    and does not raise a Runtime error.
+    No value is returned. Failure to access, allocate or replace clipboard
+    contents preserves the previous contents and does not raise a runtime
+    error. This does not suppress errors evaluating stringExpression.
 
 Example
 ' Illustrative fragment: Clipboard SetText
@@ -12408,7 +12830,9 @@ Inputs
 Output
     Returns the clipboard text. Returns an empty string when compatible text is
     unavailable or the clipboard cannot be accessed.
-    The result is clipped to the capacity of the receiving STRING variable.
+    Direct assignment clips to the receiving STRING capacity. Within a larger
+    expression the full compatible text is used; insufficient temporary STRING
+    storage raises error 8. Reading does not change clipboard contents.
 
 Example
 ' Illustrative fragment: Clipboard GetText
@@ -12579,8 +13003,9 @@ Output
     previously placed on the clipboard.
 
 Notes
-    APPID is required. The parameter count, names and types must exactly match
-    Message As Integer, Value As Long. Delivery is asynchronous. Keep the
+    APPID is required. The handler has exactly two parameters, INTEGER then LONG;
+    their local names may differ from the illustrative names. No runtime control
+    Index parameter or ThisForm context is supplied. Delivery is asynchronous. Keep the
     receiving application running long enough for its event loop to
     dispatch the event.
 
@@ -12669,8 +13094,10 @@ Lifetime and ownership
     UNLOAD of a parent cascades to its controls and owned runtime form slots.
     Unload requested during the object's own handler, or while a descendant
     handler is active, is deferred until that active event context is restored.
-    Loaded remains TRUE while such a deferred unload is pending. Native close
-    of a runtime FORM uses the same cascade/deferred lifetime path.
+    Loaded remains TRUE while such a deferred unload is pending. An accepted close
+    of a runtime FORM uses the same cascade/deferred lifetime path. A cancelled
+    close does not unload it. UNLOAD releases any modal restriction when
+    destruction completes.
 
 Retained state
     Geometry can be stored before LOAD and survives unload/reload. Each slot
@@ -12891,6 +13318,8 @@ METHOD: DrawRectangle / FillRectangle
     Surface.FillRectangle x, y, width, height, colour
     Draws the outline or fills the pixel bounds starting at x,y. Width and
     height must be positive; the far edge is x+width-1, y+height-1.
+    Nonpositive dimensions raise error 5. Compute the far edges without
+    wrapping; an edge outside the LONG range raises error 6 before drawing.
 
 METHOD: DrawEllipse / FillEllipse
 ---------------------------------
@@ -12898,20 +13327,31 @@ METHOD: DrawEllipse / FillEllipse
     Surface.DrawEllipse x, y, width, height, colour
     Surface.FillEllipse x, y, width, height, colour
     Draws or fills an ellipse inscribed in the same bounds as a rectangle.
+    The dimension and overflow rules of DrawRectangle apply. A width or
+    height of one draws the corresponding vertical or horizontal line;
+    both equal to one draw a single pixel.
 
 METHOD: DrawText
 ----------------
 
     Surface.DrawText x, y, text
     Draws text at the top-left of its text cell using the receiver's font
-    and foreground/background attributes. The text is clipped to the client.
+    and foreground/background attributes. CR, LF and CR/LF separate lines,
+    with CR/LF counted once. Each line starts at x and advances by the selected
+    font line height. The background fills each nonempty line cell extent before
+    glyphs are drawn; empty lines advance without drawing. Empty text draws
+    nothing. Text is clipped to the client.
 
 FUNCTION: TextWidth / TextHeight
 --------------------------------
 
     width = Surface.TextWidth(text)
     height = Surface.TextHeight(text)
-    Returns LONG pixel extents for text in the selected font.
+    Returns LONG pixel extents for text in the selected font. TextWidth is the
+    maximum line advance; TextHeight is the number of lines times the font line
+    height. CR, LF and CR/LF separate lines as in DrawText, including a final
+    empty line after a terminator. Empty text returns zero for both extents.
+    A result outside LONG range raises error 6.
 
 PROPERTY: FontAscent / FontDescent
 ----------------------------------
@@ -12929,6 +13369,9 @@ EVENT: Paint
     Raised when the drawable surface requires repainting. The application
     may reconstruct its drawing in this handler. PICTUREBOX retains its
     documented persistent surface; FORM backing storage is not implied.
+    A repaint request during Paint does not recursively deliver Paint for
+    the same surface. A further required repaint is deferred until the
+    handler returns. Drawing alone does not request another Paint.
 
 METHOD: Invalidate
 ------------------
@@ -12942,8 +13385,10 @@ METHOD: CopyImage
     Surface.CopyImage Source, sx, sy, width, height, dx, dy, transparent
     Copies the source pixel rectangle to the destination origin without
     scaling. Source is a drawable surface. transparent is Boolean; TRUE
-    respects source transparency where defined. Overlap uses original source
-    pixels. Invalid source bounds or nonpositive dimensions raise error 5.
+    respects source transparency where defined; otherwise the source is opaque.
+    FALSE copies all pixels. Destination clipping does not shift the source
+    rectangle. Overlap uses original source pixels. Invalid source bounds
+    or nonpositive dimensions raise error 5 before drawing.
 
 FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes
 -------------------------------------------------------------------
@@ -12955,7 +13400,9 @@ FUNCTION: FontSizeCount / FontSizeAt / FontScalable / FontAttributes
     family is STRING. Count and point sizes are LONG; sizes are positive.
     Index accepts INTEGER or LONG expressions from zero through count minus one;
     count zero means no discrete sizes
-    enumerated. FontScalable returns
+    enumerated. Discrete sizes are returned in ascending order without
+    duplicates; scalable families may have zero discrete sizes. Enumeration
+    remains consistent while the available font set is unchanged. FontScalable returns
     Boolean. FontAttributes returns INTEGER mask: bold=1, italic=2,
     underline=4, strikeout=8, including supported synthesis. Unknown family
     or invalid index raises error 5.
@@ -12970,7 +13417,9 @@ FUNCTION: JoystickCount / JoystickDirections / JoystickButtons
     through count minus one. Directions is
     INTEGER mask up=1, down=2,
     left=4, right=8. Buttons is LONG mask, bit zero for first button. Zero
-    indicates no active direction/button. Invalid device index raises error 5.
+    indicates no active direction/button. Only the first 32 logical buttons
+    are represented; further buttons do not affect this mask. Bit 31 is
+    preserved in the signed LONG bit pattern. Invalid device index raises error 5.
 
 FUNCTION: FileAttributes / SetFileAttributes
 --------------------------------------------
@@ -12978,8 +13427,10 @@ FUNCTION: FileAttributes / SetFileAttributes
     flags = FileAttributes(path)
     result = SetFileAttributes(path, flags)
     INTEGER mask read-only=1, hidden=2, directory=4. Directory is read-only
-    as an attribute; changing it raises error 5. Setter returns Boolean
-    success. Unsupported attributes raise error 445; missing path raises
+    as an attribute; the supplied directory bit must match the existing
+    directory bit. Changing it or supplying any undefined bit raises error 5
+    before modification. Getter returns zero in undefined bits. Setter returns
+    Boolean success. Unsupported attributes raise error 445; missing path raises
     error 53. Paths follow target-native conventions.
 
 FUNCTION: VolumeCount / VolumeName$ / VolumeCapacity / VolumeFree
@@ -13008,7 +13459,9 @@ METHOD: SetPaletteColor
 
     SetPaletteColor index, colour
     Changes the logical palette entry. Unavailable palette modification
-    raises error 445. Invalid index raises error 5.
+    raises error 445. Invalid index or colour outside 0 through 16777215
+    raises error 5 and preserves the palette. Pixels referencing the changed
+    palette entry display its new colour; direct-colour pixels are unchanged.
 
 FUNCTION: ElapsedTime
 ---------------------

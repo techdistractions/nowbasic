@@ -56,7 +56,7 @@ The master is the authoritative definition of NowBasic syntax, types, properties
 
 Official implementations may support subsets of the master, but may not introduce language surface absent from it. Compiler-specific capabilities, target identifiers and restrictions belong in implementation documentation.
 
-See [specification metadata and governance](LANGREF/README.md).
+See [Core level 1](LANGREF/CORE.md) for the approved portable subset and minimum capacities, and [specification metadata and governance](LANGREF/README.md) for the frozen R026 specification status. Core conformance requires target-specific testing; compiler projects are not automatically certified.
 
 ## Compilers and development environments
 
