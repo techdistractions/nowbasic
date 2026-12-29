@@ -7891,6 +7891,8 @@ Inputs
 
 Example
 ' Illustrative fragment: Methods Loadpicture
+' Requires a supported resource pack containing bitmap resource 320 and
+' a readable DEMO.BMP. Substitute a target-supported pack filename if needed.
 RESOURCEPACK "MYIMAGES.DLL"
 
 GLOBAL DocText AS STRING * 127
@@ -8032,6 +8034,8 @@ Description
 
 Example
 ' Illustrative fragment: Methods TextBox Editor Core
+' Requires clipboard support for Copy. The vertical bars are literal text;
+' no particular number of displayed lines is assumed.
 GLOBAL Selected AS STRING * 20
 GLOBAL LineNumber AS LONG
 
@@ -8695,7 +8699,9 @@ Syntax
     AdlibName.PlayFX(effectNumber)
 
 Description
-    Starts one of the 16 effects embedded from the NFX file.
+    Starts one of the 16 effects embedded from the NFX file. The effectNumber
+    is an INTEGER or LONG expression in the range 0..15. An invalid index
+    raises error 5 without changing playback state.
 
 Example
 ' Illustrative fragment: Methods Playfx
@@ -11381,6 +11387,8 @@ Description
     WINMODE$ returns descriptive text for the detected mode.
 
     CPUCLASS reports the detected processor class as 86, 186, 286, 386 or 486.
+    Later compatible x86 processors report 486; an unavailable or non-x86
+    classification reports zero.
     It is a capability report, not a request to execute instructions from that
     processor generation.
 
