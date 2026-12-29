@@ -1355,10 +1355,10 @@ Syntax
 
 Properties
     Declaration-only:
-        Backend (STRING), Backends (INTEGER bitmask), Sessions (INTEGER),
+        Backend (STRING), Backends (INTEGER bitmask), Sessions (LONG),
         Serial (COMPORT object reference).
     Declaration and run-time read/write:
-        Mode (STRING), Host (STRING), Port (LONG), Timeout (INTEGER seconds),
+        Mode (STRING), Host (STRING), Port (LONG), Timeout (LONG seconds),
         ContentType (STRING).
     Ethernet declaration and run-time read/write:
         NicBase (INTEGER), LocalIP (STRING), SubnetMask (STRING),
@@ -1498,17 +1498,17 @@ Methods and functions
                                    is supplied
     Name.HttpPutFile(path, fileName)
                                    PUT a local file as a raw body
-    session% = Name.OpenSession(host, port)
+    session& = Name.OpenSession(host, port)
                                    open an additional TCP session
-    Name.SendSession(session%, text)
+    Name.SendSession(session&, text)
                                    send bytes on that session
-    text$ = Name.ReceiveSession(session%, n&)
+    text$ = Name.ReceiveSession(session&, n&)
                                    receive bytes; n& is the writable LONG count
-    Name.CloseSession(session%)      close and release that session
-    flag% = Name.SessionConnected(session%)
+    Name.CloseSession(session&)      close and release that session
+    flag% = Name.SessionConnected(session&)
                                    query secondary connection state
-    rx& = Name.SessionRxBytesPending(session%)
-    tx& = Name.SessionTxBytesPending(session%)
+    rx& = Name.SessionRxBytesPending(session&)
+    tx& = Name.SessionTxBytesPending(session&)
                                    query pending bytes for that session
 
 Additional TCP session semantics
@@ -1519,7 +1519,7 @@ Additional TCP session semantics
     session.
 
     No selected-session state is introduced. Every secondary operation
-    identifies its session explicitly using an INTEGER handle. OpenSession
+    identifies its session explicitly using a LONG handle. OpenSession
     returns a positive handle; handle 0 denotes the primary connection for
     SendSession, ReceiveSession, CloseSession, SessionConnected and both
     pending-byte functions.
@@ -1681,12 +1681,15 @@ NETWORK Net
     Host = "192.0.2.10"
     Port = 80
 END NETWORK
-Net.NicBase = 800            ' 320h, an example ISA address
-Net.LocalIP = "192.0.2.50"
-Net.SubnetMask = "255.255.255.0"
-Net.Gateway = "192.0.2.1"
-Net.DNS = "192.0.2.53"
-' Configuration alone does not attempt network or hardware I/O.
+STARTUP SUB Main
+SUB Main()
+    Net.NicBase = 800            ' 320h, an example ISA address
+    Net.LocalIP = "192.0.2.50"
+    Net.SubnetMask = "255.255.255.0"
+    Net.Gateway = "192.0.2.1"
+    Net.DNS = "192.0.2.53"
+    ' Configuration alone does not attempt network or hardware I/O.
+END SUB
 ' End of example
 
 Example: backend selection (no physical connection attempted)
@@ -3383,6 +3386,7 @@ Methods
 
 Example
 ' Illustrative fragment: Controls Drivelist
+' Requires a target with drive C: available; substitute an available native drive identifier.
 FORM MainForm
     Caption = "DRIVELIST example"
     DRIVELIST Drives
@@ -3466,7 +3470,7 @@ CONTROL: FILELIST
 -----------------
 
 Purpose
-    Lists files matching a path and 8.3 wildcard pattern.
+    Lists files matching a path and target-native wildcard pattern.
 
 Syntax
     FILELIST ControlName
@@ -6659,6 +6663,7 @@ Properties
 
 Example
 ' Illustrative fragment: Control Properties Drive
+' Requires drives C: and A: on the target; substitute available native drive identifiers.
 FORM MainForm
     Caption = "Drive property"
     DRIVELIST Drives
@@ -9515,9 +9520,9 @@ Description
     Device channels deliberately add no modem, terminal, event or spooler layer.
 
 Inputs
-    filename is a STRING expression. Values beginning with COM1..COM4 or
-    LPT1..LPT3 are recognized as raw device names; other values use the normal
-    host file path. Literal device spellings are recommended for clarity. Each
+    filename is a STRING expression. COM or LPT followed by a positive device
+    number, with the documented optional serial configuration for COM, selects
+    a raw device; other values use the normal target-native file path. Literal device spellings are recommended for clarity. Each
     physical COM port may be open on only one BASIC channel at a time.
 
 Example
@@ -9594,8 +9599,9 @@ Syntax
 
 Description
     Reads one textual INTEGER, LONG, SINGLE or STRING value. SINGLE input accepts
-    an optional sign, decimal point and E exponent. When a value ends at a DOS
-    CRLF record terminator, INPUT # consumes the complete terminator. EOF therefore
+    an optional sign, decimal point and E exponent. When a value ends at a text
+    record terminator, INPUT # consumes the complete terminator, including
+    both bytes of a CRLF terminator where used. EOF therefore
     becomes TRUE immediately after the final value in the file has been read.
 
 
@@ -9686,6 +9692,7 @@ Description
 
 Example
 ' Illustrative fragment: Statements And Control Flow Seek
+' Requires an existing readable VALUE.BIN in the current directory.
 GLOBAL PositionValue AS LONG
 
 
@@ -10856,7 +10863,7 @@ GLOBAL FileName AS STRING * 64
 
 
 FileName = Dir$("*.NBS")
-IF Len(FileName) = 0 THEN
+IF Len(FileName) <> 0 THEN
     FileName = Dir$
 END IF
 ' End of example
@@ -10874,7 +10881,7 @@ Description
     Dir$ enumeration.
 
 Inputs
-    path is a STRING containing a relative or drive-qualified DOS file path.
+    path is a STRING containing a relative or absolute target-native file path.
 
 Output
     TRUE when the file exists; otherwise FALSE.
@@ -10903,6 +10910,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Filecopy
+' In an isolated writable directory, supply SOURCE.TXT and ensure COPY.TXT does not exist.
 GLOBAL DocText AS STRING * 127
 GLOBAL Result AS INTEGER
 
@@ -10922,6 +10930,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Filekill
+' In an isolated writable directory, supply a disposable COPY.TXT.
 GLOBAL DocText AS STRING * 127
 GLOBAL Result AS INTEGER
 
@@ -10941,6 +10950,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Filerename
+' In an isolated writable directory, supply OLD.TXT and ensure NEW.TXT does not exist.
 GLOBAL DocText AS STRING * 127
 GLOBAL Result AS INTEGER
 
@@ -10979,6 +10989,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Mkdir
+' Use an isolated writable directory in which NEWDIR does not exist.
 GLOBAL DocText AS STRING * 127
 GLOBAL Result AS INTEGER
 
@@ -10994,15 +11005,14 @@ Syntax
     text = CurDir$
 
 Description
-    Returns the current directory as a drive-qualified STRING. The root
-    directory is returned as drive, colon and backslash (for example C:\).
-    CurDir$ does not change the current drive or directory.
+    Returns the current directory as a STRING in target-native path syntax.
+    CurDir$ does not change the current volume or directory.
 
 Inputs
     CurDir$ takes no arguments.
 
 Output
-    The current drive-qualified directory.
+    The current directory in target-native path syntax.
 
 Example
 ' Illustrative fragment: Functions CurDir
@@ -11030,6 +11040,7 @@ Output
 
 Example
 ' Illustrative fragment: Functions RmDir
+' Use an isolated writable directory in which NEWDIR does not exist.
 GLOBAL Result AS INTEGER
 GLOBAL ResultText AS STRING * 15
 
@@ -11063,6 +11074,7 @@ Output
 
 Example
 ' Illustrative fragment: Functions Input Raw
+' Supply RAW.DAT containing at least three bytes, for example ASCII ABC.
 GLOBAL Raw AS STRING * 8
 
 
@@ -11086,6 +11098,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Eof
+' Supply a nonempty readable VALUES.TXT.
 GLOBAL DocText AS STRING * 127
 GLOBAL AtEnd AS INTEGER
 
@@ -11107,6 +11120,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Lof
+' Supply VALUES.TXT containing exactly the three bytes ABC.
 GLOBAL DocText AS STRING * 127
 GLOBAL FileLength AS LONG
 
@@ -11131,6 +11145,7 @@ Description
 
 Example
 ' Illustrative fragment: Functions Loc
+' Supply a nonempty readable VALUES.TXT.
 GLOBAL DocText AS STRING * 127
 GLOBAL FilePosition AS LONG
 
@@ -11166,6 +11181,7 @@ Output
 
 Example
 ' Illustrative fragment: Functions Textbox Loadtext
+' Supply a readable README.TXT containing a short line within the editor capacity.
 GLOBAL DocText AS STRING * 127
 GLOBAL Result AS INTEGER
 
@@ -11875,7 +11891,7 @@ FORM MainForm
         Height = 60
     END DIRLIST
     DIRLIST TargetPath
-        Path = "C:\"
+        Path = "."
         Left = 140
         Top = 40
         Width = 120
@@ -12127,6 +12143,7 @@ Description
 
 Example
 ' Illustrative fragment: Files And Paths Dos Paths
+' On a target using backslash path separators, supply DATA\SOURCE.TXT in an isolated writable directory; COPY.TXT must not exist.
 GLOBAL DocText AS STRING * 127
 GLOBAL Result AS INTEGER
 
