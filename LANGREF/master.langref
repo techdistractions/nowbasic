@@ -7526,7 +7526,7 @@ PROPERTY: Control.BlitMode
 --------------------------
 
 Applies to
-    PICTUREBOX and BUTTON (bitmap form only for BUTTON).
+    PICTUREBOX only.
 
 Syntax
     PictureBoxName.BlitMode = integerExpression
@@ -9403,7 +9403,11 @@ Syntax
     RANDOMIZE [seed]
 
 Description
-    Seeds the compact random-number generator. With no argument, the runtime uses the clock.
+    Seeds the application pseudo-random generator. An explicit seed is an
+    INTEGER or LONG expression. With no argument, the runtime uses the clock.
+    Repeating an explicit seed reproduces the sequence within the same
+    implementation; the algorithm and cross-implementation sequence are
+    not specified.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Randomize
@@ -9659,10 +9663,14 @@ Syntax
 
 Description
     Reads one textual INTEGER, LONG, SINGLE or STRING value. SINGLE input accepts
-    an optional sign, decimal point and E exponent. When a value ends at a text
-    record terminator, INPUT # consumes the complete terminator, including
-    both bytes of a CRLF terminator where used. EOF therefore
-    becomes TRUE immediately after the final value in the file has been read.
+    an optional sign, decimal point and E exponent. Each call reads one complete text record, accepting CRLF, LF or CR as
+    record terminators and consuming the complete terminator. A final record
+    without a terminator is valid. STRING input preserves record text subject
+    to receiving capacity; numeric input permits surrounding ASCII whitespace
+    and must contain a valid value of the destination type. Invalid numeric
+    text raises error 5; numeric overflow raises error 6. Reading with no
+    record remaining raises error 62. Failed conversion preserves the scalar.
+    EOF becomes TRUE immediately after the final record is consumed.
 
 
 Example
@@ -9706,7 +9714,11 @@ Syntax
     GET #fileNumber, scalar
 
 Description
-    Reads a binary INTEGER, LONG, SINGLE or fixed-capacity STRING value.
+    Reads a binary INTEGER, LONG, SINGLE or fixed-capacity STRING value using
+    the representation defined by PUT #. A complete STRING record is consumed
+    even if its payload exceeds receiving capacity; excess bytes are discarded.
+    An incomplete record raises error 62 and preserves the destination scalar.
+    Bytes already consumed are not rewound.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Get
@@ -9727,10 +9739,13 @@ Syntax
     PUT #fileNumber, value
 
 Description
-    Writes a binary INTEGER, LONG, SINGLE or STRING value. Ordinary BINARY files
-    retain the existing representation (including the STRING length prefix). On
-    COM or LPT device channels, STRING values are sent as their exact bytes with
-    no length prefix; INTEGER/LONG/SINGLE retain their binary representation.
+    Writes a binary INTEGER, LONG, SINGLE or STRING value. INTEGER is signed 16-bit two's complement, LONG is signed 32-bit two's
+    complement, and SINGLE is IEEE 754 binary32. All are stored least
+    significant byte first. In ordinary BINARY files, STRING is an unsigned
+    32-bit little-endian byte count followed by exactly that many payload
+    bytes, without padding or a terminator. On COM or LPT device channels,
+    STRING values are sent as their exact bytes without a length prefix;
+    numeric values retain the same binary representation.
 
 Example
 ' Illustrative fragment: Statements And Control Flow Put
@@ -10001,9 +10016,13 @@ Syntax
 Description
     Converts an INTEGER, LONG or SINGLE value to decimal text. INTEGER and LONG
     output is exact signed decimal notation without leading spaces. STR$ is the
-    canonical and only accepted spelling. SINGLE output uses up to seven significant
-    digits and switches
-    to E notation for very small or large values.
+    canonical and only accepted spelling. SINGLE output rounds to seven significant decimal digits, nearest with
+    ties to even. Zero (including negative zero) returns "0". For nonzero
+    finite values, use fixed notation when the rounded decimal exponent is
+    -4 through 6 inclusive, otherwise scientific notation with uppercase E,
+    an explicit exponent sign and at least two exponent digits. Remove
+    trailing fractional zeroes and any resulting redundant decimal point.
+    Non-finite values raise error 5.
 
 Inputs
     The argument is an INTEGER, LONG or SINGLE expression. Arguments are evaluated
@@ -10879,7 +10898,8 @@ Syntax
     integer = Rnd()
 
 Description
-    Returns the next compact pseudo-random INTEGER.
+    Returns the next pseudo-random INTEGER in the inclusive range 0..32767.
+    Each call advances the generator. RANDOMIZE defines seed reproducibility.
 
 Inputs
     This operation accepts no arguments. Its result depends on the current application or host state.
@@ -11506,9 +11526,10 @@ Syntax
     value = WINVER
 
 Description
-    Runtime host Windows version code. This is detected from the running Windows
-    environment and is independent of TARGET. This facility describes a
-    Windows host when applicable; it is not a requirement to use Windows.
+    Runtime host Windows version code as INTEGER: major version in the low
+    byte and minor version in the high byte, interpreted as a 16-bit bit
+    pattern. Zero indicates unavailable or non-Windows host. The value is
+    detected from the running environment and is independent of TARGET.
 
 Example
 ' Illustrative fragment: System Values Winver
@@ -12084,7 +12105,9 @@ Syntax
     FALSE TRUE OK CANCEL RETRY YES NO
 
 Description
-    Named INTEGER constants used by Boolean properties and dialog results.
+    Named INTEGER constants used by Boolean properties and dialog results:
+    FALSE = 0, TRUE = 1, OK = 1, CANCEL = 2, RETRY = 4, YES = 6, NO = 7.
+    These are language values independent of native dialog return codes.
 
 Inputs
     No run-time input is accepted. This name is a fixed language value selected in source code.
@@ -12136,9 +12159,15 @@ Syntax
     KEYF1 KEYF2 KEYF3 KEYF4 KEYF5 KEYF6 KEYF7 KEYF8 KEYF9 KEYF10
 
 Description
-    logical key values intended for Key() and key tests. KEYF1 through
-    KEYF10 cover the complete original PC/XT function-key bank. Key() treats
-    the three lock-key constants as toggle-state queries.
+    Logical key values intended for Key() and key tests. Fixed decimal values:
+    KEYBACKSPACE=8, KEYTAB=9, KEYENTER=13, KEYSHIFT=16, KEYCONTROL=17,
+    KEYALT=18, KEYESCAPE=27, KEYSPACE=32, KEYPGUP=33, KEYPGDN=34,
+    KEYEND=35, KEYHOME=36, KEYLEFT=37, KEYUP=38, KEYRIGHT=39, KEYDOWN=40,
+    KEYINSERT=45, KEYDELETE=46, KEYCAPSLOCK=20, KEYNUMLOCK=144,
+    KEYSCROLLLOCK=145, KEYF1=112, KEYF2=113, KEYF3=114, KEYF4=115,
+    KEYF5=116, KEYF6=117, KEYF7=118, KEYF8=119, KEYF9=120, KEYF10=121.
+    Targets translate native keyboard identifiers to these language values.
+    Key() treats the three lock-key constants as toggle-state queries.
 
 Inputs
     No run-time input is accepted. These names are fixed INTEGER language values.
